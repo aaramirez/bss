@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arquitectura · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="arquitectura-del-bss">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 13</span><h1>La arquitectura del BSS: comprar, construir e integrar</h1><p class="lede">El pedido de Carmen toca nueve sistemas antes de su primera factura. Este capítulo muestra cómo se arman esos sistemas, cómo se hablan entre sí, quién es el dueño de cada dato, dónde conviene que corran y cómo se cuidan los datos del cliente.</p></header>
+<section><div class="prose"><p>El martes 3 de diciembre a las 20:04, Carmen Díaz aprieta «Contratar» en la web de Fibra Ejemplo. Elige «Hogar 500 + Voz», acepta la promoción web y deja registrada su tarjeta para el débito automático. En la pantalla aparece el pedido <code>PC-48213</code>. El jueves a las 11:05 tiene Internet, y el domingo 8 sale su primera factura.</p><p>En esos cinco días, el pedido pasó por la web, el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), el catálogo, la gestión de pedidos, el <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que operan la red), la facturación, la pasarela de pagos, las notificaciones y el almacén de datos: nueve sistemas que tuvieron que enterarse de lo mismo, en orden y sin que nadie copiara un dato a mano. Los capítulos anteriores abrieron cada pieza del <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte al negocio); este las mira juntas: si conviene comprar todo junto o por partes, cómo se hablan, quién es dueño de cada dato, dónde corren y cómo se protegen los datos de Carmen.</p></div><figure class="fig fig-arquitectura" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:720px" role="img" aria-label="Dónde estamos: cinco franjas de sistemas de un operador. Arriba los canales: web, app, tienda y centro de llamadas. Debajo, la franja del BSS con sus piezas: CRM, catálogo, pedidos, mediación, facturación, pagos, cobranza y aseguramiento de ingresos. En el medio, resaltada como tema del capítulo, la capa de integración con las APIs que contestan preguntas y el bus de eventos que reparte avisos. Más abajo el OSS y el NMS, y la red con la OLT, el BNG y la ONT. A la derecha, una columna vertical con los datos maestros y el almacén de datos, y un candado de seguridad que atraviesa todas las franjas.">
+  <defs>
+    <marker id="b121-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker>
+    <symbol id="b121-candado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+  </defs>
+
+  
+  <rect x="20" y="16" width="750" height="60" rx="10" class="d-inet apagado"/>
+  <g class="apagado">
+    <text x="36" y="51" class="t t-xs t-b k-inet">CANALES</text>
+    <g class="t" text-anchor="middle">
+      <rect x="140" y="28" width="130" height="36" rx="8" class="caja"/><text x="205" y="51">Web</text>
+      <rect x="284" y="28" width="130" height="36" rx="8" class="caja"/><text x="349" y="51">App</text>
+      <rect x="428" y="28" width="130" height="36" rx="8" class="caja"/><text x="493" y="51">Tienda</text>
+      <rect x="572" y="28" width="180" height="36" rx="8" class="caja"/><text x="662" y="51">Centro de llamadas</text>
+    </g>
+  </g>
+
+  
+  <rect x="20" y="90" width="750" height="150" rx="10" class="d-sis"/>
+  <text x="36" y="112" class="t t-xs t-b k-sis">SISTEMAS DEL NEGOCIO (BSS) · CAPÍTULOS 3 A 11</text>
+  <g class="t t-s" text-anchor="middle">
+    <rect x="36" y="124" width="170" height="44" rx="8" class="caja"/><text x="121" y="150">CRM</text>
+    <rect x="220" y="124" width="170" height="44" rx="8" class="caja"/><text x="305" y="150">Catálogo</text>
+    <rect x="404" y="124" width="170" height="44" rx="8" class="caja"/><text x="489" y="150">Pedidos</text>
+    <rect x="588" y="124" width="166" height="44" rx="8" class="caja"/><text x="671" y="150">Mediación</text>
+    <rect x="36" y="180" width="170" height="44" rx="8" class="caja"/><text x="121" y="206">Facturación</text>
+    <rect x="220" y="180" width="170" height="44" rx="8" class="caja"/><text x="305" y="206">Pagos</text>
+    <rect x="404" y="180" width="170" height="44" rx="8" class="caja"/><text x="489" y="206">Cobranza</text>
+    <rect x="588" y="180" width="166" height="44" rx="8" class="caja"/><text x="671" y="206">Aseg. de ingresos</text>
+  </g>
+
+  
+  <rect x="20" y="256" width="750" height="112" rx="10" class="d-sis" style="stroke-width:3"/>
+  <text x="36" y="278" class="t t-xs t-b k-sis">INTEGRACIÓN · ESTE CAPÍTULO</text>
+  <rect x="36" y="290" width="330" height="64" rx="9" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+  <text x="52" y="316" class="t t-b">APIs que contestan</text>
+  <text x="52" y="338" class="t t-s t-m">«¿hay factibilidad?» · «¿cuánto saldo?»</text>
+  <rect x="384" y="290" width="370" height="64" rx="9" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+  <text x="400" y="316" class="t t-b">Bus de eventos</text>
+  <text x="400" y="338" class="t t-s t-m">«el pedido se completó» · «el pago entró»</text>
+  <line x1="300" y1="240" x2="300" y2="288" class="ln" style="stroke:var(--accent);stroke-width:2" marker-start="url(#b121-fl)" marker-end="url(#b121-fl)"/>
+  <line x1="560" y1="240" x2="560" y2="288" class="ln" style="stroke:var(--accent);stroke-width:2" marker-start="url(#b121-fl)" marker-end="url(#b121-fl)"/>
+  <line x1="300" y1="356" x2="300" y2="382" class="ln" style="stroke:var(--accent);stroke-width:2" marker-start="url(#b121-fl)" marker-end="url(#b121-fl)"/>
+  <line x1="560" y1="356" x2="560" y2="382" class="ln" style="stroke:var(--accent);stroke-width:2" marker-start="url(#b121-fl)" marker-end="url(#b121-fl)"/>
+
+  
+  <g class="apagado">
+    <rect x="20" y="384" width="750" height="64" rx="10" class="d-oper"/>
+    <text x="36" y="421" class="t t-xs t-b k-oper">OPERACIÓN</text>
+    <rect x="160" y="396" width="290" height="40" rx="8" class="caja"/><text x="305" y="421" text-anchor="middle" class="t">OSS: opera la red (curso OSS)</text>
+    <rect x="466" y="396" width="288" height="40" rx="8" class="caja"/><text x="610" y="421" text-anchor="middle" class="t">NMS: la vigila (curso NMS)</text>
+    <rect x="20" y="462" width="750" height="64" rx="10" class="d-oper"/>
+    <text x="36" y="499" class="t t-xs t-b k-oper">RED</text>
+    <g class="t" text-anchor="middle">
+      <rect x="160" y="474" width="180" height="40" rx="8" class="caja"/><text x="250" y="499">OLT</text>
+      <rect x="366" y="474" width="180" height="40" rx="8" class="caja"/><text x="456" y="499">BNG</text>
+      <rect x="572" y="474" width="182" height="40" rx="8" class="caja"/><text x="663" y="499">ONT en la casa</text>
+    </g>
+  </g>
+
+  
+  <rect x="790" y="90" width="150" height="436" rx="10" class="d-sis"/>
+  <text x="865" y="114" text-anchor="middle" class="t t-xs t-b k-sis">DATOS</text>
+  <rect x="804" y="128" width="122" height="96" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+  <text x="865" y="156" text-anchor="middle" class="t t-b">Datos</text>
+  <text x="865" y="174" text-anchor="middle" class="t t-b">maestros</text>
+  <text x="865" y="196" text-anchor="middle" class="t t-s t-m">un dueño</text>
+  <text x="865" y="212" text-anchor="middle" class="t t-s t-m">por dato</text>
+  <rect x="804" y="240" width="122" height="96" rx="8" class="caja"/>
+  <text x="865" y="268" text-anchor="middle" class="t t-b">Almacén</text>
+  <text x="865" y="286" text-anchor="middle" class="t t-b">de datos</text>
+  <text x="865" y="308" text-anchor="middle" class="t t-s t-m">reportes y</text>
+  <text x="865" y="324" text-anchor="middle" class="t t-s t-m">tableros</text>
+  <rect x="804" y="352" width="122" height="160" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+  <use href="#b121-candado" x="847" y="368" width="36" height="36" class="ico"/>
+  <text x="865" y="428" text-anchor="middle" class="t t-b">Seguridad</text>
+  <text x="865" y="450" text-anchor="middle" class="t t-s t-m">roles, cifrado,</text>
+  <text x="865" y="466" text-anchor="middle" class="t t-s t-m">auditoría</text>
+  <text x="865" y="482" text-anchor="middle" class="t t-s t-m">y tarjetas</text>
+  <text x="865" y="498" text-anchor="middle" class="t t-s t-m">fuera del BSS</text>
+
+  <text x="480" y="550" text-anchor="middle" class="t t-s t-m">Resaltado: lo que trata este capítulo. Atenuado: lo que es de otros cursos.</text>
+</svg></div><figcaption><b>Dónde estamos.</b> Cinco franjas, de arriba abajo. Arriba, los canales: la web, la app, la tienda y el centro de llamadas. Debajo, en color tierra, las piezas del BSS que recorrió el curso, del CRM al aseguramiento de ingresos. En el medio, resaltada, la franja de este capítulo: la capa de integración, con las APIs que contestan preguntas y el bus de eventos que reparte avisos. Más abajo, en azul, el OSS y el <b>NMS</b> (<i>Network Management System</i>, el sistema que vigila los equipos de la red), y la red: la <b>OLT</b> (<i>Optical Line Terminal</i>, el equipo de fibra de la central), el <b>BNG</b> (<i>Broadband Network Gateway</i>, el equipo que autoriza y limita la conexión de cada cliente) y la <b>ONT</b> (<i>Optical Network Terminal</i>, el equipo de fibra de la casa). A la derecha, de arriba abajo, la columna de los datos maestros y el almacén de datos, que atraviesa todas las franjas, y un candado que recuerda que la seguridad también es de todas. Atenuado, lo que es de otros cursos.</figcaption></figure></section>
+<section><h2>Suite convergente o componentes: comprar la cocina entera o armarla por partes</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en equipar una cocina. Puedes comprar una <b>cocina integral</b> a un solo fabricante: los muebles, el horno, la campana y el fregadero llegan medidos para encajar, los instala el mismo equipo y, si algo falla, llamas a un solo número. O puedes <b>armarla por partes</b>: el mejor horno de una marca, la mejor heladera de otra y los muebles de un carpintero. Te queda justo lo que querías, pero alguien tiene que medir, unir y responder cuando el horno no entra en el hueco.</p></div><div class="prose"><p>En un operador pasa lo mismo. La primera opción es una <b>suite convergente</b> (<i>convergent BSS suite</i>): un solo producto, de un solo proveedor, que trae el CRM, el catálogo, la gestión de pedidos, el cobro, la facturación y la cobranza, con un único <b>modelo de datos</b> (<i>data model</i>), la forma común en que todas las piezas guardan clientes, productos y cuentas. «Convergente» quiere decir que cobra en el mismo sistema el prepago y el postpago, el fijo y el móvil, Internet y la televisión, en vez de tener una plataforma de cobro para cada cosa.</p><p>La segunda opción es armar el BSS con <b>componentes</b> elegidos uno por uno, lo que en inglés se llama <i>best of breed</i> (lo mejor de cada clase): un CRM de un proveedor, un catálogo de otro, una facturación de un tercero y quizás la gestión de pedidos desarrollada en casa. Cada pieza puede ser la mejor en lo suyo; a cambio, alguien tiene que integrarlas.</p></div><figure class="fig fig-comparacion" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:720px" role="img" aria-label="Comparación entre una suite convergente y un BSS por componentes. A la izquierda, la suite: un solo bloque con CRM, catálogo, pedidos, cobro, facturación y cobranza sobre una única base de datos, con una sola conexión al OSS. A la derecha, los componentes: seis bloques de tres proveedores distintos y uno propio, cada uno con su base de datos, unidos por una capa de integración. Debajo, una tabla de cinco criterios: la suite gana en tiempo para arrancar y en costo de integración; los componentes ganan en flexibilidad, en dependencia del proveedor y en facilidad para cambiar una pieza.">
+  <defs>
+    <symbol id="b122-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  </defs>
+
+  
+  <text x="240" y="30" text-anchor="middle" class="t t-b">Suite convergente</text>
+  <text x="240" y="48" text-anchor="middle" class="t t-s t-m">un proveedor · un modelo de datos</text>
+  <rect x="40" y="62" width="400" height="168" rx="12" class="d-sis" style="stroke-width:2"/>
+  <g class="t t-s" text-anchor="middle">
+    <rect x="56" y="76" width="116" height="36" rx="7" class="caja"/><text x="114" y="99">CRM</text>
+    <rect x="182" y="76" width="116" height="36" rx="7" class="caja"/><text x="240" y="99">Catálogo</text>
+    <rect x="308" y="76" width="116" height="36" rx="7" class="caja"/><text x="366" y="99">Pedidos</text>
+    <rect x="56" y="122" width="116" height="36" rx="7" class="caja"/><text x="114" y="145">Cobro</text>
+    <rect x="182" y="122" width="116" height="36" rx="7" class="caja"/><text x="240" y="145">Facturación</text>
+    <rect x="308" y="122" width="116" height="36" rx="7" class="caja"/><text x="366" y="145">Cobranza</text>
+  </g>
+  <rect x="56" y="172" width="368" height="44" rx="7" class="caja"/>
+  <use href="#b122-db" x="150" y="179" width="30" height="30" class="ico"/>
+  <text x="190" y="199" class="t t-s">una sola base de datos</text>
+  <line x1="240" y1="230" x2="240" y2="262" class="ln" style="stroke-width:2"/>
+  <rect x="170" y="262" width="140" height="30" rx="7" class="d-oper"/><text x="240" y="282" text-anchor="middle" class="t t-s k-oper">OSS</text>
+
+  
+  <text x="720" y="30" text-anchor="middle" class="t t-b">Componentes</text>
+  <text x="720" y="48" text-anchor="middle" class="t t-s t-m">lo mejor de cada clase · varios proveedores</text>
+  <g class="t t-s" text-anchor="middle">
+    <rect x="520" y="62" width="124" height="56" rx="8" class="caja"/><text x="582" y="84">CRM</text><text x="582" y="104" class="t-m">proveedor A</text>
+    <rect x="658" y="62" width="124" height="56" rx="8" class="caja"/><text x="720" y="84">Catálogo</text><text x="720" y="104" class="t-m">proveedor B</text>
+    <rect x="796" y="62" width="124" height="56" rx="8" class="caja"/><text x="858" y="84">Pedidos</text><text x="858" y="104" class="t-m">desarrollo propio</text>
+    <rect x="520" y="182" width="124" height="56" rx="8" class="caja"/><text x="582" y="204">Cobro</text><text x="582" y="224" class="t-m">proveedor C</text>
+    <rect x="658" y="182" width="124" height="56" rx="8" class="caja"/><text x="720" y="204">Facturación</text><text x="720" y="224" class="t-m">proveedor C</text>
+    <rect x="796" y="182" width="124" height="56" rx="8" class="caja"/><text x="858" y="204">Cobranza</text><text x="858" y="224" class="t-m">proveedor A</text>
+  </g>
+  <rect x="510" y="132" width="420" height="36" rx="8" class="d-sis" style="stroke-width:2"/>
+  <text x="720" y="155" text-anchor="middle" class="t t-s t-b k-sis">capa de integración: APIs y eventos</text>
+  <g class="ln">
+    <line x1="582" y1="118" x2="582" y2="132"/><line x1="720" y1="118" x2="720" y2="132"/><line x1="858" y1="118" x2="858" y2="132"/>
+    <line x1="582" y1="168" x2="582" y2="182"/><line x1="720" y1="168" x2="720" y2="182"/><line x1="858" y1="168" x2="858" y2="182"/>
+  </g>
+  <line x1="720" y1="238" x2="720" y2="262" class="ln" style="stroke-width:2"/>
+  <rect x="650" y="262" width="140" height="30" rx="7" class="d-oper"/><text x="720" y="282" text-anchor="middle" class="t t-s k-oper">OSS</text>
+
+  
+  <line x1="40" y1="318" x2="920" y2="318" class="ln" style="stroke:var(--line)"/>
+  <text x="56" y="342" class="t t-xs t-b t-m">CRITERIO</text>
+  <text x="600" y="342" text-anchor="middle" class="t t-xs t-b t-m">SUITE</text>
+  <text x="800" y="342" text-anchor="middle" class="t t-xs t-b t-m">COMPONENTES</text>
+  <g class="t">
+    <text x="56" y="376">Tiempo para arrancar</text>
+    <text x="56" y="412">Costo de integración</text>
+    <text x="56" y="448">Flexibilidad para elegir cada pieza</text>
+    <text x="56" y="484">Independencia del proveedor</text>
+    <text x="56" y="520">Cambiar una pieza sin tocar las demás</text>
+  </g>
+  <g class="ln" style="stroke:var(--line)">
+    <line x1="40" y1="390" x2="920" y2="390"/><line x1="40" y1="426" x2="920" y2="426"/><line x1="40" y1="462" x2="920" y2="462"/><line x1="40" y1="498" x2="920" y2="498"/>
+  </g>
+  <g style="stroke:var(--d-sis);stroke-width:2">
+    <circle cx="600" cy="371" r="8" style="fill:var(--d-sis)"/><circle cx="800" cy="371" r="8" style="fill:none"/>
+    <circle cx="600" cy="407" r="8" style="fill:var(--d-sis)"/><circle cx="800" cy="407" r="8" style="fill:none"/>
+    <circle cx="600" cy="443" r="8" style="fill:none"/><circle cx="800" cy="443" r="8" style="fill:var(--d-sis)"/>
+    <circle cx="600" cy="479" r="8" style="fill:none"/><circle cx="800" cy="479" r="8" style="fill:var(--d-sis)"/>
+    <circle cx="600" cy="515" r="8" style="fill:none"/><circle cx="800" cy="515" r="8" style="fill:var(--d-sis)"/>
+  </g>
+  <text x="480" y="550" text-anchor="middle" class="t t-s t-m">Punto lleno: la opción que gana en esa fila. En la práctica, casi todos mezclan las dos.</text>
+</svg></div><figcaption><b>Una suite o varios componentes.</b> A la izquierda, la suite convergente: un solo bloque de color tierra con las seis piezas adentro, sobre una única base de datos, y una sola línea hacia el OSS. A la derecha, los componentes: seis bloques separados, de tres proveedores distintos y uno propio, cada uno con su base de datos y unidos por la capa de integración. Debajo, la tabla compara cinco criterios: tiempo para arrancar, costo de integración, flexibilidad para elegir cada pieza, independencia del proveedor y cambiar una pieza sin tocar las demás. Los puntos llenos marcan qué opción gana en cada fila.</figcaption></figure><div class="prose"><p>Ninguna gana siempre. Las ventajas de la suite son la rapidez para arrancar, un modelo de datos coherente (el cliente del CRM y el de la factura son el mismo registro) y un solo responsable cuando algo falla. Su riesgo es la <b>dependencia del proveedor</b> (<i>vendor lock-in</i>): cambiar una pieza suele ser imposible sin cambiar todo, y el proveedor decide el ritmo de las mejoras y el precio de las licencias.</p><p>Los componentes dan <b>flexibilidad</b>: se cambia el CRM sin tocar la facturación, se elige lo mejor del mercado en cada pieza y se negocia con varios proveedores. El precio es la <b>integración</b> (<i>integration</i>): cada pieza trae su propio modelo de datos, y alguien tiene que traducir el cliente de un sistema al cliente del otro, mantener esas traducciones vivas cuando un proveedor saca una versión nueva y responder cuando el dato no coincide.</p><p>En la práctica casi todos mezclan: una suite para el núcleo del cobro y componentes alrededor para lo que los diferencia, como la app. Para que esa mezcla no se vuelva una maraña, la industria propone el marco <b>ODA</b> (<i>Open Digital Architecture</i>, arquitectura digital abierta) del TM Forum, que el capítulo 2 presenta: el BSS armado con componentes de funciones bien delimitadas que se hablan con las <b>Open APIs</b> (las interfaces abiertas del TM Forum, con nombre y número). Un componente que cumple las APIs del catálogo o del pedido se puede reemplazar por otro que cumpla las mismas, como una pieza de un juego de construcción.</p><p>El mapa de todos los sistemas del operador, no solo los del negocio, y los marcos para dibujarlo están en el curso <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de sistemas de un telco</a>. Aquí nos quedamos dentro del BSS.</p></div></section>
+<section><h2>Cómo se hablan los sistemas: punto a punto, bus de integración y eventos</h2><div class="prose"><p>Vuelve al jueves a las 11:05. El OSS termina el alta de Carmen y le avisa al BSS que la orden de servicio <code>OS-77120</code> quedó completa. Varios sistemas tienen que hacer algo: la gestión de pedidos cierra el pedido <code>PC-48213</code>; la facturación abre la cuenta <code>CF-48214</code> y empieza a contar los días de servicio desde el 5 de diciembre; el CRM marca a Carmen como «activa»; las notificaciones le mandan «¡Ya tienes Internet!». ¿Cómo se entera cada uno?</p><p>Las formas de cablear esa conversación, con sus ventajas y sus costos en todo el mapa del operador, están a fondo en el capítulo <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/09-apis-eventos-y-buses.html" target="_blank" rel="noopener">«Cómo se hablan los sistemas: APIs, eventos y buses»</a> del curso Arquitectura de sistemas de un telco, y cómo se construyen, en el curso <a href="https://aaramirez.github.io/backend/temario.html" target="_blank" rel="noopener">Backend y APIs</a>. Aquí va el resumen y lo que cada forma significa para la factura de Carmen.</p><p><b>Punto a punto</b> (<i>point-to-point integration</i>). La gestión de pedidos llama, una por una, a la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) de la facturación, a la del CRM y a la de las notificaciones. Es lo más directo, pero si cada uno de <i>n</i> sistemas habla con todos los demás, hacen falta <i>n</i> × (<i>n</i> − 1) ÷ 2 conexiones: con los 9 del pedido de Carmen, 36. Y cada llamada tiene que saber qué hacer si el otro lado no contesta: si la facturación estaba caída y nadie repitió la llamada, Carmen queda activa en el CRM y sin cuenta, navegando sin factura.</p><p><b>Bus de integración</b> (<i>Enterprise Service Bus</i>, ESB, bus de servicios empresarial). Un programa en el medio al que cada sistema se conecta una sola vez y que recibe, traduce y entrega los mensajes. Con <i>n</i> sistemas hacen falta <i>n</i> conexiones, no <i>n</i> × (<i>n</i> − 1) ÷ 2. Su riesgo es que, como traduce, con los años se llena de reglas de negocio que nadie documenta. MuleSoft y WSO2 son ejemplos públicos del mercado.</p><p><b>Eventos.</b> La gestión de pedidos <b>publica un evento</b> (<i>event</i>), un mensaje corto que dice «el pedido <code>PC-48213</code> pasó a <code>completed</code> el 5 de diciembre a las 11:05», en un <b>intermediario de mensajes</b> (<i>message broker</i>), que se lo entrega a todos los que se <b>suscribieron</b> (<i>subscribed</i>). Es el patrón de <b>publicar y suscribir</b> (<i>publish/subscribe</i>); Apache Kafka y RabbitMQ son ejemplos públicos del mercado. Quien publica no sabe quién escucha, y si la facturación está en mantenimiento, el intermediario le guarda el evento: el pedido de Carmen se demora, no se pierde.</p></div><figure class="fig fig-flujo" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 600" style="min-width:780px" role="img" aria-label="Flujo del cierre del pedido de Carmen con eventos. Participantes: OSS, gestión de pedidos, intermediario de mensajes, facturación, CRM y notificaciones. Uno: el OSS avisa que la orden OS-77120 está completa. Dos: la gestión de pedidos cierra el pedido PC-48213. Tres: publica un solo evento de cambio de estado en el intermediario. Cuatro: el intermediario intenta entregarlo a la facturación, que está en mantenimiento, y lo guarda. Cinco: lo entrega al CRM, que marca a Carmen como activa. Seis: lo entrega a las notificaciones, que le mandan un mensaje. Siete: cuando la facturación vuelve, recibe el evento y abre la cuenta CF-48214 con inicio el 5 de diciembre. Cada suscriptor confirma la recepción.">
+  <defs>
+    <marker id="b123-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="b123-fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b123-fm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+
+  
+  <g class="t t-s t-b" text-anchor="middle">
+    <rect x="16" y="14" width="108" height="48" rx="9" class="d-oper"/><text x="70" y="36" class="k-oper">OSS</text><text x="70" y="52" class="t-m" style="font-weight:400">gestor de órdenes</text>
+    <rect x="146" y="14" width="108" height="48" rx="9" class="d-sis"/><text x="200" y="36">Pedidos</text><text x="200" y="52" class="t-m" style="font-weight:400">BSS</text>
+    <rect x="276" y="14" width="128" height="48" rx="9" class="caja" style="stroke:var(--accent);stroke-width:2"/><text x="340" y="36">Intermediario</text><text x="340" y="52" class="t-m" style="font-weight:400">de mensajes</text>
+    <rect x="426" y="14" width="108" height="48" rx="9" class="d-sis"/><text x="480" y="36">Facturación</text><text x="480" y="52" class="t-m" style="font-weight:400">BSS</text>
+    <rect x="546" y="14" width="108" height="48" rx="9" class="d-sis"/><text x="600" y="36">CRM</text><text x="600" y="52" class="t-m" style="font-weight:400">BSS</text>
+    <rect x="666" y="14" width="108" height="48" rx="9" class="d-sis"/><text x="720" y="36">Notificaciones</text><text x="720" y="52" class="t-m" style="font-weight:400">BSS</text>
+  </g>
+  <g>
+    <line x1="70" y1="62" x2="70" y2="560" class="vida"/>
+    <line x1="200" y1="62" x2="200" y2="560" class="vida"/>
+    <line x1="340" y1="62" x2="340" y2="560" class="vida"/>
+    <line x1="480" y1="62" x2="480" y2="560" class="vida"/>
+    <line x1="600" y1="62" x2="600" y2="560" class="vida"/>
+    <line x1="720" y1="62" x2="720" y2="560" class="vida"/>
+  </g>
+
+  
+  <text x="76" y="100" class="t t-s">① <tspan class="t-mono">OS-77120</tspan></text>
+  <text x="76" y="114" class="t t-s t-mono">completed</text>
+  <line x1="70" y1="124" x2="198" y2="124" class="ln s-apl" style="stroke:var(--d-oper);stroke-width:2.2" marker-end="url(#b123-fo)"/>
+  <text x="18" y="140" class="t t-xs t-m">JUE 11:05</text>
+
+  
+  <rect x="188" y="146" width="24" height="40" rx="3" class="d-sis"/>
+  <text x="218" y="162" class="t t-s">② cierra</text>
+  <text x="218" y="178" class="t t-s t-mono">PC-48213</text>
+
+  
+  <text x="206" y="210" class="t t-s">③ publica 1 evento</text>
+  <line x1="200" y1="222" x2="338" y2="222" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#b123-fl)"/>
+  <text x="206" y="240" class="t t-xs t-m">STATE CHANGE</text>
+
+  
+  <text x="348" y="270" class="t t-s">④ entrega</text>
+  <line x1="340" y1="280" x2="466" y2="280" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#b123-fl)"/>
+  <g style="stroke:var(--warm);stroke-width:3"><line x1="470" y1="270" x2="490" y2="290"/><line x1="490" y1="270" x2="470" y2="290"/></g>
+  <text x="496" y="276" class="t t-s" style="fill:var(--warm)">en mantenimiento:</text>
+  <text x="496" y="292" class="t t-s" style="fill:var(--warm)">el evento queda guardado</text>
+  <rect x="328" y="280" width="24" height="170" rx="3" class="caja" style="stroke:var(--warm);stroke-dasharray:4 3"/>
+
+  
+  <text x="358" y="320" class="t t-s">⑤ entrega</text>
+  <line x1="352" y1="330" x2="598" y2="330" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b123-fl)"/>
+  <text x="608" y="326" class="t t-s">Carmen:</text>
+  <text x="608" y="342" class="t t-s">«activa»</text>
+  <line x1="600" y1="352" x2="354" y2="352" class="ln ln-d" marker-end="url(#b123-fm)"/>
+  <text x="480" y="368" text-anchor="middle" class="t t-xs t-m">RECIBIDO</text>
+
+  
+  <text x="358" y="392" class="t t-s">⑥ entrega</text>
+  <line x1="352" y1="402" x2="718" y2="402" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b123-fl)"/>
+  <text x="728" y="398" class="t t-s">SMS: «¡Ya tienes</text>
+  <text x="728" y="414" class="t t-s">Internet!»</text>
+  <line x1="720" y1="424" x2="354" y2="424" class="ln ln-d" marker-end="url(#b123-fm)"/>
+  <text x="540" y="440" text-anchor="middle" class="t t-xs t-m">RECIBIDO</text>
+
+  
+  <text x="18" y="474" class="t t-xs t-m">JUE 11:40</text>
+  <text x="358" y="474" class="t t-s">⑦ reintenta</text>
+  <line x1="352" y1="484" x2="478" y2="484" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#b123-fl)"/>
+  <text x="488" y="480" class="t t-s">abre <tspan class="t-mono">CF-48214</tspan></text>
+  <text x="488" y="496" class="t t-s">con inicio el 5 de diciembre</text>
+  <line x1="480" y1="510" x2="354" y2="510" class="ln ln-d" marker-end="url(#b123-fm)"/>
+  <text x="416" y="526" text-anchor="middle" class="t t-xs t-m">RECIBIDO</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M820 96v50" class="ln" style="stroke:var(--d-oper);stroke-width:3"/><text x="832" y="116" class="k-oper">AVISO DE</text><text x="832" y="130" class="k-oper">LA RED</text>
+    <path d="M820 160v82" class="ln s-apl" style="stroke-width:3"/><text x="832" y="192" class="k-apl">PUBLICACIÓN</text><text x="832" y="206" class="t-m">una vez, sin</text><text x="832" y="220" class="t-m">saber quién escucha</text>
+    <path d="M820 262v270" class="ln s-apl" style="stroke-width:3"/><text x="832" y="380" class="k-apl">REPARTO</text><text x="832" y="394" class="t-m">una copia por</text><text x="832" y="408" class="t-m">suscriptor; el que</text><text x="832" y="422" class="t-m">está caído la recibe</text><text x="832" y="436" class="t-m">al volver</text>
+  </g>
+  <text x="480" y="586" text-anchor="middle" class="t t-s t-m">Línea continua: el evento entregado. Punteada: el intento fallido y las confirmaciones.</text>
+</svg></div><figcaption><b>El cierre del pedido de Carmen, contado con eventos.</b> Seis participantes arriba: el OSS, la gestión de pedidos, el intermediario de mensajes, la facturación, el CRM y las notificaciones; el tiempo corre hacia abajo. ① El OSS avisa que la orden <code>OS-77120</code> está <code>completed</code>. ② La gestión de pedidos cierra el pedido <code>PC-48213</code> y ③ publica un solo evento de cambio de estado. ④ El intermediario intenta entregárselo a la facturación, que está en mantenimiento: la copia queda guardada. ⑤ Se lo entrega al CRM, que marca a Carmen como activa, y ⑥ a las notificaciones, que le mandan el mensaje; cada uno confirma con un «recibido». ⑦ Cuando la facturación vuelve, el intermediario reintenta y la facturación abre la cuenta <code>CF-48214</code> con fecha de inicio el 5 de diciembre. A la derecha, las fases: el aviso de la red, la publicación y el reparto.</figcaption></figure><div class="prose"><p>Para el BSS, los eventos traen tres obligaciones que se notan en la factura:</p><ul><li><b>Ser idempotente</b> (<i>idempotent</i>): un evento puede llegar dos veces, y procesarlo dos veces tiene que dar lo mismo que procesarlo una. Si la facturación abre dos cuentas para Carmen, le llegan dos facturas y dos débitos.</li><li><b>Cobrar desde la hora del hecho, no desde la del aviso</b>: si la facturación se entera el viernes, igual cobra desde el jueves 5, la fecha que trae el evento.</li><li><b>Convivir con la consistencia eventual</b> (<i>eventual consistency</i>): durante unos minutos, o unas horas si alguien estaba caído, el CRM dice «activa» y la facturación todavía no tiene la cuenta. El área de atención tiene que saber que eso pasa, para no crear la cuenta a mano y duplicarla.</li></ul><p>Los eventos no reemplazan a las APIs. La <b>API síncrona</b> (<i>synchronous</i>) se usa cuando quien pregunta necesita la respuesta para seguir: ¿la tarjeta fue aprobada?, ¿cuánto saldo tiene este cliente prepago? El <b>evento asíncrono</b> (<i>asynchronous</i>), cuando algo ya pasó y otros reaccionan a su ritmo: el pedido se completó, el pago entró, la factura se emitió.</p><p>Las Open APIs del TM Forum traen el mecanismo de los eventos incorporado. Cada API, como la de pedidos de producto (<b>TMF622</b>, <i>Product Ordering</i>), define un recurso <code>/hub</code> donde otro sistema registra la dirección en la que quiere recibir avisos, y una lista de eventos con nombre: que se creó un pedido, que cambió su estado, que le falta información. Lo verás en la práctica de esta sección.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mapa de integraciones: el aviso del pedido de Carmen</h3></div><p class="hint">Elige cómo se entera la facturación de que el pedido de Carmen se completó: con una llamada directa o con un evento. Después pon la facturación en mantenimiento, haz que el aviso llegue dos veces y cambia la fecha que toma como inicio del cobro. Mira qué sistemas se enteran y qué dice la primera factura de Carmen. Cómo crecen las conexiones al sumar sistemas se prueba en el laboratorio «Crece el mapa» del capítulo 9 de Arquitectura de sistemas de un telco.</p><style>
+[id="12-lab-1"] .b12a-svg{min-width:480px;max-width:680px;margin:0 auto;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-1"] .b12a-svg .nd{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="12-lab-1"] .b12a-svg .nd.caido{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4}
+[id="12-lab-1"] .b12a-svg .nd.bien{stroke:var(--good);stroke-width:2.4}
+[id="12-lab-1"] .b12a-svg .hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+[id="12-lab-1"] .b12a-svg .tt{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle}
+[id="12-lab-1"] .b12a-svg .ts{fill:var(--muted);font-size:11.5px;text-anchor:middle}
+[id="12-lab-1"] .b12a-svg .ts.mal{fill:var(--warm);font-weight:700}
+[id="12-lab-1"] .b12a-svg .fl{stroke:var(--accent);stroke-width:2;fill:none}
+[id="12-lab-1"] .b12a-svg .fl.espera{stroke-dasharray:6 4}
+[id="12-lab-1"] .b12a-svg .fl.rota{stroke:var(--warm);stroke-dasharray:5 4}
+[id="12-lab-1"] .b12a-svg .fx{fill:var(--accent)}
+[id="12-lab-1"] .b12a-svg .fx.rota{fill:var(--warm)}
+[id="12-lab-1"] .b12a-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0}
+[id="12-lab-1"] .b12a-fila>span{font:600 .82rem var(--f-display);color:var(--muted);min-width:9.5em}
+[id="12-lab-1"] .b12a-fac td,[id="12-lab-1"] .b12a-fac th{padding:4px 8px}
+[id="12-lab-1"] .b12a-fac td:last-child,[id="12-lab-1"] .b12a-fac th:last-child{text-align:right;font-family:var(--f-mono)}
+</style>
+<div class="b12a-fila"><span>Cómo se entera la facturación</span>
+  <div class="btns" role="group" aria-label="Patrón de integración">
+    <button type="button" data-p="p2p" aria-pressed="true">Llamada directa</button>
+    <button type="button" data-p="ev" aria-pressed="false">Evento en el intermediario</button>
+  </div>
+</div>
+<div class="b12a-fila"><span>La facturación</span>
+  <div class="btns" role="group" aria-label="Disponibilidad de la facturación">
+    <button type="button" data-f="ok" aria-pressed="true">Disponible</button>
+    <button type="button" data-f="2h" aria-pressed="false">En mantenimiento hasta las 13:00</button>
+    <button type="button" data-f="vie" aria-pressed="false">Caída hasta el viernes 9:00</button>
+  </div>
+</div>
+<div class="b12a-fila"><span>El aviso llega</span>
+  <div class="btns" role="group" aria-label="Cuántas veces llega el aviso">
+    <button type="button" data-r="1" aria-pressed="true">Una vez</button>
+    <button type="button" data-r="2i" aria-pressed="false">Dos veces; la facturación descarta el repetido</button>
+    <button type="button" data-r="2" aria-pressed="false">Dos veces, sin control de repetidos</button>
+  </div>
+</div>
+<div class="b12a-fila"><span>Fecha de inicio del cobro</span>
+  <div class="btns" role="group" aria-label="Qué fecha toma la facturación como inicio">
+    <button type="button" data-d="ev" aria-pressed="true">La del aviso: jueves 5, 11:05</button>
+    <button type="button" data-d="rx" aria-pressed="false">La de cuando se enteró</button>
+  </div>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="b12a-svg" id="b12a-svg" viewBox="0 0 640 250" role="img" aria-label="Cómo llega a la facturación, al CRM y a las notificaciones el aviso de que el pedido de Carmen se completó"></svg></div>
+<div class="tbl"><table class="b12a-fac"><caption style="text-align:left;font:600 .86rem var(--f-display);padding:6px 0" id="b12a-cap">Primera factura de Carmen, domingo 8 de diciembre</caption><tbody id="b12a-fac"></tbody></table></div>
+<div class="readout texto" id="b12a-out" aria-live="polite"></div>
+<p class="hint">La llamada directa no reintenta, como muchas integraciones hechas a mano. Montos en dólares, con el impuesto de ejemplo del 15 % incluido: Hogar 500 + Voz a US$52, prorrateo por días sobre un mes de 30, promoción web del 25 % e instalación bonificada.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee los eventos de una Open API del TM Forum</h3></div><p>Vas a descargar la especificación pública de la API de pedidos de producto (TMF622) desde el repositorio del TM Forum en GitHub y buscar en ella el recurso <code>/hub</code> y los eventos que publica. Solo descargas un archivo de texto a tu carpeta actual; no te conectas a ningún sistema de un operador.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf622.json https://raw.githubusercontent.com/tmforum-apis/TMF622_ProductOrder/main/TMF622-ProductOrder-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path tmf622.json -Pattern '"/hub[^"]*"|"/listener/[A-Za-z]*"' -AllMatches | ForEach-Object { $_.Matches.Value } | Sort-Object -Unique</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Select-String -Path tmf622.json -Pattern '"registerListener"' -Context 0,3</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf622.json https://raw.githubusercontent.com/tmforum-apis/TMF622_ProductOrder/main/TMF622-ProductOrder-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -o '"/hub[^"]*"\|"/listener/[A-Za-z]*"' tmf622.json | sort -u</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 3 '"registerListener"' tmf622.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la lista que devuelve el segundo comando: arriba, <code>/hub</code> y <code>/hub/{id}</code>; debajo, una ruta <code>/listener/…</code> por cada evento.</span></li><li><span>Busca el evento que usaría la facturación para enterarse de que el pedido de Carmen se completó.</span></li><li><span>Lee el resultado del tercer comando: la operación que da de alta a un suscriptor.</span></li></ol><p><b>Qué observar:</b> el <code>/hub</code> es la puerta para suscribirse: otro sistema hace un <code>POST</code> con la dirección donde quiere recibir los avisos (<code>registerListener</code>, «registrar un oyente») y queda anotado. Las rutas <code>/listener/…</code> describen la forma de cada aviso, del lado de quien lo recibe: <code>productOrderCreateEvent</code> (se creó un pedido), <code>productOrderStateChangeEvent</code> (cambió su estado; la que usaría la facturación), <code>productOrderInformationRequiredEvent</code> (al pedido le falta un dato) y otros. Es el patrón de publicar y suscribir de esta sección, escrito en una norma: quien publica no necesita saber quién escucha.</p></div></section>
+<section><h2>Datos maestros: un dueño para el cliente, el producto y el precio</h2><div class="prose"><p>El capítulo 1 dejó una regla: cada dato tiene un solo sistema dueño. El curso Arquitectura de sistemas de un telco le dedica su capítulo <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/02-fuente-de-verdad.html" target="_blank" rel="noopener">«La fuente de verdad»</a>, con los diez datos del operador y su dueño; aquí van los del BSS. Los <b>datos maestros</b> (<i>master data</i>) son los datos que casi todos los sistemas usan y que cambian poco: quién es el cliente, qué productos existen, cuánto valen, qué cuenta paga. Frente a ellos están los <b>datos transaccionales</b> (<i>transactional data</i>), los que nacen todos los días: un pedido, una llamada, una factura, un pago.</p><p>Para cada dato maestro hay que decidir, por escrito, cuál es la <b>fuente de verdad</b> (<i>single source of truth</i>): el único sistema donde ese dato se crea y se cambia. Los demás guardan copias, pero las copias se actualizan <b>desde</b> la fuente, nunca al revés. En el BSS de Fibra Ejemplo, el reparto es este:</p><div class="tbl"><table><thead><tr><th>Dato maestro</th><th>Fuente de verdad</th><th>Open API que lo publica</th><th>Quién guarda copia</th></tr></thead><tbody><tr><td>La persona y sus contactos (Carmen, su documento, su teléfono)</td><td>CRM</td><td>TMF632 (<i>Party</i>), TMF629 (<i>Customer</i>)</td><td>facturación, cobranza, notificaciones</td></tr><tr><td>La cuenta que paga (<code>CF-48214</code>, su ciclo del 8, su medio de pago)</td><td>facturación</td><td>TMF666 (<i>Account</i>)</td><td>CRM, cobranza</td></tr><tr><td>Los productos, sus precios y sus promociones («Hogar 500», US$45; 25 % por 3 meses)</td><td>catálogo</td><td>TMF620 (<i>Product Catalog</i>)</td><td>web, pedidos, facturación</td></tr><tr><td>Lo que cada cliente tiene contratado («Hogar 500 + Voz» desde el 5 de diciembre)</td><td>inventario de producto</td><td>TMF637 (<i>Product Inventory</i>)</td><td>facturación, aseguramiento de ingresos</td></tr><tr><td>El servicio (<code>SRV-48214-01</code>), el puerto, la ONT y el perfil de la red</td><td>inventario del OSS</td><td>(curso OSS)</td><td>atención, aseguramiento de ingresos</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:720px" role="img" aria-label="Cada dato maestro con su dueño. Cuatro columnas. El CRM es dueño de la persona y copian ese dato la facturación, la cobranza y las notificaciones. El catálogo es dueño del producto y el precio, con copias en la web, en pedidos y en la facturación. El inventario de producto es dueño de lo contratado, con copias en la facturación y en aseguramiento de ingresos. La facturación es dueña de la cuenta, con copias en el CRM y en la cobranza. Las flechas bajan siempre del dueño a las copias. Abajo, tachada, una flecha que intenta subir de una copia al dueño: el camino prohibido.">
+  <defs>
+    <marker id="b124-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b124-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <text x="20" y="28" class="t t-xs t-b t-m">FUENTE DE VERDAD</text>
+
+  
+  <rect x="20" y="40" width="215" height="84" rx="10" class="d-sis" style="stroke-width:2"/>
+  <text x="127" y="66" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="127" y="88" text-anchor="middle" class="t t-s">la persona: Carmen,</text>
+  <text x="127" y="104" text-anchor="middle" class="t t-s">documento, teléfono</text>
+  
+  <rect x="255" y="40" width="215" height="84" rx="10" class="d-sis" style="stroke-width:2"/>
+  <text x="362" y="66" text-anchor="middle" class="t t-b">Catálogo</text>
+  <text x="362" y="88" text-anchor="middle" class="t t-s">el producto y el precio:</text>
+  <text x="362" y="104" text-anchor="middle" class="t t-s">«Hogar 500», US$45</text>
+  
+  <rect x="490" y="40" width="215" height="84" rx="10" class="d-sis" style="stroke-width:2"/>
+  <text x="597" y="66" text-anchor="middle" class="t t-b">Inventario de producto</text>
+  <text x="597" y="88" text-anchor="middle" class="t t-s">lo contratado: «Hogar 500</text>
+  <text x="597" y="104" text-anchor="middle" class="t t-s">+ Voz» desde el 5/12</text>
+  
+  <rect x="725" y="40" width="215" height="84" rx="10" class="d-sis" style="stroke-width:2"/>
+  <text x="832" y="66" text-anchor="middle" class="t t-b">Facturación</text>
+  <text x="832" y="88" text-anchor="middle" class="t t-s">la cuenta: CF-48214,</text>
+  <text x="832" y="104" text-anchor="middle" class="t t-s">ciclo del 8, medio de pago</text>
+
+  <text x="34" y="166" class="t t-xs t-b t-m">COPIAS (SE ACTUALIZAN DESDE ARRIBA)</text>
+  <g class="t t-s" text-anchor="middle">
+    <rect x="30" y="184" width="195" height="34" rx="7" class="caja"/><text x="127" y="206">Facturación</text>
+    <rect x="30" y="232" width="195" height="34" rx="7" class="caja"/><text x="127" y="254">Cobranza</text>
+    <rect x="30" y="280" width="195" height="34" rx="7" class="caja"/><text x="127" y="302">Notificaciones</text>
+
+    <rect x="265" y="184" width="195" height="34" rx="7" class="caja"/><text x="362" y="206">Web y app</text>
+    <rect x="265" y="232" width="195" height="34" rx="7" class="caja"/><text x="362" y="254">Pedidos</text>
+    <rect x="265" y="280" width="195" height="34" rx="7" class="caja"/><text x="362" y="302">Facturación</text>
+
+    <rect x="500" y="184" width="195" height="34" rx="7" class="caja"/><text x="597" y="206">Facturación</text>
+    <rect x="500" y="232" width="195" height="34" rx="7" class="caja"/><text x="597" y="254">Aseg. de ingresos</text>
+
+    <rect x="735" y="184" width="195" height="34" rx="7" class="caja"/><text x="832" y="206">CRM (vista 360)</text>
+    <rect x="735" y="232" width="195" height="34" rx="7" class="caja"/><text x="832" y="254">Cobranza</text>
+  </g>
+  <g class="ln" style="stroke:var(--d-sis);stroke-width:2">
+    <line x1="22" y1="124" x2="22" y2="300"/><line x1="22" y1="201" x2="28" y2="201" marker-end="url(#b124-fl)"/><line x1="22" y1="249" x2="28" y2="249" marker-end="url(#b124-fl)"/><line x1="22" y1="297" x2="28" y2="297" marker-end="url(#b124-fl)"/>
+    <line x1="257" y1="124" x2="257" y2="300"/><line x1="257" y1="201" x2="263" y2="201" marker-end="url(#b124-fl)"/><line x1="257" y1="249" x2="263" y2="249" marker-end="url(#b124-fl)"/><line x1="257" y1="297" x2="263" y2="297" marker-end="url(#b124-fl)"/>
+    <line x1="492" y1="124" x2="492" y2="252"/><line x1="492" y1="201" x2="498" y2="201" marker-end="url(#b124-fl)"/><line x1="492" y1="249" x2="498" y2="249" marker-end="url(#b124-fl)"/>
+    <line x1="727" y1="124" x2="727" y2="252"/><line x1="727" y1="201" x2="733" y2="201" marker-end="url(#b124-fl)"/><line x1="727" y1="249" x2="733" y2="249" marker-end="url(#b124-fl)"/>
+  </g>
+
+  
+  <rect x="200" y="350" width="560" height="110" rx="10" class="caja" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+  <text x="220" y="374" class="t t-xs t-b" style="fill:var(--warm)">EL CAMINO PROHIBIDO</text>
+  <rect x="230" y="394" width="170" height="34" rx="7" class="caja"/><text x="315" y="416" text-anchor="middle" class="t t-s">Facturación (copia)</text>
+  <rect x="560" y="394" width="170" height="34" rx="7" class="d-sis"/><text x="645" y="416" text-anchor="middle" class="t t-s">Catálogo (dueño)</text>
+  <line x1="400" y1="411" x2="556" y2="411" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b124-fw)"/>
+  <g style="stroke:var(--warm);stroke-width:3"><line x1="468" y1="398" x2="490" y2="424"/><line x1="490" y1="398" x2="468" y2="424"/></g>
+  <text x="480" y="448" text-anchor="middle" class="t t-s t-m">cambiar el precio en la copia y esperar que «suba» al dueño</text>
+  <text x="480" y="488" text-anchor="middle" class="t t-s t-m">Un dato se crea y se cambia solo en su dueño; las copias lo leen, nunca lo corrigen.</text>
+</svg></div><figcaption><b>Cada dato maestro con su dueño.</b> Cuatro columnas, una por fuente de verdad: el CRM (la persona), el catálogo (el producto y el precio), el inventario de producto (lo contratado) y la facturación (la cuenta). En cada columna, arriba, el dueño en color tierra con el dato que crea; debajo, las copias que otros sistemas guardan, unidas por flechas que bajan siempre desde el dueño. Abajo, en naranja, el camino prohibido: una flecha que intenta subir de una copia al dueño, tachada.</figcaption></figure><div class="prose"><p>Cuando la regla no se cumple, los síntomas son conocidos. La dirección de Carmen se corrige en el CRM pero no en la facturación, y la factura llega a la casa vieja. Mercadeo baja un precio en el catálogo, pero la facturación tiene su propia tabla y sigue cobrando el viejo: cobro de más y reclamos. O al revés: el precio sube, la web lo anuncia y la facturación cobra el anterior durante meses, una fuga como las del capítulo 11.</p><p>Para evitarlo hay tres herramientas: <b>la decisión escrita</b>, una tabla como la de arriba aprobada por las áreas; <b>el mecanismo de copia</b>, en el que el dueño publica un evento y las copias se actualizan solas, en vez de esperar a alguien que lo cargue a mano o a un archivo nocturno; y, en los operadores grandes, la <b>gestión de datos maestros</b> (<i>Master Data Management</i>, MDM), un sistema que junta las versiones de un mismo cliente y arma el <b>registro maestro</b> (<i>golden record</i>), la versión única que todos consultan.</p><p>El precio merece un cuidado especial, porque se mueve en el tiempo. El catálogo no debe guardar «Hogar 500 vale US$45», sino «Hogar 500 vale US$45 <b>desde</b> tal fecha», y cada factura debe usar el precio vigente en el período que cobra. Así, un cambio de precio anunciado para el próximo ciclo se carga hoy, con su fecha de inicio, y no a medianoche por alguien de guardia.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La fuente de verdad</h3></div><p class="hint">Mercadeo sube « + Voz» de US$7 a US$8 desde el ciclo del 8, el de Carmen (los precios incluyen el impuesto). Elige en qué sistema se hace el cambio, cómo llega la copia a la facturación y a qué hora se carga. Mira qué precio anuncia la web, qué dice la factura de Carmen y cuánto se cobra de más o de menos en todo el ciclo.</p><style>
+[id="12-lab-2"] .b12b-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0}
+[id="12-lab-2"] .b12b-fila>span{font:600 .82rem var(--f-display);color:var(--muted);min-width:9.5em}
+[id="12-lab-2"] .b12b-svg{min-width:480px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-2"] .b12b-svg .bx{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="12-lab-2"] .b12b-svg .bx.dueno{stroke:var(--d-sis);stroke-width:2.4}
+[id="12-lab-2"] .b12b-svg .bx.mal{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4}
+[id="12-lab-2"] .b12b-svg .bx.bien{stroke:var(--good);stroke-width:2.4}
+[id="12-lab-2"] .b12b-svg .tt{fill:var(--ink);font-size:13px;font-weight:700}
+[id="12-lab-2"] .b12b-svg .ts{fill:var(--muted);font-size:11.5px}
+[id="12-lab-2"] .b12b-svg .tv{fill:var(--ink);font:700 16px var(--f-mono)}
+[id="12-lab-2"] .b12b-svg .tv.mal{fill:var(--warm)}
+[id="12-lab-2"] .b12b-svg .fl{stroke:var(--muted);stroke-width:1.6;fill:none}
+[id="12-lab-2"] .b12b-svg .fl.on{stroke:var(--accent);stroke-width:2.4}
+[id="12-lab-2"] .b12b-svg .fl.off{stroke-dasharray:4 4;opacity:.6}
+[id="12-lab-2"] .b12b-svg .fx{fill:var(--accent)}
+[id="12-lab-2"] .b12b-fac td,[id="12-lab-2"] .b12b-fac th{padding:4px 8px}
+[id="12-lab-2"] .b12b-fac td:last-child,[id="12-lab-2"] .b12b-fac th:last-child{text-align:right;font-family:var(--f-mono)}
+</style>
+<div class="ctls">
+  <label class="ctl">Precio nuevo de « + Voz» <output id="b12b-pv">US$8,00</output><input type="range" id="b12b-p" min="7.5" max="10" step="0.5" value="8" aria-label="Precio nuevo de la línea de voz en dólares"></label>
+</div>
+<div class="b12b-fila"><span>Dónde se cambia</span>
+  <div class="btns" role="group" aria-label="Dónde se cambia el precio">
+    <button type="button" data-d="cat" aria-pressed="true">Solo en el catálogo</button>
+    <button type="button" data-d="fac" aria-pressed="false">Solo en la facturación</button>
+    <button type="button" data-d="dos" aria-pressed="false">En los dos, a mano</button>
+    <button type="button" data-d="typo" aria-pressed="false">En los dos, con un error de tipeo</button>
+  </div>
+</div>
+<div class="b12b-fila"><span>Cómo llega la copia</span>
+  <div class="btns" role="group" aria-label="Cómo se copia el precio del catálogo a la facturación">
+    <button type="button" data-c="mano" aria-pressed="true">No se copia sola</button>
+    <button type="button" data-c="noche" aria-pressed="false">Archivo nocturno, 22:00</button>
+    <button type="button" data-c="ev" aria-pressed="false">Evento al instante</button>
+  </div>
+</div>
+<div class="b12b-fila"><span>Cuándo se carga</span>
+  <div class="btns" role="group" aria-label="Hora del cambio">
+    <button type="button" data-h="15" aria-pressed="true">Día 7, 15:00</button>
+    <button type="button" data-h="23" aria-pressed="false">Día 7, 23:30</button>
+  </div>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="b12b-svg" id="b12b-svg" viewBox="0 0 600 220" role="img" aria-label="Precio de la línea de voz en el catálogo, en la web, en la copia de la facturación y en el aviso a los clientes"></svg></div>
+<div class="tbl"><table class="b12b-fac"><caption style="text-align:left;font:600 .86rem var(--f-display);padding:6px 0">Factura de Carmen, ciclo del 8 (ya sin promoción, sin llamadas con cargo; precios con impuesto incluido)</caption><tbody id="b12b-fac"></tbody></table></div>
+<div class="readout texto" id="b12b-out" aria-live="polite"></div>
+<p class="hint">El ciclo del 8 corre a la 01:00 del día 8. Los clientes recibieron el aviso del precio nuevo con un mes de anticipación. Los 10.000 clientes del ciclo con « + Voz» son un número de ejemplo.</p></div></section>
+<section><h2>Del operador pequeño al grande</h2><div class="prose"><p>La arquitectura que conviene depende del tamaño y de la etapa del operador. No es lo mismo cobrarle a dos mil clientes de un pueblo que a dos millones en tres países.</p><p><b>El operador pequeño</b>, con unos pocos miles de clientes, suele arrancar con una <b>plataforma de gestión para ISP</b> (<i>ISP management platform</i>; ISP es <i>Internet Service Provider</i>, proveedor de servicios de Internet): un solo producto, casi siempre en la nube, que junta la ficha del cliente, los planes, la facturación, la cobranza, los tickets de soporte y, muchas veces, el corte y la reconexión automáticos conectándose directo al BNG o al router de borde. Splynx, Sonar o UISP son ejemplos públicos del mercado, y en América Latina hay varias plataformas regionales de este tipo. El capítulo 34 de <a href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">«Cómo funciona un telco»</a> las presenta. Su gran ventaja es la velocidad: se puede estar facturando en semanas.</p><p><b>El operador mediano</b>, como Fibra Ejemplo con sus cien mil clientes, empieza a sentir los límites de esa plataforma: quiere promociones más finas, una app propia, ventas a empresas, un orquestador que hable con el OSS por API. Aparece la arquitectura mixta, y la integración pasa a ser un trabajo de tiempo completo.</p><p><b>El operador grande</b>, con millones de clientes, fijo y móvil y varios países, suele usar una suite convergente de la industria (Amdocs, Ericsson, Netcracker u Oracle Communications son ejemplos públicos del mercado) o un BSS por componentes alineado con ODA.</p><div class="tbl"><table><thead><tr><th></th><th>Pequeño (unos miles)</th><th>Mediano (decenas a cientos de miles)</th><th>Grande (millones)</th></tr></thead><tbody><tr><td>Forma típica</td><td>Plataforma de gestión para ISP</td><td>Mixta: núcleo comprado y piezas alrededor</td><td>Suite convergente o componentes ODA</td></tr><tr><td>Integración</td><td>La trae la plataforma</td><td>Capa propia: APIs y eventos</td><td>Intermediario de eventos, MDM, gobierno de APIs</td></tr><tr><td>Quién la sostiene</td><td>El dueño y un técnico</td><td>Un pequeño equipo de sistemas</td><td>Arquitectura, integración y operación por separado</td></tr><tr><td>Su riesgo principal</td><td>Quedarse chico al crecer</td><td>La maraña de integraciones</td><td>La complejidad y el costo</td></tr></tbody></table></div><p>El paso de una fila a la siguiente casi nunca es suave: es una migración, y el capítulo 13 está dedicado a ella. Lo importante aquí es la señal para moverse: cuando el negocio pide algo cada mes y la respuesta es «la plataforma no lo permite», o cuando hay personas copiando datos de una pantalla a otra para cubrir lo que la plataforma no integra.</p></div></section>
+<section><h2>En la nube o en casa</h2><div class="prose"><p>La otra decisión es dónde corren los sistemas. Hay tres respuestas, y casi todos los operadores mezclan las tres.</p><p><b>En casa</b> (<i>on-premises</i>): los servidores son del operador y están en su propio centro de datos o en uno alquilado. El operador controla todo, de las versiones a quién entra a la sala, y los datos nunca salen. A cambio, compra el equipo por adelantado, lo que en finanzas se llama <b>CAPEX</b> (<i>capital expenditure</i>, gasto de capital), y necesita un equipo que lo opere, lo actualice y lo respalde.</p><p><b>En la nube como infraestructura</b> (<i>IaaS</i>, <i>Infrastructure as a Service</i>, infraestructura como servicio): el operador instala su software en servidores alquilados a un proveedor de nube pública, como AWS, Microsoft Azure o Google Cloud (ejemplos públicos del mercado). Paga por uso, como <b>OPEX</b> (<i>operating expenditure</i>, gasto operativo), puede crecer en minutos para el día que corre un ciclo de facturación y achicarse después, pero sigue a cargo de su software.</p><p><b>En la nube como servicio</b> (<i>SaaS</i>, <i>Software as a Service</i>, software como servicio): el operador no instala nada; usa el sistema del proveedor por Internet y paga una suscripción, normalmente por cliente o por usuario. El proveedor se ocupa de los servidores, las copias de respaldo y las versiones nuevas. Es lo más común hoy para el CRM y para las plataformas de gestión para ISP.</p><p>La decisión se toma mirando tres cosas:</p><ul><li><b>Costos</b>: la nube convierte una compra grande en un pago mensual y evita pagar por capacidad ociosa, pero a largo plazo, con una carga estable y grande, puede salir más cara que los servidores propios. La cuenta hay que hacerla con cinco años de horizonte, sumando personas, energía y licencias.</li><li><b>Control</b>: en SaaS el proveedor decide cuándo cambia la versión. Para el núcleo del cobro, donde un cambio mal probado son cien mil facturas mal emitidas, muchos operadores prefieren controlar el calendario.</li><li><b>Cumplimiento</b> (<i>compliance</i>): las leyes de protección de datos personales y, en algunos países, el regulador de telecomunicaciones pueden exigir que ciertos datos se guarden en el país o que el operador pueda auditarlos. La <b>residencia de datos</b> (<i>data residency</i>), el país donde físicamente quedan guardados, se pacta en el contrato con el proveedor de nube y se elige al configurar la <b>región</b> (<i>region</i>), el grupo de centros de datos donde corre el servicio.</li></ul><p>Hay un cuarto criterio, técnico: la <b>latencia</b> (<i>latency</i>), el tiempo que tarda una consulta en ir y volver. El cobro en línea del prepago (capítulo 8) pregunta el saldo en cada llamada, así que suele correr cerca de la red aunque el resto del BSS esté en la nube.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Dónde te atiende un sistema en la nube?</h3></div><p>Vas a mirar qué hay detrás de la dirección de dos proveedores de software en la nube con dos consultas de solo lectura: una al <b>DNS</b> (<i>Domain Name System</i>, sistema de nombres de dominio), que traduce el nombre a una dirección, y otra que pide solo las cabeceras de la página principal.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>nslookup www.salesforce.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -sI https://www.hubspot.com</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>nslookup www.salesforce.com</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -sI https://www.hubspot.com</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la respuesta de <code>nslookup</code>, mira el nombre canónico y los alias: ¿terminan en <code>akamaiedge.net</code>, <code>edgekey.net</code> o algo parecido?</span></li><li><span>En las cabeceras de <code>curl</code>, busca las líneas <code>server:</code> y <code>cf-ray:</code>.</span></li><li><span>Copia una de las direcciones IP que devolvió <code>nslookup</code> y búscala en <a href="https://bgp.he.net/" target="_blank" rel="noopener">bgp.he.net</a> para ver a qué red pertenece.</span></li></ol><p><b>Qué observar:</b> la puerta de entrada no es el centro de datos del proveedor, sino una <b>red de distribución de contenidos</b> (<i>CDN</i>, <i>Content Delivery Network</i>) como Akamai o Cloudflare, con servidores cerca de ti. El final de la cabecera <code>cf-ray</code> es el código de aeropuerto de la ciudad del servidor de Cloudflare que te atendió, por ejemplo <code>-MIA</code> o <code>-GRU</code>. Los datos de los clientes, en cambio, viven en la región que se pactó en el contrato. Desde afuera no se puede saber cuál es: por eso la residencia de datos se pregunta y se firma, no se adivina. El resultado varía según tu país y tu operador.</p></div></section>
+<section><h2>Seguridad de los datos del cliente</h2><div class="prose"><p>El BSS es probablemente el lugar con más datos personales del operador: la ficha de Carmen, a quién llamó y cuándo, cómo paga, si alguna vez se atrasó. Mucho de eso está protegido por las leyes de <b>datos personales</b> (<i>personal data</i>) del país, y el registro de las llamadas, además, por el secreto de las comunicaciones. Una filtración de datos del BSS no es un problema de sistemas: es un problema legal, de reputación y de confianza.</p><p>La seguridad del BSS se apoya en unas pocas prácticas que vale la pena reconocer:</p><ul><li><b>Mínimo privilegio</b> (<i>least privilege</i>): cada persona ve solo lo que necesita para su trabajo. Lucía, la agente de atención, ve la vista 360 de Carmen, pero no exporta la base completa. Se implementa con <b>control de acceso basado en roles</b> (<i>Role-Based Access Control</i>, RBAC): los permisos se dan al rol («agente de atención», «analista de cobranza»), no a cada persona.</li><li><b>Cifrado</b> (<i>encryption</i>): los datos viajan cifrados entre sistemas, con <b>TLS</b> (<i>Transport Layer Security</i>, seguridad de la capa de transporte), y se guardan cifrados en las bases de datos y en las copias de respaldo.</li><li><b>Registro de auditoría</b> (<i>audit log</i>): cada vez que alguien abre la ficha de Carmen, queda anotado quién, cuándo y qué miró. Así se puede responder «¿quién vio mis datos?» y detectar a un empleado que consulta fichas sin motivo, uno de los fraudes internos del capítulo 11.</li><li><b>Enmascaramiento</b> (<i>data masking</i>): en los ambientes de prueba y de desarrollo no se usan datos reales, o se usan con los nombres, documentos y teléfonos reemplazados por valores ficticios. Es una regla que se pone a prueba en cada migración (capítulo 13).</li><li><b>Consentimiento y retención</b>: el BSS guarda para qué autorizó Carmen el uso de sus datos (el capítulo 3 lo trata) y borra o anonimiza lo que ya no hace falta guardar. El TM Forum tiene una Open API para la privacidad, la <b>TMF644</b> (<i>Privacy Management</i>).</li></ul><h3>Los datos de la tarjeta: el BSS no los guarda</h3><p>Carmen dejó registrada su tarjeta para el débito automático. ¿Dónde queda el número? La respuesta correcta es: <b>en ningún sistema del operador</b>. Las marcas de tarjetas exigen a quien guarda, procesa o transmite datos de tarjeta que cumpla la norma <b>PCI DSS</b> (<i>Payment Card Industry Data Security Standard</i>, norma de seguridad de datos de la industria de tarjetas de pago), con controles estrictos y auditorías anuales. Cuantos más sistemas tocan el número, más sistemas entran en el alcance de esas auditorías.</p><p>Por eso el BSS se diseña para no tocarlo. El formulario donde Carmen escribe el número es de la <b>pasarela de pago</b> (<i>payment gateway</i>), incrustado en la web de Fibra Ejemplo; la pasarela guarda la tarjeta y le devuelve al BSS un <b>token</b> (<i>token</i>), un código que representa esa tarjeta y que solo sirve para cobrarle a través de esa pasarela. El BSS guarda el token, la marca, los últimos cuatro dígitos (terminada en 7302) y la fecha de vencimiento (junio), que es todo lo que necesita para cobrar, para mostrarle a Lucía «tarjeta terminada en 7302» y para saber que después de junio esa tarjeta deja de servir. El capítulo 9 cuenta qué pasa el 23 de julio, cuando nadie la había cambiado. Si alguien robara la base del BSS, se llevaría tokens que no sirven fuera de esa pasarela. La Open API de medios de pago, la <b>TMF670</b> (<i>Payment Methods</i>), guarda justamente esa referencia, no el número.</p></div><figure class="fig fig-flujo" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 540" style="min-width:760px" role="img" aria-label="Flujo del débito automático de Carmen sin que el BSS guarde el número de tarjeta. Participantes: Carmen en la web, el BSS, la pasarela de pago y el banco emisor; la pasarela y el banco están dentro de una zona marcada PCI DSS. Al registrar la tarjeta: uno, Carmen escribe el número en el formulario de la pasarela incrustado en la web; dos, la pasarela lo valida con el banco; tres, lo guarda en su bóveda; cuatro, devuelve al BSS solo un token, la marca, los últimos cuatro dígitos 7302 y el vencimiento en junio. Cada mes: cinco, el BSS pide cobrar la factura con el token; seis, la pasarela cobra con el banco; siete, la pasarela responde aprobado o rechazado.">
+  <defs>
+    <marker id="b125-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="b125-fm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <symbol id="b125-persona" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></g></symbol>
+    <symbol id="b125-candado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+  </defs>
+
+  
+  <rect x="452" y="8" width="496" height="500" rx="12" class="caja" style="stroke:var(--warm);stroke-dasharray:6 4;fill:var(--warm-soft)"/>
+  <use href="#b125-candado" x="462" y="484" width="18" height="18" class="ico"/>
+  <text x="486" y="498" class="t t-xs t-b" style="fill:var(--warm)">ZONA PCI DSS: AQUÍ VIVE EL NÚMERO DE LA TARJETA</text>
+
+  
+  <rect x="30" y="20" width="150" height="50" rx="9" class="caja"/><use href="#b125-persona" x="40" y="31" width="28" height="28" class="ico"/>
+  <text x="76" y="42" class="t t-b">Carmen</text><text x="76" y="59" class="t t-s t-m">en la web</text>
+  <rect x="230" y="20" width="150" height="50" rx="9" class="d-sis"/>
+  <text x="305" y="42" text-anchor="middle" class="t t-b">BSS</text><text x="305" y="59" text-anchor="middle" class="t t-s t-m">pagos y facturación</text>
+  <rect x="490" y="20" width="150" height="50" rx="9" class="caja"/>
+  <text x="565" y="42" text-anchor="middle" class="t t-b">Pasarela</text><text x="565" y="59" text-anchor="middle" class="t t-s t-m">de pago</text>
+  <rect x="760" y="20" width="150" height="50" rx="9" class="caja"/>
+  <text x="835" y="42" text-anchor="middle" class="t t-b">Banco emisor</text><text x="835" y="59" text-anchor="middle" class="t t-s t-m">de la tarjeta</text>
+  <line x1="105" y1="70" x2="105" y2="470" class="vida"/>
+  <line x1="305" y1="70" x2="305" y2="470" class="vida"/>
+  <line x1="565" y1="70" x2="565" y2="470" class="vida"/>
+  <line x1="835" y1="70" x2="835" y2="470" class="vida"/>
+
+  <text x="16" y="96" class="t t-xs t-b t-m">AL REGISTRAR LA TARJETA</text>
+  
+  <text x="114" y="118" class="t t-s">① número completo, en el formulario de la pasarela</text>
+  <line x1="105" y1="128" x2="563" y2="128" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#b125-fl)"/>
+  
+  <text x="574" y="158" class="t t-s">② ¿la tarjeta es válida?</text>
+  <line x1="565" y1="168" x2="833" y2="168" class="ln s-apl" style="stroke-width:2" marker-end="url(#b125-fl)"/>
+  <line x1="835" y1="190" x2="567" y2="190" class="ln ln-d" marker-end="url(#b125-fm)"/>
+  <text x="700" y="206" text-anchor="middle" class="t t-xs t-m">SÍ</text>
+  
+  <rect x="553" y="214" width="24" height="34" rx="3" class="caja" style="stroke:var(--warm)"/>
+  <text x="584" y="236" class="t t-s">③ la guarda en su bóveda</text>
+  
+  <text x="316" y="270" class="t t-s">④ token · marca · •••• 7302 · vence 06</text>
+  <line x1="565" y1="280" x2="307" y2="280" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#b125-fl)"/>
+  <text x="200" y="300" text-anchor="middle" class="t t-s t-m">el BSS guarda solo esto</text>
+
+  <line x1="16" y1="326" x2="440" y2="326" class="ln" style="stroke:var(--line)"/>
+  <text x="16" y="346" class="t t-xs t-b t-m">CADA MES, EN EL VENCIMIENTO</text>
+  
+  <text x="316" y="372" class="t t-s">⑤ cobra la factura con el token</text>
+  <line x1="305" y1="382" x2="563" y2="382" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#b125-fl)"/>
+  
+  <text x="574" y="408" class="t t-s">⑥ cobro con la tarjeta real</text>
+  <line x1="565" y1="418" x2="833" y2="418" class="ln s-apl" style="stroke-width:2" marker-end="url(#b125-fl)"/>
+  
+  <text x="316" y="444" class="t t-s">⑦ aprobado o rechazado</text>
+  <line x1="565" y1="454" x2="307" y2="454" class="ln s-apl" style="stroke-width:2" marker-end="url(#b125-fl)"/>
+
+  <text x="480" y="530" text-anchor="middle" class="t t-s t-m">Si alguien robara la base del BSS, se llevaría tokens que solo sirven a través de esta pasarela.</text>
+</svg></div><figcaption><b>El débito automático de Carmen sin el número de tarjeta en el BSS.</b> Cuatro participantes: Carmen en la web, la pasarela de pago, el BSS y el banco emisor de la tarjeta. ① Carmen escribe el número en el formulario de la pasarela, incrustado en la web. ② La pasarela lo valida con el banco y ③ guarda la tarjeta en su bóveda. ④ Le devuelve al BSS solo un token, la marca, los últimos cuatro dígitos y el vencimiento. Cada mes, ⑤ el BSS pide el cobro de la factura con el token y ⑥ la pasarela cobra con el banco y ⑦ devuelve «aprobado» o «rechazado». La franja de la pasarela y del banco está marcada como zona PCI DSS; el BSS queda afuera.</figcaption></figure><div class="prose"><p>Cómo funcionan las pasarelas por dentro, la tokenización y la autenticación del tarjetahabiente está en el curso <a href="https://aaramirez.github.io/pasarelas-de-pago/" target="_blank" rel="noopener">Pasarelas de pago</a>. Lo que el BSS hace con el pago una vez aprobado, de la aplicación a la factura a la reconexión, es el capítulo 9 de este curso.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región creció integrando cada sistema nuevo con llamadas directas a los que ya tenía. Funcionó hasta que reemplazó su sistema de pagos: el nuevo usaba otra API, y una de las integraciones olvidadas era la que avisaba a la red que un cliente había pagado. Durante un fin de semana, los clientes suspendidos que pagaban en agentes quedaban cortados hasta que alguien de guardia los reconectaba a mano, uno por uno, a medida que llamaban. La corrección inmediata fue un listado diario de «pagados y todavía suspendidos». La de fondo fue un inventario de integraciones, con dueño y documentación para cada una, y un evento único de «pago aplicado» al que se suscriben la cobranza, la red y las notificaciones, en vez de que el sistema de pagos llame a cada uno.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un proyecto propone un sistema nuevo, conviene hacer cuatro preguntas antes de hablar de pantallas: ¿de qué datos va a ser dueño y de cuáles va a guardar copia?, ¿cómo se va a enterar de los cambios: por API, por eventos o por un archivo nocturno?, ¿dónde va a correr y dónde quedan los datos?, ¿quién va a poder ver qué? Si alguna no tiene respuesta, la integración la va a inventar alguien más tarde, y casi siempre a mano.</p></div><div class="prose"><p>El pedido de Carmen atravesó nueve sistemas sin que nadie copiara un dato porque cada uno sabía de qué era dueño y por dónde se enteraba de lo que pasaba en los demás. Lo que te llevas de este capítulo: <b>una arquitectura sana tiene un dueño por dato y contratos claros entre sistemas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa que una suite de BSS sea «convergente»?</summary><p>Que cobra en un mismo sistema el prepago y el postpago, el fijo y el móvil, Internet y la televisión, con un único modelo de datos, en vez de tener una plataforma de cobro para cada cosa.</p></details><details><summary>Un operador tiene 10 sistemas que se hablan todos con todos, punto a punto. ¿Cuántas conexiones necesita, y cuántas con un bus de integración?</summary><p>Punto a punto, 10 × 9 ÷ 2 = 45. Con un bus, 10: una por sistema.</p></details><details><summary>¿Qué gana la gestión de pedidos al publicar un evento en vez de llamar a la facturación, al CRM y a las notificaciones?</summary><p>No necesita saber quién escucha: se suscriben los interesados, se pueden agregar nuevos sin tocarla y, si uno está caído, el intermediario le guarda el evento hasta que vuelve.</p></details><details><summary>¿Por qué un suscriptor de eventos debe ser idempotente?</summary><p>Porque un evento puede llegar dos veces; si procesarlo dos veces no da el mismo resultado que una, se crean cuentas o cargos duplicados.</p></details><details><summary>¿Cuándo conviene una API síncrona y cuándo un evento?</summary><p>La API, cuando quien pregunta necesita la respuesta para seguir (factibilidad, saldo, aprobación de la tarjeta); el evento, cuando algo ya pasó y otros deben reaccionar a su ritmo (pedido completado, pago aplicado).</p></details><details><summary>El precio de un plan está en el catálogo y en una tabla propia de la facturación. ¿Qué riesgo hay y cómo se evita?</summary><p>Que se cambie en uno y no en el otro, y se cobre un precio distinto del anunciado. Se evita con el catálogo como única fuente de verdad, precios con fecha de vigencia y copias que se actualizan solas desde él, por ejemplo con eventos.</p></details><details><summary>¿Qué guarda el BSS de la tarjeta de Carmen?</summary><p>Un token de la pasarela, la marca, los últimos cuatro dígitos y el vencimiento. Nunca el número completo, para quedar fuera del alcance de PCI DSS.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el teorema CAP y qué dice sobre la consistencia de un sistema repartido en varios servidores?<small>Pista: busca «teorema CAP consistencia disponibilidad particiones».</small></li><li>¿Qué es una «cola de mensajes muertos» (<i>dead letter queue</i>) y qué hace un intermediario con un evento que nadie logra procesar?<small>Pista: busca «dead letter queue Kafka RabbitMQ».</small></li><li>¿Qué diferencia hay entre una API REST, una API GraphQL y una basada en gRPC?<small>Pista: busca «REST vs GraphQL vs gRPC».</small></li><li>¿Qué dice la ley de protección de datos personales de tu país sobre guardar datos de clientes en servidores fuera del país?<small>Pista: busca «transferencia internacional de datos personales» y el nombre de tu país.</small></li><li>¿Qué niveles de comercio define PCI DSS y por qué cambian las exigencias según el volumen de transacciones?<small>Pista: busca «PCI DSS merchant levels».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/33-oss-y-bss.html" target="_blank" rel="noopener">OSS y BSS: el mapa de los sistemas de un telco, capítulo 33 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de sistemas de un telco (curso) <small>curso</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">Especificación de la API TMF622 de pedidos de producto (TM Forum en GitHub, inglés) <small>referencia</small></a><a class="vid" href="https://martinfowler.com/articles/201701-event-driven.html" target="_blank" rel="noopener">What do you mean by «Event-Driven»?, de Martin Fowler (inglés) <small>lectura</small></a><a class="vid" href="https://www.enterpriseintegrationpatterns.com/" target="_blank" rel="noopener">Enterprise Integration Patterns: el catálogo de patrones de integración (inglés) <small>referencia</small></a><a class="vid" href="https://www.pcisecuritystandards.org/" target="_blank" rel="noopener">PCI Security Standards Council (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.getElementById('12-lab-1')||document;
+  let pat='p2p', fac='ok', rep='1', fecha='ev';
+  const m=x=>'US$'+x.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const r2=x=>Math.round(x*100+1e-9)/100;
+  function grupo(sel,attr,cb){
+    raiz.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{
+      raiz.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+      cb(b.getAttribute(attr));draw();
+    }));
+  }
+  grupo('[data-p]','data-p',v=>pat=v);
+  grupo('[data-f]','data-f',v=>fac=v);
+  grupo('[data-r]','data-r',v=>rep=v);
+  grupo('[data-d]','data-d',v=>fecha=v);
+  function factura(dia){
+    const d=8-dia, pr=r2(52*d/30), promo=r2(0.25*(pr+52)), tot=r2(pr+52-promo);
+    return {d,pr,promo,tot,imp:r2(tot-tot/1.15)};
+  }
+  function draw(){
+    const caida=fac!=='ok';
+    const perdido=(pat==='p2p'&&caida);
+    const llega=perdido?null:(fac==='ok'?'jueves 11:05':fac==='2h'?'jueves 13:00':'viernes 9:00');
+    const dia=(fecha==='rx'&&fac==='vie')?6:5;
+    const dobles=(!perdido&&rep==='2');
+    const box=(x,y,w,t,s,cls)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="50" rx="9" class="nd '+(cls||'')+'"/><text x="'+(x+w/2)+'" y="'+(y+22)+'" class="tt">'+t+'</text><text x="'+(x+w/2)+'" y="'+(y+39)+'" class="ts'+(cls==='caido'?' mal':'')+'">'+s+'</text>';
+    const flecha=(x1,y1,x2,y2,cls)=>'<path d="M'+x1+' '+y1+' C'+(x1+40)+' '+y1+' '+(x2-40)+' '+y2+' '+x2+' '+y2+'" class="fl '+(cls||'')+'"/><path d="M'+x2+' '+y2+'l-9 -4.5v9z" class="fx '+(cls==='rota'?'rota':'')+'"/>';
+    let h='';
+    h+=box(12,100,96,'OSS','OS-77120 lista');
+    h+=flecha(108,125,140,125,'');
+    h+=box(140,100,120,'Pedidos','cierra PC-48213');
+    let ox=260;
+    if(pat==='ev'){h+='<rect x="292" y="96" width="128" height="58" rx="10" class="hub"/><text x="356" y="120" class="tt">Intermediario</text><text x="356" y="138" class="ts">guarda y reparte</text>';h+=flecha(260,125,292,125,'');ox=420;}
+    h+=flecha(ox,125,466,45,perdido?'rota':(caida?'espera':''));
+    h+=flecha(ox,125,466,125,'');
+    h+=flecha(ox,125,466,205,'');
+    const sFac=perdido?'el aviso se perdió':(caida?'se entera el '+llega:(dobles?'abre dos cuentas':'abre CF-48214'));
+    h+=box(466,20,162,'Facturación',sFac,(caida||dobles)?'caido':'bien');
+    h+=box(466,100,162,'CRM','Carmen, activa','bien');
+    h+=box(466,180,162,'Notificaciones','«¡Ya tienes Internet!»','bien');
+    if(!perdido&&rep!=='1')h+='<text x="'+((ox+466)/2-18)+'" y="'+(pat==='ev'?60:52)+'" class="ts mal">× 2</text>';
+    $('#b12a-svg').innerHTML=h;
+    const L=[];
+    if(perdido){
+      $('#b12a-cap').textContent='Primera factura de Carmen, domingo 8 de diciembre';
+      $('#b12a-fac').innerHTML='<tr><td>No sale: la facturación no sabe que Carmen existe</td><td>—</td></tr>';
+      L.push('<span class="big">Carmen navega sin factura</span>');
+      L.push('<span class="warn">La llamada directa encontró la facturación caída y nadie la repitió. El CRM y las notificaciones sí se enteraron: Carmen figura activa y recibió su mensaje, pero no tiene cuenta. Se pierden US$42,90 en diciembre y US$52 por mes cuando termine la promoción, hasta que un cruce de listas lo encuentre (capítulo 11).</span>');
+    }else{
+      const f=factura(dia), ok=factura(5);
+      $('#b12a-cap').textContent='Primera factura de Carmen, FAC-0104821, domingo 8 de diciembre';
+      $('#b12a-fac').innerHTML='<tr><td>Hogar 500 + Voz, del '+dia+' al 7 de diciembre ('+f.d+' de 30 días)</td><td>'+m(f.pr)+'</td></tr>'
+        +'<tr><td>Hogar 500 + Voz, del 8 de diciembre al 7 de enero</td><td>'+m(52)+'</td></tr>'
+        +'<tr><td>Promoción web −25 % (mes 1 de 3)</td><td>−'+m(f.promo)+'</td></tr>'
+        +'<tr><td>Instalación</td><td>'+m(40)+'</td></tr>'
+        +'<tr><td>Bonificación de la instalación (web)</td><td>−'+m(40)+'</td></tr>'
+        +'<tr><th>Total'+(dobles?' (× 2 cuentas)':'')+'</th><th>'+m(dobles?f.tot*2:f.tot)+'</th></tr>'
+        +'<tr><td>Impuesto de ejemplo incluido (15 %)</td><td>'+m(dobles?r2(f.imp*2):f.imp)+'</td></tr>';
+      const bien=(!dobles&&dia===5);
+      L.push('<span class="big">'+(dobles?'Dos facturas de '+m(f.tot)+': '+m(f.tot*2):'Total '+m(f.tot))+'</span>');
+      if(caida&&pat==='ev')L.push('<span>El intermediario guardó el evento y se lo entregó a la facturación el '+llega+'. El pedido de Carmen se demoró, no se perdió: es la consistencia eventual. Mientras tanto, el CRM ya decía «activa» y la facturación todavía no tenía la cuenta.</span>');
+      else L.push('<span>La facturación se enteró a las 11:05, igual que el CRM y las notificaciones.</span>');
+      if(dia!==5)L.push('<span class="warn">La facturación tomó como inicio el día en que se enteró, no el del alta: cobra desde el 6 y no desde el 5. Son '+m(r2(ok.tot-f.tot))+' de menos en la factura de Carmen, y lo mismo en cada alta que llegue tarde. El aviso trae la hora del hecho; la facturación debe usarla.</span>');
+      if(rep==='2i')L.push('<span class="ok">El aviso llegó dos veces y la facturación reconoció el repetido por su identificador: el segundo no hizo nada. Eso es ser idempotente.</span>');
+      if(dobles)L.push('<span class="warn">El aviso llegó dos veces y la facturación abrió dos cuentas. Carmen recibe dos facturas, el 23 la pasarela le debita dos veces y llama a reclamar: nota de crédito, devolución y una clienta que desconfía de su primera factura.</span>');
+      if(bien)L.push('<span class="ok">Es la factura que Carmen debía recibir: US$42,90, con US$5,60 de impuesto incluido.</span>');
+    }
+    $('#b12a-out').innerHTML=L.join('');
+  }
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.getElementById('12-lab-2')||document;
+  const VIEJO=7, PLAN=45, IMP=0.15, CLIENTES=10000;
+  let donde='cat', copia='mano', hora='15';
+  const m=x=>'US$'+x.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const r2=x=>Math.round(x*100+1e-9)/100;
+  function grupo(sel,attr,cb){
+    raiz.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{
+      raiz.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+      cb(b.getAttribute(attr));calc();
+    }));
+  }
+  grupo('[data-d]','data-d',v=>donde=v);
+  grupo('[data-c]','data-c',v=>copia=v);
+  grupo('[data-h]','data-h',v=>hora=v);
+  $('#b12b-p').addEventListener('input',calc);
+  function calc(){
+    const nuevo=+$('#b12b-p').value; $('#b12b-pv').textContent=m(nuevo);
+    const catCambia=(donde!=='fac');
+    const cat=catCambia?nuevo:VIEJO;
+    let fac=VIEJO, nota='';
+    if(donde==='fac'||donde==='dos')fac=nuevo;
+    if(donde==='typo')fac=nuevo*10;
+    // la copia automática
+    let llega=false;
+    if(copia==='ev'){ if(catCambia){fac=cat;llega=true;nota='El catálogo publicó el cambio y la facturación lo copió al instante.';} else nota='El catálogo no cambió: no hubo evento que copiar.'; }
+    if(copia==='noche'){
+      if(hora==='15'){fac=cat;llega=true;nota='El archivo de las 22:00 copió el catálogo completo en la facturación'+(donde==='fac'?' y pisó el cambio que se había hecho a mano allí.':'.');}
+      else nota='El cambio se cargó después del archivo de las 22:00: la copia llega la noche siguiente, con el ciclo ya emitido.';
+    }
+    if(copia==='mano')nota='Nadie copia: la facturación usa lo que tenga cargado en su propia tabla.';
+    // dibujo
+    const ok=v=>Math.abs(v-nuevo)<1e-9;
+    const caja=(x,y,w,t,s,v,cls)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="74" rx="9" class="bx '+cls+'"/><text x="'+(x+12)+'" y="'+(y+22)+'" class="tt">'+t+'</text><text x="'+(x+12)+'" y="'+(y+39)+'" class="ts">'+s+'</text><text x="'+(x+12)+'" y="'+(y+63)+'" class="tv'+(ok(v)?'':' mal')+'">'+m(v)+'</text>';
+    let h='';
+    h+=caja(16,16,170,'Catálogo','fuente de verdad',cat,ok(cat)?'bien':'mal');
+    h+=caja(16,128,170,'Aviso a clientes','lo que se prometió',nuevo,'bien');
+    h+=caja(414,16,170,'Web y app','leen el catálogo',cat,ok(cat)?'':'mal');
+    h+=caja(414,128,170,'Facturación','su copia del precio',fac,ok(fac)?'bien':'mal');
+    h+='<line x1="186" y1="53" x2="410" y2="53" class="fl on"/><path d="M410 53l-8-4v8z" class="fx"/><text x="298" y="46" text-anchor="middle" class="ts">en línea</text>';
+    const on=(copia==='ev'&&catCambia)||(copia==='noche'&&hora==='15');
+    h+='<path d="M186 70 C300 70 300 165 410 165" class="fl '+(on?'on':'off')+'"/>'+(on?'<path d="M410 165l-8-4v8z" class="fx"/>':'');
+    h+='<text x="200" y="150" class="ts">'+({mano:'sin copia automática',noche:'archivo nocturno',ev:'evento'})[copia]+'</text>';
+    h+='<text x="200" y="168" class="ts">'+(on?'llegó antes del ciclo':'no llegó a tiempo')+'</text>';
+    $('#b12b-svg').innerHTML=h;
+    // factura de Carmen
+    const tot=r2(PLAN+fac), imp=r2(tot-tot/(1+IMP));
+    const totOk=r2(PLAN+nuevo);
+    $('#b12b-fac').innerHTML='<tr><td>Hogar 500</td><td>'+m(PLAN)+'</td></tr><tr><td> + Voz</td><td>'+m(fac)+'</td></tr><tr><th>Total</th><th>'+m(tot)+'</th></tr><tr><td>Impuesto de ejemplo incluido (15 %)</td><td>'+m(imp)+'</td></tr><tr><td>Lo que debía decir</td><td>'+m(totOk)+'</td></tr>';
+    // veredicto
+    const dif=r2(fac-nuevo), L=[];
+    if(Math.abs(dif)<1e-9&&ok(cat))L.push('<span class="ok">Todo coherente: el catálogo, la web, el aviso y la factura dicen lo mismo.</span>');
+    if(dif<-1e-9)L.push('<span class="warn">Fuga: la factura cobra '+m(-dif)+' de menos por cliente. En el ciclo: unos '+m(-dif*CLIENTES)+' que no se cobran, y nadie reclama.</span>');
+    if(dif>1e-9)L.push('<span class="warn">Cobro de más: '+m(dif)+' por cliente, unos '+m(dif*CLIENTES)+' en el ciclo. Llegan los reclamos y las notas de crédito'+(donde==='typo'?'; una revisión de la factura de muestra antes de emitir (capítulo 7) lo habría frenado.':'.')+'</span>');
+    if(!ok(cat))L.push('<span class="warn">La web sigue vendiendo « + Voz» a '+m(cat)+', aunque se avisó '+m(nuevo)+': los clientes nuevos firman un precio y les llega otro.</span>');
+    L.push('<span>'+nota+'</span>');
+    $('#b12b-out').innerHTML=L.join('');
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

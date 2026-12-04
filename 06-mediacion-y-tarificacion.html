@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mediación y tarificación · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="mediacion-y-tarificacion">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 13</span><h1>Mediación y tarificación: contar lo que se usó y ponerle precio</h1><p class="lede">Cada llamada que hace Carmen deja un registro en la red. Antes de llegar a su factura, ese registro viaja en un archivo, pasa por una aduana que lo limpia, lo pone en un formato común y lo asigna a su cuenta, y recién entonces recibe un precio. Este capítulo sigue ese viaje y muestra dónde se pierde o se duplica el dinero.</p></header>
+<section><div class="prose"><p>El 12 de diciembre a las 10:12, Carmen Díaz levanta el teléfono fijo de su casa, la 214 de Las Acacias, y llama al celular de su hermana. Hablan 4 minutos y 25 segundos. Cuando cuelga, la central de voz de Fibra Ejemplo ya escribió una línea que dice, en su idioma, quién llamó, a quién, cuándo y cuánto duró. Esa línea va a recorrer un camino largo: viajará en un archivo junto a miles de otras, la revisará un sistema que desconfía de todo, le pondrá el nombre de Carmen y el número de su cuenta, y otro sistema le pondrá precio: US$0,25. Recién entonces esperará al cierre del ciclo para entrar en una factura.</p><p>Esos dos sistemas son la <b>mediación</b> (<i>mediation</i>), que recoge y limpia los registros de uso, y la <b>tarificación</b> (<i>rating</i>), que les pone precio. Nadie los ve, y casi nadie se acuerda de ellos hasta que un cliente reclama que le cobraron dos veces la misma llamada o hasta que alguien descubre que un mes entero de llamadas nunca llegó a la factura. Este capítulo los abre.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la empresa de agua de una ciudad. Cada casa tiene un medidor, pero los medidores son de varias marcas y cada una muestra la lectura a su manera. Un lector recorre las calles y anota los números; en la oficina, alguien revisa las planillas: descarta la lectura imposible («esta casa gastó más que un estadio»), la que está repetida porque el lector pasó dos veces, y la del medidor que no figura en ningún contrato. Después pasa todo a un formato único y le pone a cada lectura el nombre del dueño de la casa. Recién ahí el área de tarifas aplica el precio: tanto por metro cúbico, más caro si se pasó del consumo básico. Si una planilla se pierde en el camino, esa casa usó agua gratis; si se carga dos veces, paga doble.</p></div><div class="prose"><p>En la analogía, el medidor es la red; la oficina que revisa es la mediación; el área de tarifas es la tarificación, y la cuenta del agua es la factura del capítulo 7.</p></div></section>
+<section><h2>El registro de uso: llamadas, sesiones y consumo de datos</h2><div class="prose"><p>Todo empieza con un <b>registro de uso</b> (<i>usage record</i>): una anotación que deja un equipo de la red cada vez que alguien usa un servicio que podría cobrarse.</p><p>El más antiguo y conocido es el <b>CDR</b> (<i>Call Detail Record</i>, registro de detalle de llamada), que escribe la central de voz por cada llamada. En Fibra Ejemplo, la voz viaja como voz sobre <b>IP</b> (<i>Internet Protocol</i>, el protocolo de Internet) con el protocolo <b>SIP</b> (<i>Session Initiation Protocol</i>, protocolo de inicio de sesión), y el núcleo de voz anota la llamada cuando ve la respuesta del otro lado y la cierra cuando alguien cuelga. El capítulo 22 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">«Voz sobre IP»</a>, cuenta ese recorrido. Así se ve, simplificado, el CDR de la llamada de Carmen tal como lo escribe la central, en el formato propio de su fabricante:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">CDR|NV-NORTE-1|0000918274|20241212101203|20241212101628|025550148|095550172|265|16|TRK-MOV-2</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Diez campos separados por barras: el tipo de registro, la central que lo escribió, un número de secuencia, la hora de inicio y la de fin, el número que llama, el número llamado, la duración en segundos, el motivo del fin de la llamada (16 es «colgó normalmente» en la numeración de causas que usa la telefonía) y la <b>troncal</b> (<i>trunk</i>) por la que salió la llamada hacia el operador móvil. Otro fabricante escribiría lo mismo en otro orden, con otros nombres o en un formato binario; los de la telefonía móvil siguen la norma TS 32.298 del <b>3GPP</b> (<i>3rd Generation Partnership Project</i>, el grupo que escribe las normas de la telefonía móvil), que codifica los CDR en <b>ASN.1</b> (<i>Abstract Syntax Notation One</i>, notación de sintaxis abstracta uno).</p><p>Como no todo uso es una llamada, la industria habla de <b>xDR</b> (cualquier «registro de detalle»), una familia que incluye los registros de sesiones de datos, de mensajes, de eventos (alquilar una película, comprar una recarga) y de tráfico. En la banda ancha fija, el registro de uso de Internet es la <b>contabilidad de RADIUS</b> (<i>RADIUS accounting</i>): el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que atiende las sesiones de los clientes, le avisa al servidor <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios) cuándo empieza cada sesión, cuánto lleva consumido cada quince minutos y cuándo termina, con los bytes de subida y de bajada. Cómo se leen esos registros, con sus trampas (los contadores son acumulados y dan la vuelta), lo explica el curso <a href="https://aaramirez.github.io/bng/05-radius.html" target="_blank" rel="noopener">BNG</a>; el protocolo a fondo está en <a href="https://aaramirez.github.io/radius-y-aaa/temario.html" target="_blank" rel="noopener">RADIUS y AAA</a>.</p><p>Los registros no viajan uno por uno. La central de voz los junta en <b>archivos</b> que cierra cada cierto tiempo (en Fibra Ejemplo, cada quince minutos o cada diez mil registros, lo que pase primero), los numera en orden y los deja en una carpeta de donde la mediación los recoge por <b>SFTP</b> (<i>SSH File Transfer Protocol</i>, protocolo seguro de transferencia de archivos). El número del archivo importa tanto como su contenido: si después del 4127 llega el 4129, falta uno.</p></div><figure class="fig fig-arquitectura" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1000 540" style="min-width:780px" role="img" aria-label="Arquitectura de la mediación. Abajo, la red: el núcleo de voz con archivos de CDR, el BNG con la contabilidad de RADIUS y los routers de los enlaces de empresa con contadores de tráfico. En el medio, la mediación con seis etapas: recolectar, validar, normalizar, quitar duplicados, enriquecer y distribuir, y debajo la cuarentena, adonde van los registros corruptos, duplicados y huérfanos. Arriba, quienes reciben los registros limpios: la tarificación, que pasa los cargos a la facturación; el aseguramiento de ingresos; el control de fraude y la liquidación con otros operadores. A la derecha, aparte, el cobro en línea, que habla con la red durante la llamada.">
+  <defs>
+    <marker id="b61-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b61-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b61-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+
+  
+  <rect x="10" y="10" width="830" height="150" rx="12" class="d-sis" style="fill-opacity:.35"/>
+  <text x="24" y="32" class="t t-xs t-b k-sis">QUIENES USAN LOS REGISTROS LIMPIOS · BSS</text>
+  <rect x="10" y="180" width="830" height="200" rx="12" class="d-sis"/>
+  <text x="24" y="202" class="t t-xs t-b k-sis">MEDIACIÓN</text>
+  <rect x="10" y="400" width="980" height="128" rx="12" class="d-oper"/>
+  <text x="24" y="422" class="t t-xs t-b k-oper">LA RED</text>
+
+  
+  <rect x="30" y="48" width="150" height="54" rx="9" class="caja"/><text x="105" y="71" text-anchor="middle" class="t t-b">Tarificación</text><text x="105" y="89" text-anchor="middle" class="t t-s t-m">les pone precio</text>
+  <rect x="230" y="48" width="150" height="54" rx="9" class="caja"/><text x="305" y="71" text-anchor="middle" class="t t-b">Facturación</text><text x="305" y="89" text-anchor="middle" class="t t-s t-m">capítulo 7</text>
+  <line x1="180" y1="75" x2="227" y2="75" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b61-s)"/>
+  <rect x="430" y="48" width="125" height="54" rx="9" class="caja"/><text x="492" y="71" text-anchor="middle" class="t t-b">Aseguramiento</text><text x="492" y="89" text-anchor="middle" class="t t-s t-m">capítulo 11</text>
+  <rect x="570" y="48" width="125" height="54" rx="9" class="caja"/><text x="632" y="71" text-anchor="middle" class="t t-b">Fraude</text><text x="632" y="89" text-anchor="middle" class="t t-s t-m">patrones raros</text>
+  <rect x="710" y="48" width="120" height="54" rx="9" class="caja"/><text x="770" y="71" text-anchor="middle" class="t t-b">Liquidación</text><text x="770" y="89" text-anchor="middle" class="t t-s t-m">otros operadores</text>
+  <text x="180" y="138" class="t t-s t-m">los mismos registros, con otros ojos →</text>
+
+  
+  <g class="t" text-anchor="middle">
+    <rect x="30" y="222" width="118" height="50" rx="8" class="caja"/><text x="89" y="244" class="t-b t-s">recolectar</text><text x="89" y="260" class="t-s t-m">archivos y totales</text>
+    <rect x="162" y="222" width="118" height="50" rx="8" class="caja"/><text x="221" y="244" class="t-b t-s">validar</text><text x="221" y="260" class="t-s t-m">campos y fechas</text>
+    <rect x="294" y="222" width="118" height="50" rx="8" class="caja"/><text x="353" y="244" class="t-b t-s">normalizar</text><text x="353" y="260" class="t-s t-m">formato común</text>
+    <rect x="426" y="222" width="118" height="50" rx="8" class="caja"/><text x="485" y="244" class="t-b t-s">sin duplicados</text><text x="485" y="260" class="t-s t-m">clave repetida</text>
+    <rect x="558" y="222" width="118" height="50" rx="8" class="caja"/><text x="617" y="244" class="t-b t-s">enriquecer</text><text x="617" y="260" class="t-s t-m">cliente y cuenta</text>
+    <rect x="690" y="222" width="118" height="50" rx="8" class="caja"/><text x="749" y="244" class="t-b t-s">distribuir</text><text x="749" y="260" class="t-s t-m">a quien lo usa</text>
+  </g>
+  <g class="ln" style="stroke:var(--d-sis);stroke-width:2">
+    <line x1="148" y1="247" x2="159" y2="247" marker-end="url(#b61-s)"/>
+    <line x1="280" y1="247" x2="291" y2="247" marker-end="url(#b61-s)"/>
+    <line x1="412" y1="247" x2="423" y2="247" marker-end="url(#b61-s)"/>
+    <line x1="544" y1="247" x2="555" y2="247" marker-end="url(#b61-s)"/>
+    <line x1="676" y1="247" x2="687" y2="247" marker-end="url(#b61-s)"/>
+  </g>
+
+  
+  <rect x="230" y="314" width="400" height="50" rx="8" class="caja" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+  <text x="430" y="335" text-anchor="middle" class="t t-b t-s k-warm">Cuarentena</text>
+  <text x="430" y="352" text-anchor="middle" class="t t-s">corruptos, duplicados y huérfanos, con su motivo</text>
+  <g class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 3">
+    <line x1="221" y1="272" x2="270" y2="311" marker-end="url(#b61-w)"/>
+    <line x1="485" y1="272" x2="460" y2="311" marker-end="url(#b61-w)"/>
+    <line x1="617" y1="272" x2="590" y2="311" marker-end="url(#b61-w)"/>
+  </g>
+
+  
+  <path d="M749 222 V 200 Q 749 190 739 190 H 115 Q 105 190 105 180 V 105" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b61-s)"/>
+  <line x1="492" y1="190" x2="492" y2="105" class="ln" style="stroke:var(--d-sis);stroke-width:1.6" marker-end="url(#b61-s)"/>
+  <line x1="632" y1="190" x2="632" y2="105" class="ln" style="stroke:var(--d-sis);stroke-width:1.6" marker-end="url(#b61-s)"/>
+  <line x1="770" y1="190" x2="770" y2="105" class="ln" style="stroke:var(--d-sis);stroke-width:1.6" marker-end="url(#b61-s)"/>
+
+  
+  <rect x="40" y="440" width="200" height="66" rx="9" class="caja"/><text x="140" y="465" text-anchor="middle" class="t t-b">Núcleo de voz</text><text x="140" y="484" text-anchor="middle" class="t t-s t-m">archivos de CDR, cada 15 min</text>
+  <rect x="290" y="440" width="200" height="66" rx="9" class="caja"/><text x="390" y="465" text-anchor="middle" class="t t-b">BNG y RADIUS</text><text x="390" y="484" text-anchor="middle" class="t t-s t-m">contabilidad de sesiones</text>
+  <rect x="540" y="440" width="200" height="66" rx="9" class="caja"/><text x="640" y="465" text-anchor="middle" class="t t-b">Routers de empresa</text><text x="640" y="484" text-anchor="middle" class="t t-s t-m">contadores cada 5 min</text>
+  <g class="ln" style="stroke:var(--d-oper);stroke-width:2">
+    <path d="M140 440 V 392"/><path d="M390 440 V 392"/><path d="M640 440 V 392"/>
+    <path d="M640 392 H 89 V 275" marker-end="url(#b61-o)"/>
+  </g>
+  <text x="160" y="422" class="t t-s k-oper">archivos y registros, por SFTP</text>
+
+  
+  <rect x="860" y="190" width="120" height="120" rx="10" class="caja" style="stroke:var(--d-sis);stroke-width:1.6"/>
+  <text x="920" y="216" text-anchor="middle" class="t t-b">Cobro</text><text x="920" y="232" text-anchor="middle" class="t t-b">en línea</text>
+  <text x="920" y="254" text-anchor="middle" class="t t-s t-m">pregunta y</text><text x="920" y="270" text-anchor="middle" class="t t-s t-m">descuenta</text><text x="920" y="286" text-anchor="middle" class="t t-s t-m">durante el uso</text>
+  <path d="M140 506 V 518 H 920 V 313" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:1.8" marker-end="url(#b61-s)"/>
+</svg></div><figcaption><b>De la red a la factura.</b> Tres franjas, de abajo hacia arriba. Abajo, en azul, la red: el núcleo de voz con sus archivos de CDR, el BNG con la contabilidad de RADIUS y los routers de los enlaces de empresa con sus contadores de tráfico. En el medio, en color tierra, la mediación, con sus etapas en fila: recolectar, validar, normalizar, quitar duplicados, enriquecer y distribuir; debajo, la cuarentena, adonde van los registros que no pasan. Arriba, quienes reciben los registros limpios: la tarificación, que los manda valorados a la facturación; el aseguramiento de ingresos y el control de fraude, que miran los mismos registros con otros ojos; y la liquidación con otros operadores. A un costado, separado, el cobro en línea, que habla con la red mientras la llamada ocurre.</figcaption></figure></section>
+<section><h2>Mediación: recolectar, validar, normalizar, quitar duplicados y enriquecer</h2><div class="prose"><p>La mediación es una cadena de etapas. Cada una deja pasar lo que sirve y aparta lo que no, y ninguna borra nada: lo que se aparta queda guardado con el motivo, porque un registro descartado por error es dinero perdido.</p><p><b>Recolectar</b> (<i>collect</i>). La mediación va a buscar los archivos de cada equipo, comprueba que la secuencia esté completa y que el archivo no esté cortado, y cuenta cuántos registros trae. Ese número es el <b>total de control</b> (<i>control total</i>): si la central dice que escribió 9.812 registros y a la mediación llegaron 9.811, hay que encontrar el que falta.</p><p><b>Validar</b> (<i>validate</i>). Cada registro se revisa por dentro: que tenga todos los campos obligatorios, que la duración no sea negativa, que la fecha no esté en el futuro ni sea de hace seis meses, que los números tengan la forma de un número. Un registro que no pasa es <b>corrupto</b> y va a la <b>cuarentena</b> (<i>suspense</i>), una zona aparte donde una persona o una regla decide qué hacer con él.</p><p><b>Normalizar</b> (<i>normalize</i>). Cada fabricante escribe a su manera; la mediación lo traduce todo a un <b>formato común</b>. Las fechas pasan a una misma zona horaria, las duraciones a segundos, los números al formato completo con su código de área, y los nombres de los campos a los mismos en todos los registros. Después de esta etapa, una llamada del núcleo de voz de la central Norte y una de la central Sur se ven iguales.</p><p><b>Quitar duplicados</b> (<i>deduplicate</i>). Un archivo que se recogió dos veces, dos equipos redundantes que anotaron la misma llamada, un reenvío después de una falla: los duplicados llegan por muchos caminos. La mediación busca registros con la misma <b>clave</b> (<i>key</i>): el identificador del equipo y su número de secuencia, o la combinación de origen, destino, hora de inicio y duración. El que repite una clave ya vista se aparta.</p><p><b>Enriquecer</b> (<i>enrich</i>). El registro de la red no sabe quién es Carmen; solo sabe que llamó el <code>025550148</code>. La mediación consulta los productos activos del <b>BSS</b> (<i>Business Support Systems</i>, los sistemas del negocio) y le agrega al registro el cliente (<code>48214</code>), la cuenta (<code>CF-48214</code>), el plan, el ciclo de facturación (el del día 8) y, del destino, la <b>clase de llamada</b>: local, a celular, de larga distancia nacional o internacional. Un registro cuya línea no aparece en ningún producto activo no se puede asignar: es un <b>huérfano</b> y también va a la cuarentena. Puede ser una línea de prueba, un alta que todavía no se cerró en el BSS o una baja que la red nunca apagó.</p><p><b>Filtrar, juntar y distribuir.</b> Las llamadas no contestadas (duración cero) no se cobran y se filtran. Las llamadas muy largas, que algunas centrales parten en varios registros parciales, se juntan en uno. Y el resultado se reparte: a la tarificación, pero también al aseguramiento de ingresos (capítulo 11), al control de fraude, a la liquidación con los otros operadores por las llamadas que terminaron en sus redes y al almacén de datos de la empresa.</p></div><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 610" style="min-width:780px" role="img" aria-label="Flujo de una llamada de Carmen hasta la factura. Llamada: Carmen marca un celular y cuelga a los 265 segundos; el núcleo de voz escribe el CDR. Transporte: a los quince minutos el núcleo cierra el archivo y la mediación lo recoge; estado recibido. Mediación: valida y normaliza el registro, comprueba que su clave no esté repetida y pregunta al BSS de quién es la línea 025550148; el BSS contesta cliente 48214, cuenta CF-48214, ciclo del 8; estado asignado. Precio: la tarificación cobra 5 minutos a US$0,05, US$0,25, y lo guarda para el ciclo; estado tarificado. Factura: el 8 de enero el ciclo lo incluye; estado facturado.">
+  <defs>
+    <marker id="b62-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b62-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b62-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <rect x="16" y="14" width="118" height="54" rx="10" class="d-casa"/><text x="75" y="37" text-anchor="middle" class="t t-b">Teléfono</text><text x="75" y="56" text-anchor="middle" class="t t-s">de Carmen</text>
+  <rect x="146" y="14" width="118" height="54" rx="10" class="d-oper"/><text x="205" y="37" text-anchor="middle" class="t t-b">Núcleo de voz</text><text x="205" y="56" text-anchor="middle" class="t t-s">la red</text>
+  <rect x="276" y="14" width="118" height="54" rx="10" class="d-sis"/><text x="335" y="37" text-anchor="middle" class="t t-b">Mediación</text><text x="335" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <rect x="406" y="14" width="118" height="54" rx="10" class="d-sis"/><text x="465" y="37" text-anchor="middle" class="t t-b">Productos</text><text x="465" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <rect x="536" y="14" width="118" height="54" rx="10" class="d-sis"/><text x="595" y="37" text-anchor="middle" class="t t-b">Tarificación</text><text x="595" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <rect x="666" y="14" width="118" height="54" rx="10" class="d-sis"/><text x="725" y="37" text-anchor="middle" class="t t-b">Facturación</text><text x="725" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <g class="vida"><line x1="75" y1="68" x2="75" y2="575"/><line x1="205" y1="68" x2="205" y2="575"/><line x1="335" y1="68" x2="335" y2="575"/><line x1="465" y1="68" x2="465" y2="575"/><line x1="595" y1="68" x2="595" y2="575"/><line x1="725" y1="68" x2="725" y2="575"/></g>
+
+  
+  <line x1="75" y1="102" x2="202" y2="102" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#b62-a)"/>
+  <text x="84" y="95" class="t t-s">① marca 095550172</text>
+  <line x1="75" y1="138" x2="202" y2="138" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#b62-a)"/>
+  <text x="84" y="131" class="t t-s">② cuelga: 265 s</text>
+  <rect x="146" y="152" width="118" height="30" rx="6" class="caja" style="stroke:var(--d-oper)"/><text x="205" y="172" text-anchor="middle" class="t t-s">escribe el CDR</text>
+
+  
+  <line x1="205" y1="222" x2="332" y2="222" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b62-o)"/>
+  <text x="212" y="215" class="t t-s">③ archivo a los 15 min</text>
+
+  
+  <rect x="276" y="246" width="118" height="30" rx="6" class="caja" style="stroke:var(--d-sis)"/><text x="335" y="266" text-anchor="middle" class="t t-s">④ valida, normaliza</text>
+  <rect x="276" y="288" width="118" height="30" rx="6" class="caja" style="stroke:var(--d-sis)"/><text x="335" y="308" text-anchor="middle" class="t t-s">⑤ ¿repetido? no</text>
+  <line x1="335" y1="346" x2="462" y2="346" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b62-s)"/>
+  <text x="342" y="339" class="t t-s">⑥ ¿de quién es la línea?</text>
+  <line x1="465" y1="374" x2="338" y2="374" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b62-s)"/>
+  <text x="342" y="392" class="t t-s t-mono">48214 · CF-48214 · ciclo 8</text>
+
+  
+  <line x1="335" y1="428" x2="592" y2="428" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b62-s)"/>
+  <text x="342" y="421" class="t t-s">⑦ registro limpio y asignado</text>
+  <rect x="520" y="442" width="150" height="30" rx="6" class="caja" style="stroke:var(--d-sis)"/><text x="595" y="462" text-anchor="middle" class="t t-s">⑧ 5 min × 0,05 = 0,25</text>
+  <line x1="595" y1="494" x2="722" y2="494" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b62-s)"/>
+  <text x="602" y="487" class="t t-s">cargo por uso</text>
+
+  
+  <rect x="650" y="526" width="150" height="40" rx="6" class="caja" style="stroke:var(--d-sis)"/><text x="725" y="543" text-anchor="middle" class="t t-s">⑨ 8 de enero:</text><text x="725" y="559" text-anchor="middle" class="t t-s">entra en la factura</text>
+
+  
+  <text x="840" y="92" class="t t-xs t-b t-m">ESTADO (TMF635)</text>
+  <g class="t t-s">
+    <path d="M830 96v94" class="ln" style="stroke:var(--c-apl);stroke-width:3"/><text x="842" y="134" class="t-b">en la red</text><text x="842" y="150" class="t-m">todavía no existe</text><text x="842" y="164" class="t-m">para el BSS</text>
+    <path d="M830 206v32" class="ln" style="stroke:var(--d-oper);stroke-width:3"/><text x="842" y="226" class="t-mono t-b">received</text>
+    <path d="M830 244v148" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="842" y="370" class="t-mono t-b">guided</text><text x="842" y="386" class="t-m">ya tiene dueño</text>
+    <path d="M830 412v94" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="842" y="462" class="t-mono t-b">rated</text><text x="842" y="478" class="t-m">US$0,25, con impuesto</text>
+    <path d="M830 520v50" class="ln" style="stroke:var(--good);stroke-width:3"/><text x="842" y="550" class="t-mono t-b">billed</text>
+  </g>
+  <text x="500" y="600" text-anchor="middle" class="t t-s t-m">De la llamada a la tarificación pasan horas; de la tarificación a la factura, hasta un mes (la voz se cobra por mes vencido).</text>
+</svg></div><figcaption><b>El viaje de una llamada de Carmen.</b> Seis participantes, de izquierda a derecha: el teléfono de Carmen, el núcleo de voz, la mediación, el BSS (catálogo y productos), la tarificación y la facturación. El tiempo corre hacia abajo. En la llamada (① y ②), Carmen marca y cuelga a los 4 minutos 25 segundos, y el núcleo escribe el CDR. En el transporte (③), a los quince minutos el núcleo cierra el archivo y la mediación lo recoge. En la mediación (④ a ⑥), el registro se valida y normaliza, se comprueba que no esté repetido, y la mediación le pregunta al BSS de quién es la línea y recibe el cliente, la cuenta y el ciclo. En el precio (⑦ y ⑧), la tarificación lo valora en US$0,25 y lo guarda para el ciclo. En la factura (⑨), el 8 de enero el ciclo lo incluye. A la derecha, el estado del registro en cada momento, con los nombres de la TMF635: recibido, asignado (guided), tarificado (rated) y facturado (billed).</figcaption></figure><div class="prose"><p>TM Forum, la asociación de la industria que el capítulo 2 presentó, ordena este recorrido en la <b>TMF635</b> (<i>Usage Management</i>, gestión del uso), la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) con que otros sistemas consultan los registros de uso. Su versión 4 le da a cada registro uno de estos estados: <code>received</code> (recibido), <code>rejected</code> (rechazado), <code>recycled</code> (en reproceso, después de la cuarentena), <code>guided</code> (asignado a un cliente y una cuenta), <code>rated</code> (tarificado), <code>rerated</code> (tarificado de nuevo, por ejemplo porque una tarifa estaba mal) y <code>billed</code> (ya incluido en una factura). Así se ve, resumida, la llamada de Carmen cuando sale de la tarificación:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "id": "USO-NV-NORTE-1-0000918274",</span>
+<span class="ln">  "usageDate": "2024-12-12T10:12:03-04:00",</span>
+<span class="ln">  "usageType": "voz",</span>
+<span class="ln">  "status": "rated",</span>
+<span class="ln">  "relatedParty": [ { "id": "48214", "role": "customer" } ],</span>
+<span class="ln">  "usageCharacteristic": [</span>
+<span class="ln">    { "name": "origen", "value": "025550148" },</span>
+<span class="ln">    { "name": "destino", "value": "095550172" },</span>
+<span class="ln">    { "name": "clase", "value": "celular" },</span>
+<span class="ln">    { "name": "segundos", "value": 265 }</span>
+<span class="ln">  ],</span>
+<span class="ln">  "ratedProductUsage": [ {</span>
+<span class="ln">    "ratingDate": "2024-12-13T00:20:00-04:00",</span>
+<span class="ln">    "usageRatingTag": "usage",</span>
+<span class="ln">    "taxIncludedRatingAmount": { "unit": "USD", "value": 0.25 }</span>
+<span class="ln">  } ]</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en el <code>id</code>: está armado con la central y su número de secuencia, la misma clave que usa la etapa de duplicados. Un registro que llega dos veces produce el mismo <code>id</code>, y la segunda vez se reconoce.</p><p>Ahora pasa tú un lote por la planta, y desordénalo.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Planta de mediación</h3></div><p class="hint">Un lote de diez registros de la línea de Carmen y de sus vecinos espera en la entrada. Mete un registro duplicado, uno corrupto, uno de una línea sin cliente o uno de una llamada sin contestar, y aprieta «Procesar el lote». Mira por qué etapa pasa cada registro, cuáles salen hacia la tarificación y cuáles quedan en la cuarentena, con su motivo. Después apaga una etapa y mira qué se cuela.</p><style>
+[id="06-lab-1"] .b6a-tbl{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px}
+[id="06-lab-1"] .b6a-tbl th,[id="06-lab-1"] .b6a-tbl td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+[id="06-lab-1"] .b6a-tbl td.m{font-family:var(--f-mono);font-size:.8rem}
+[id="06-lab-1"] .b6a-tbl td.n{text-align:right;font-family:var(--f-mono)}
+[id="06-lab-1"] .b6a-tbl tr.nuevo td:first-child{box-shadow:inset 3px 0 0 var(--warm)}
+[id="06-lab-1"] .b6a-ok{color:var(--good);font-weight:600}
+[id="06-lab-1"] .b6a-cu{color:var(--warm);font-weight:600}
+[id="06-lab-1"] .b6a-fi{color:var(--muted);font-weight:600}
+[id="06-lab-1"] .b6a-mal{color:var(--warm);font-weight:700}
+[id="06-lab-1"] .b6a-et{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[id="06-lab-1"] .b6a-et span{font:600 .78rem var(--f-display);padding:5px 9px;border-radius:999px;border:1.5px solid var(--d-sis);background:var(--d-sis-s);color:var(--ink)}
+[id="06-lab-1"] .b6a-et span.off{border-style:dashed;background:transparent;color:var(--muted);text-decoration:line-through}
+[id="06-lab-1"] .b6a-et i{color:var(--muted);font-style:normal}
+[id="06-lab-1"] fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+[id="06-lab-1"] fieldset legend{font:600 .8rem var(--f-display);color:var(--muted);padding:0 4px}
+[id="06-lab-1"] fieldset label{font:500 .86rem var(--f-display);display:flex;gap:6px;align-items:center}
+</style>
+<div class="btns" role="group" aria-label="Meter registros en el lote">
+  <button type="button" data-m="dup">+ Duplicado</button>
+  <button type="button" data-m="cor">+ Corrupto</button>
+  <button type="button" data-m="hue">+ Línea sin cliente</button>
+  <button type="button" data-m="cero">+ Sin contestar</button>
+  <button type="button" id="b6a-limpiar">Vaciar lo agregado</button>
+</div>
+<fieldset><legend>Etapas encendidas</legend>
+  <label><input type="checkbox" id="b6a-val" checked> Validar</label>
+  <label><input type="checkbox" id="b6a-dup" checked> Quitar duplicados</label>
+  <label><input type="checkbox" id="b6a-fil" checked> Filtrar sin contestar</label>
+  <label><input type="checkbox" id="b6a-cua" checked> Cuarentena (si no, se borra)</label>
+</fieldset>
+<div class="b6a-et" id="b6a-et" aria-hidden="true"></div>
+<div class="btns"><button type="button" id="b6a-proc" class="primary">Procesar el lote ▶</button></div>
+<div style="overflow-x:auto"><table class="b6a-tbl" id="b6a-tbl"></table></div>
+<div class="readout texto" id="b6a-out" aria-live="polite"></div>
+<p class="hint">Tarifas de Fibra Ejemplo, por minuto iniciado y con el impuesto incluido: celulares US$0,05, larga distancia nacional US$0,03, fijos locales incluidos. Los vecinos y sus líneas son de ejemplo.</p></div></section>
+<section><h2>Tarificación: tarifas, franjas horarias, bolsas y excedentes</h2><div class="prose"><p>Con el registro limpio y asignado, la <b>tarificación</b> le pone precio. Para eso necesita saber cuatro cosas, y todas vienen del catálogo del capítulo 4 o del producto de Carmen: qué clase de llamada es, cuánto cuesta esa clase en su plan, en qué unidad se mide y si tiene algo incluido que se descuente primero.</p><p><b>La clase de llamada</b> sale del número de destino. El sistema tiene una tabla de <b>prefijos</b> (<i>prefixes</i>) y busca el más largo que coincide con el número: <code>09</code> es celular; <code>02</code>, local en la ciudad Norte; otro código de área, larga distancia nacional; <code>00</code>, internacional, y dentro de los internacionales, cada país y a veces cada red tiene su propio prefijo y su propio precio. Buscar el prefijo más largo y no el primero que coincide importa: un destino internacional caro puede compartir los primeros dígitos con uno barato.</p><p><b>La tarifa</b> es el precio por unidad de cada clase. En Fibra Ejemplo, con « + Voz»:</p><div class="tbl"><table><thead><tr><th>Clase de llamada</th><th>Precio, impuesto incluido</th></tr></thead><tbody><tr><td>A fijos locales</td><td>incluidas en el plan</td></tr><tr><td>A celulares</td><td>US$0,05 por minuto</td></tr><tr><td>Larga distancia nacional</td><td>US$0,03 por minuto</td></tr><tr><td>Internacionales</td><td>según el destino</td></tr></tbody></table></div><p><b>La unidad de tasación</b> (<i>rating unit</i>) dice cómo se cuenta el tiempo. Fibra Ejemplo cobra por <b>minuto iniciado</b>: un minuto y un segundo son dos minutos. La llamada de Carmen de 265 segundos son 5 minutos, y 5 × US$0,05 = US$0,25. Otros operadores cobran por segundo, por bloques de 30 segundos o con un primer minuto entero y después por segundo. La regla parece un detalle y no lo es: aplicada a millones de llamadas, mueve una parte visible del ingreso por voz, y por eso en muchos países el regulador obliga a publicarla.</p><p><b>Las franjas horarias</b> (<i>time bands</i>) cambian el precio según la hora o el día: más caro en horario hábil, más barato de noche o el domingo. Fibra Ejemplo no las usa en sus planes de hogar, pero muchos operadores sí, sobre todo en la larga distancia y en los planes de empresa. Para tarificar con franjas, la hora de la llamada tiene que estar bien normalizada: una central con el reloj atrasado una hora mueve llamadas de una franja a otra.</p><p><b>Las bolsas</b> (<i>allowances</i>, <i>bundles</i>) son cantidades incluidas en el plan: «100 minutos a celulares al mes». La tarificación lleva un <b>contador</b> por cliente y por ciclo, y cada llamada consume primero de la bolsa. Lo que pasa de la bolsa es <b>excedente</b> (<i>overage</i>) y se cobra a la tarifa normal o a una especial. Con una bolsa, el orden en que se tarifican las llamadas importa: si una llamada del día 3 llega tarde, después de las del día 20, y la bolsa ya se agotó, se cobra como excedente aunque cuando ocurrió todavía había minutos incluidos.</p><p>El resultado de la tarificación es un <b>cargo por uso</b> (<i>usage charge</i>) con el impuesto incluido, como todos los precios de Fibra Ejemplo, guardado en la cuenta y esperando el cierre del ciclo. Qué parte de él es impuesto lo desglosa la facturación, como explica el capítulo 7. Como Fibra Ejemplo cobra la voz por <b>mes vencido</b>, las llamadas de Carmen del 8 de diciembre al 7 de enero llegan a la factura del 8 de enero.</p><p>Cuando una tarifa estaba mal cargada, los registros ya valorados se vuelven a tarificar con la tarifa correcta, y pasan al estado <code>rerated</code>. Por eso la tarificación guarda siempre el registro de origen junto al importe: sin el origen, no hay forma de corregir.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tarificador</h3></div><p class="hint">Ocho llamadas de la línea de Carmen esperan precio. Cambia la tarifa a celulares, la unidad de tasación (minuto iniciado, bloques de 30 segundos o por segundo), agrega una franja nocturna con descuento y una bolsa de minutos incluidos. Mira el cargo de cada llamada, de dónde sale y cuánto suma el lote frente a la regla de Fibra Ejemplo.</p><style>
+[id="06-lab-2"] .b6b-tbl{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px}
+[id="06-lab-2"] .b6b-tbl th,[id="06-lab-2"] .b6b-tbl td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left}
+[id="06-lab-2"] .b6b-tbl td.n,[id="06-lab-2"] .b6b-tbl th.n{text-align:right;font-family:var(--f-mono)}
+[id="06-lab-2"] .b6b-tbl td.x{font-size:.8rem;color:var(--muted)}
+[id="06-lab-2"] .b6b-bar{height:10px;border-radius:3px;background:var(--d-sis);display:inline-block;vertical-align:middle}
+[id="06-lab-2"] .b6b-bar.b{background:var(--good)}
+[id="06-lab-2"] .b6b-tag{font:600 .72rem var(--f-display);padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:4px}
+</style>
+<div class="ctls">
+  <label class="ctl">Tarifa a celulares, por minuto <output id="b6b-tcv">US$0,05</output><input type="range" id="b6b-tc" min="0.01" max="0.15" step="0.01" value="0.05" aria-label="Tarifa a celulares por minuto"></label>
+  <label class="ctl">Descuento nocturno, de 22:00 a 7:00 <output id="b6b-nv">sin franja</output><input type="range" id="b6b-n" min="0" max="80" step="10" value="0" aria-label="Descuento de la franja nocturna en porcentaje"></label>
+  <label class="ctl">Bolsa de minutos a celulares incluidos <output id="b6b-bv">0 min</output><input type="range" id="b6b-b" min="0" max="60" step="10" value="0" aria-label="Minutos a celulares incluidos en el plan"></label>
+</div>
+<div class="btns" role="group" aria-label="Unidad de tasación" id="b6b-u">
+  <button type="button" data-u="min" aria-pressed="true">Minuto iniciado</button>
+  <button type="button" data-u="30" aria-pressed="false">Bloques de 30 s</button>
+  <button type="button" data-u="seg" aria-pressed="false">Por segundo</button>
+  <button type="button" data-u="1+s" aria-pressed="false">1.er minuto entero, luego por segundo</button>
+</div>
+<div style="overflow-x:auto"><table class="b6b-tbl" id="b6b-tbl"></table></div>
+<div class="readout texto" id="b6b-out" aria-live="polite"></div>
+<p class="hint">Son las llamadas a celulares y de larga distancia de Carmen en su primer período, del 8 de diciembre al 7 de enero (22 y 15 minutos), más una de sus llamadas locales. La regla de Fibra Ejemplo: minuto iniciado, US$0,05 a celulares, US$0,03 de larga distancia nacional, fijos locales incluidos, sin franjas ni bolsa. Precios con el impuesto incluido.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Media y tarifica un lote de llamadas con Python</h3></div><p>Vas a hacer, en pequeño, lo que hace una planta de mediación: un programa de Python que lee ocho registros de la línea de Carmen, aparta los corruptos, los duplicados, las llamadas sin contestar y las líneas sin cliente, y tarifica el resto por minuto iniciado. Los datos están dentro del programa: no lee ni manda nada por la red. Copia el programa en un archivo llamado <code>mediar.py</code>, en una carpeta cualquiera.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import csv, io, math</span>
+<span class="ln"></span>
+<span class="ln">LOTE = """id,origen,destino,inicio,segundos</span>
+<span class="ln">A-1001,025550148,095550172,2024-12-12 10:12:03,265</span>
+<span class="ln">A-1002,025550148,025550101,2024-12-12 10:31:40,180</span>
+<span class="ln">A-1003,025550148,045550190,2024-12-12 12:05:10,412</span>
+<span class="ln">A-1001,025550148,095550172,2024-12-12 10:12:03,265</span>
+<span class="ln">A-1004,025550148,095550172,2024-12-12 15:20:00,0</span>
+<span class="ln">A-1005,025550148,,2024-12-12 18:44:21,-30</span>
+<span class="ln">A-1006,025550999,095550172,2024-12-12 20:02:09,95</span>
+<span class="ln">A-1007,025550148,095550188,2024-12-12 21:15:30,61</span>
+<span class="ln">"""</span>
+<span class="ln">CLIENTES = {"025550148": "48214 / CF-48214"}</span>
+<span class="ln">TARIFAS = {"local": 0.00, "celular": 0.05, "nacional": 0.03}</span>
+<span class="ln"></span>
+<span class="ln">def clase(destino):</span>
+<span class="ln">    if destino.startswith("09"): return "celular"</span>
+<span class="ln">    if destino.startswith("02"): return "local"</span>
+<span class="ln">    return "nacional"</span>
+<span class="ln"></span>
+<span class="ln">vistos, total = set(), 0.0</span>
+<span class="ln">for r in csv.DictReader(io.StringIO(LOTE)):</span>
+<span class="ln">    seg = int(r["segundos"])</span>
+<span class="ln">    if not r["destino"] or seg &lt; 0:</span>
+<span class="ln">        print(r["id"], "rechazado: registro corrupto"); continue</span>
+<span class="ln">    if r["id"] in vistos:</span>
+<span class="ln">        print(r["id"], "descartado: duplicado"); continue</span>
+<span class="ln">    vistos.add(r["id"])</span>
+<span class="ln">    if seg == 0:</span>
+<span class="ln">        print(r["id"], "filtrado: llamada no contestada"); continue</span>
+<span class="ln">    if r["origen"] not in CLIENTES:</span>
+<span class="ln">        print(r["id"], "cuarentena: linea sin cliente"); continue</span>
+<span class="ln">    c = clase(r["destino"])</span>
+<span class="ln">    minutos = math.ceil(seg / 60)</span>
+<span class="ln">    importe = minutos * TARIFAS[c]</span>
+<span class="ln">    total += importe</span>
+<span class="ln">    print(r["id"], CLIENTES[r["origen"]], c, minutos, "min", f"US${importe:.2f}")</span>
+<span class="ln">print(f"Total tarificado: US${total:.2f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 38 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Después ejecútalo desde esa carpeta:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python mediar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 mediar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la salida: cuatro registros se tarifican y cuatro se apartan, cada uno con su motivo. Anota el total.</span></li><li><span>Borra la línea que empieza con <code>if r["id"] in vistos:</code> y la siguiente, vuelve a ejecutar y compara el total.</span></li><li><span>Restaura el archivo y cambia <code>math.ceil(seg / 60)</code> por <code>seg / 60</code> (cobro por segundo). Ejecuta otra vez.</span></li></ol><p><b>Qué observar:</b> con la mediación completa, el lote suma US$0,56: la llamada a celular de 265 segundos son 5 minutos (US$0,25), la de larga distancia de 412 segundos son 7 minutos (US$0,21) y la de 61 segundos son 2 minutos (US$0,10); la local va incluida. Sin la etapa de duplicados, la primera llamada se cobra dos veces y el total sube a US$0,81: un reclamo seguro. Cobrando por segundo, el total baja a unos US$0,48: la unidad de tasación es parte del precio aunque no aparezca en el folleto. Y el registro A-1006 no se perdió: quedó en cuarentena, esperando que alguien averigüe de quién es la línea <code>025550999</code>.</p></div></section>
+<section><h2>Cobro en línea frente a cobro fuera de línea</h2><div class="prose"><p>Todo lo anterior ocurre <b>después</b> de la llamada: la red anota, la mediación limpia, la tarificación valora y la factura cobra semanas más tarde. A eso se le llama <b>cobro fuera de línea</b> (<i>offline charging</i>), y es el modelo natural del <b>postpago</b> (<i>postpaid</i>), donde el cliente usa primero y paga después. Si la mediación tarda un día, no pasa nada: la factura sale igual en su fecha.</p><p>Hay servicios en los que esperar no sirve. Si un cliente tiene US$3 de saldo, la red no puede dejarlo hablar una hora y averiguar después que no le alcanzaba. Para eso existe el <b>cobro en línea</b> (<i>online charging</i>): antes de que la llamada empiece, la red le pregunta a un <b>OCS</b> (<i>Online Charging System</i>, sistema de cobro en línea) si el cliente puede usar el servicio, y el OCS <b>reserva</b> (<i>reserves</i>) una porción de saldo, por ejemplo cinco minutos. Mientras la llamada sigue, la red va pidiendo nuevas porciones; cuando cuelga, informa lo usado y el OCS <b>descuenta</b> (<i>debits</i>) lo justo y libera el resto. Si el saldo se acaba, el OCS contesta «no hay más» y la red corta.</p><p>En las redes móviles, esa conversación usa el protocolo <b>Diameter</b> con su aplicación de control de crédito, definida en la <b>RFC</b> 8506 (<i>Request for Comments</i>, la serie de normas técnicas de Internet), con tres pedidos: uno inicial, varios de actualización y uno final. En las redes móviles de quinta generación (<b>5G</b>), la misma función la cumple la <b>CHF</b> (<i>Charging Function</i>, función de cobro), que atiende tanto el cobro en línea como el fuera de línea; por eso se habla de <b>cobro convergente</b> (<i>convergent charging</i>). La arquitectura de cobro de la telefonía móvil la describe la norma 3GPP TS 32.240.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1000 500" style="min-width:780px" role="img" aria-label="Comparación de cobro fuera de línea y en línea. A la izquierda, fuera de línea: la llamada empieza y termina sin preguntar a nadie, la red escribe el CDR, y horas después la mediación lo recoge y la tarificación lo valora; el cobro llega en la factura; el riesgo lo asume el operador. A la derecha, en línea: antes de conectar la red pide permiso y el OCS reserva cinco minutos de saldo; a los cinco minutos la red informa lo usado y pide más, y el OCS descuenta y reserva otros cinco; al colgar a los siete minutos, la red informa el final y el OCS descuenta lo justo y libera el resto; si no hubiera saldo, el OCS contestaría que no hay más y la red cortaría. El riesgo es nulo porque el cliente pagó antes.">
+  <defs>
+    <marker id="b63-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b63-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b63-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <text x="245" y="24" text-anchor="middle" class="t t-b">Fuera de línea · postpago</text>
+  <text x="755" y="24" text-anchor="middle" class="t t-b">En línea · prepago</text>
+  <line x1="500" y1="10" x2="500" y2="490" class="ln" style="stroke:var(--line)"/>
+
+  
+  <rect x="50" y="40" width="130" height="46" rx="9" class="d-oper"/><text x="115" y="68" text-anchor="middle" class="t t-b">Red</text>
+  <rect x="300" y="40" width="170" height="46" rx="9" class="d-sis"/><text x="385" y="60" text-anchor="middle" class="t t-b">Mediación y</text><text x="385" y="77" text-anchor="middle" class="t t-b">tarificación</text>
+  <line x1="115" y1="86" x2="115" y2="380" class="vida"/><line x1="385" y1="86" x2="385" y2="380" class="vida"/>
+  <rect x="30" y="106" width="170" height="44" rx="7" class="caja" style="stroke:var(--d-oper)"/><text x="115" y="124" text-anchor="middle" class="t t-s">① la llamada empieza</text><text x="115" y="140" text-anchor="middle" class="t t-s">y termina, sin preguntar</text>
+  <line x1="115" y1="186" x2="382" y2="186" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b63-o)"/>
+  <text x="125" y="179" class="t t-s">② el CDR, en un archivo</text>
+  <rect x="300" y="222" width="170" height="44" rx="7" class="caja" style="stroke:var(--d-sis)"/><text x="385" y="240" text-anchor="middle" class="t t-s">③ horas después:</text><text x="385" y="256" text-anchor="middle" class="t t-s">limpia y valora</text>
+  <line x1="385" y1="300" x2="385" y2="340" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="250" y="365" text-anchor="middle" class="t t-s">el cobro llega en la factura, semanas después</text>
+  <rect x="30" y="410" width="440" height="66" rx="10" class="caja" style="stroke:var(--warm)"/>
+  <text x="250" y="437" text-anchor="middle" class="t t-b">El operador presta</text>
+  <text x="250" y="457" text-anchor="middle" class="t t-s t-m">entrega el servicio y confía en que le paguen</text>
+
+  
+  <rect x="550" y="40" width="130" height="46" rx="9" class="d-oper"/><text x="615" y="68" text-anchor="middle" class="t t-b">Red</text>
+  <rect x="820" y="40" width="150" height="46" rx="9" class="d-sis"/><text x="895" y="60" text-anchor="middle" class="t t-b">OCS</text><text x="895" y="77" text-anchor="middle" class="t t-s">cobro en línea</text>
+  <line x1="615" y1="86" x2="615" y2="380" class="vida"/><line x1="895" y1="86" x2="895" y2="380" class="vida"/>
+  <line x1="615" y1="118" x2="892" y2="118" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="624" y="111" class="t t-s">① ¿puede llamar? · pedido inicial</text>
+  <line x1="895" y1="142" x2="618" y2="142" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="680" y="159" class="t t-s">sí: reservo 5 min del saldo</text>
+  <line x1="615" y1="204" x2="892" y2="204" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="624" y="197" class="t t-s">② usó 5 min, ¿más? · actualización</text>
+  <line x1="895" y1="228" x2="618" y2="228" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="680" y="245" class="t t-s">descuento 5, reservo otros 5</text>
+  <line x1="615" y1="290" x2="892" y2="290" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="624" y="283" class="t t-s">③ colgó a los 7 min · pedido final</text>
+  <line x1="895" y1="314" x2="618" y2="314" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b63-s)"/>
+  <text x="680" y="331" class="t t-s">descuento 2, libero 3</text>
+  <line x1="895" y1="362" x2="618" y2="362" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b63-w)"/>
+  <text x="640" y="380" class="t t-s k-warm">sin saldo: «no hay más» y la red corta</text>
+  <rect x="530" y="410" width="440" height="66" rx="10" class="caja" style="stroke:var(--good)"/>
+  <text x="750" y="437" text-anchor="middle" class="t t-b">El cliente pagó antes</text>
+  <text x="750" y="457" text-anchor="middle" class="t t-s t-m">la red nunca entrega más de lo que hay en el saldo</text>
+</svg></div><figcaption><b>Cobrar después o cobrar mientras.</b> Dos diagramas de secuencia lado a lado, con la red y el sistema de cobro como participantes y el tiempo corriendo hacia abajo. A la izquierda, fuera de línea: la llamada empieza y termina sin preguntarle nada a nadie (①), la red escribe el CDR (②), y horas después la mediación lo recoge y la tarificación lo valora (③); el cobro llega en la factura. A la derecha, en línea: antes de conectar, la red pide permiso y el OCS reserva cinco minutos del saldo (①); a los cinco minutos, la red informa lo usado y pide más (②); al colgar, informa el final y el OCS descuenta lo justo y libera el resto (③); si el saldo se acabara, el OCS contestaría «no hay más» y la red cortaría (línea punteada). Abajo de cada lado, quién asume el riesgo: el operador en el primero, nadie en el segundo.</figcaption></figure><div class="prose"><p>La diferencia no es solo técnica. Fuera de línea, <b>el operador presta</b>: entrega el servicio y confía en que le paguen. En línea, <b>el cliente paga antes</b> y la red nunca entrega más de lo que hay. Por eso el cobro en línea es el corazón del <b>prepago</b> (<i>prepaid</i>), y por eso en prepago el corte del servicio no lo decide la cobranza sino el propio OCS, en el momento en que el saldo llega a cero. El capítulo 8 recorre ese modelo con la línea «Prepago 200» de Diego Salas.</p></div></section>
+<section><h2>Internet de tarifa plana: dónde sí importa el uso</h2><div class="prose"><p>Los planes de Internet de Fibra Ejemplo son de <b>tarifa plana</b> (<i>flat rate</i>): Carmen paga US$45 por «Hogar 500» use diez gigabytes o mil. ¿Para qué sirve entonces medir el uso de Internet? Más de lo que parece, en cuatro lugares.</p><p><b>La voz.</b> Es el uso que sí se cobra, y es el ejemplo de todo este capítulo. Aunque el Internet sea plano, cada llamada a celular, de larga distancia o internacional pasa por la mediación y la tarificación.</p><p><b>Los excedentes.</b> Algunos operadores venden planes con un <b>tope de datos</b> (<i>data cap</i>) o con una <b>política de uso razonable</b> (<i>fair use policy</i>): pasado cierto consumo en el mes, cobran un excedente o bajan la velocidad. Para eso, la mediación suma los registros de contabilidad de cada cliente durante el ciclo, y un contador mal leído (sumar los avisos intermedios en lugar de tomar el último, como advierte el curso BNG) le cobra a un cliente un consumo que nunca tuvo. Fibra Ejemplo no tiene topes en sus planes de hogar, pero el mecanismo es el mismo.</p><p><b>La IP fija.</b> Se cobra como un cargo recurrente de US$10 al mes, no por uso. Pero los registros de uso sirven para comprobarla: la contabilidad de RADIUS dice qué dirección tuvo cada sesión, y la mediación, al enriquecer, puede comparar esa dirección con los productos del cliente. Una sesión que usa una dirección del bloque de IP fijas sin un producto «IP fija» en su cuenta es una fuga de ingresos que solo se ve cruzando los dos datos, como en el capítulo 11.</p><p><b>Los enlaces de empresa.</b> Muchos contratos de empresa no son planos. Un esquema común es el <b>percentil 95</b> (<i>95th percentile billing</i>, también llamado facturación por ráfagas, <i>burstable billing</i>): el operador mide el tráfico del enlace cada cinco minutos, ordena todas las mediciones del mes, descarta el 5 % más alto y cobra según la más alta de las que quedan. Así, el cliente puede tener picos cortos sin pagarlos, pero si usa mucho de forma sostenida, paga más. En un mes de 30 días hay 8.640 mediciones de cinco minutos; se descartan las 432 más altas, unas 36 horas de picos, y la que queda arriba es la que se cobra. Esas mediciones no vienen de RADIUS sino de los contadores de tráfico de los routers, que la mediación también recoge.</p></div><figure class="fig fig-comparacion" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 420" style="min-width:760px" role="img" aria-label="Gráfico del percentil 95 de un enlace de empresa. Las mediciones de tráfico de cinco minutos de un mes, ordenadas de menor a mayor: casi todas entre 15 y 60 Mbps. El 5 por ciento más alto, a la derecha, con picos de hasta 300 Mbps, está sombreado y se descarta. Una línea naranja marca el percentil 95, 68 Mbps, que es lo que se cobra. A la derecha, el promedio de 35 Mbps y el máximo de 300 Mbps para comparar.">
+  <line x1="70" y1="340.0" x2="760" y2="340.0" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="344.0" text-anchor="end" class="t t-s t-m">0</text><line x1="70" y1="293.1" x2="760" y2="293.1" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="297.1" text-anchor="end" class="t t-s t-m">50</text><line x1="70" y1="246.2" x2="760" y2="246.2" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="250.2" text-anchor="end" class="t t-s t-m">100</text><line x1="70" y1="199.4" x2="760" y2="199.4" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="203.4" text-anchor="end" class="t t-s t-m">150</text><line x1="70" y1="152.5" x2="760" y2="152.5" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="156.5" text-anchor="end" class="t t-s t-m">200</text><line x1="70" y1="105.6" x2="760" y2="105.6" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="109.6" text-anchor="end" class="t t-s t-m">250</text><line x1="70" y1="58.8" x2="760" y2="58.8" class="ln" style="stroke:var(--grid);stroke-width:1"/><text x="62" y="62.8" text-anchor="end" class="t t-s t-m">300</text>
+  <text x="14" y="24" class="t t-s t-m">Mbps</text>
+  <rect x="725.5" y="34" width="34.5" height="306" style="fill:var(--warm-soft)"/>
+  <text x="719.5" y="52" text-anchor="end" class="t t-s t-b k-warm">5 % más alto →</text><text x="719.5" y="67" text-anchor="end" class="t t-s k-warm">se descarta</text>
+  <rect x="71.0" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="82.5" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="94.0" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="105.5" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="117.0" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="128.5" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="140.0" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="151.5" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="163.0" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="174.5" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="186.0" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="197.5" y="325.9" width="9.5" height="14.1" style="fill:var(--d-oper)"/><rect x="209.0" y="325.8" width="9.5" height="14.2" style="fill:var(--d-oper)"/><rect x="220.5" y="325.8" width="9.5" height="14.2" style="fill:var(--d-oper)"/><rect x="232.0" y="325.7" width="9.5" height="14.3" style="fill:var(--d-oper)"/><rect x="243.5" y="325.7" width="9.5" height="14.3" style="fill:var(--d-oper)"/><rect x="255.0" y="325.6" width="9.5" height="14.4" style="fill:var(--d-oper)"/><rect x="266.5" y="325.5" width="9.5" height="14.5" style="fill:var(--d-oper)"/><rect x="278.0" y="325.4" width="9.5" height="14.6" style="fill:var(--d-oper)"/><rect x="289.5" y="325.3" width="9.5" height="14.7" style="fill:var(--d-oper)"/><rect x="301.0" y="325.1" width="9.5" height="14.9" style="fill:var(--d-oper)"/><rect x="312.5" y="325.0" width="9.5" height="15.0" style="fill:var(--d-oper)"/><rect x="324.0" y="324.8" width="9.5" height="15.2" style="fill:var(--d-oper)"/><rect x="335.5" y="324.5" width="9.5" height="15.5" style="fill:var(--d-oper)"/><rect x="347.0" y="324.3" width="9.5" height="15.7" style="fill:var(--d-oper)"/><rect x="358.5" y="324.0" width="9.5" height="16.0" style="fill:var(--d-oper)"/><rect x="370.0" y="323.6" width="9.5" height="16.4" style="fill:var(--d-oper)"/><rect x="381.5" y="323.3" width="9.5" height="16.7" style="fill:var(--d-oper)"/><rect x="393.0" y="322.8" width="9.5" height="17.2" style="fill:var(--d-oper)"/><rect x="404.5" y="322.4" width="9.5" height="17.6" style="fill:var(--d-oper)"/><rect x="416.0" y="321.8" width="9.5" height="18.2" style="fill:var(--d-oper)"/><rect x="427.5" y="321.3" width="9.5" height="18.7" style="fill:var(--d-oper)"/><rect x="439.0" y="320.6" width="9.5" height="19.4" style="fill:var(--d-oper)"/><rect x="450.5" y="319.9" width="9.5" height="20.1" style="fill:var(--d-oper)"/><rect x="462.0" y="319.2" width="9.5" height="20.8" style="fill:var(--d-oper)"/><rect x="473.5" y="318.4" width="9.5" height="21.6" style="fill:var(--d-oper)"/><rect x="485.0" y="317.5" width="9.5" height="22.5" style="fill:var(--d-oper)"/><rect x="496.5" y="316.5" width="9.5" height="23.5" style="fill:var(--d-oper)"/><rect x="508.0" y="315.4" width="9.5" height="24.6" style="fill:var(--d-oper)"/><rect x="519.5" y="314.2" width="9.5" height="25.8" style="fill:var(--d-oper)"/><rect x="531.0" y="313.0" width="9.5" height="27.0" style="fill:var(--d-oper)"/><rect x="542.5" y="311.7" width="9.5" height="28.3" style="fill:var(--d-oper)"/><rect x="554.0" y="310.2" width="9.5" height="29.8" style="fill:var(--d-oper)"/><rect x="565.5" y="308.7" width="9.5" height="31.3" style="fill:var(--d-oper)"/><rect x="577.0" y="307.0" width="9.5" height="33.0" style="fill:var(--d-oper)"/><rect x="588.5" y="305.2" width="9.5" height="34.8" style="fill:var(--d-oper)"/><rect x="600.0" y="303.3" width="9.5" height="36.7" style="fill:var(--d-oper)"/><rect x="611.5" y="301.3" width="9.5" height="38.7" style="fill:var(--d-oper)"/><rect x="623.0" y="299.1" width="9.5" height="40.9" style="fill:var(--d-oper)"/><rect x="634.5" y="296.8" width="9.5" height="43.2" style="fill:var(--d-oper)"/><rect x="646.0" y="294.4" width="9.5" height="45.6" style="fill:var(--d-oper)"/><rect x="657.5" y="291.8" width="9.5" height="48.2" style="fill:var(--d-oper)"/><rect x="669.0" y="289.0" width="9.5" height="51.0" style="fill:var(--d-oper)"/><rect x="680.5" y="286.1" width="9.5" height="53.9" style="fill:var(--d-oper)"/><rect x="692.0" y="283.0" width="9.5" height="57.0" style="fill:var(--d-oper)"/><rect x="703.5" y="279.7" width="9.5" height="60.3" style="fill:var(--d-oper)"/><rect x="715.0" y="276.2" width="9.5" height="63.8" style="fill:var(--d-oper)"/><rect x="726.5" y="208.8" width="9.5" height="131.2" style="fill:var(--warm);opacity:.55"/><rect x="738.0" y="143.1" width="9.5" height="196.9" style="fill:var(--warm);opacity:.55"/><rect x="749.5" y="58.8" width="9.5" height="281.2" style="fill:var(--warm);opacity:.55"/>
+  <line x1="70" y1="276.2" x2="760" y2="276.2" style="stroke:var(--warm);stroke-width:2.5;stroke-dasharray:7 4"/>
+  <text x="80" y="268.2" class="t t-s t-b k-warm">percentil 95: 68 Mbps</text>
+  <line x1="70" y1="340" x2="760" y2="340" class="ln"/>
+  <text x="70" y="362" class="t t-s t-m">la medición más baja del mes</text>
+  <text x="760" y="362" text-anchor="end" class="t t-s t-m">la más alta</text>
+  <text x="415" y="388" text-anchor="middle" class="t t-s">8.640 mediciones de 5 minutos, ordenadas de menor a mayor (cada barra junta 144)</text>
+  <g class="t">
+    <rect x="790" y="60" width="195" height="76" rx="9" class="caja" style="stroke:var(--warm);stroke-width:1.8"/>
+    <text x="804" y="84" class="t-s t-b k-warm">SE COBRA</text><text x="804" y="104" class="t-b">percentil 95</text><text x="804" y="124" class="t-s">68 Mbps</text>
+    <rect x="790" y="152" width="195" height="76" rx="9" class="caja"/>
+    <text x="804" y="176" class="t-s t-b t-m">PROMEDIO</text><text x="804" y="196" class="t-b">35 Mbps</text><text x="804" y="216" class="t-s t-m">premia al que satura</text>
+    <rect x="790" y="244" width="195" height="76" rx="9" class="caja"/>
+    <text x="804" y="268" class="t-s t-b t-m">MÁXIMO</text><text x="804" y="288" class="t-b">300 Mbps</text><text x="804" y="308" class="t-s t-m">castiga un pico de minutos</text>
+  </g>
+</svg></div><figcaption><b>El percentil 95 de un enlace de empresa.</b> Un gráfico de barras: las mediciones de tráfico de cinco minutos de un mes, ordenadas de menor a mayor de izquierda a derecha. Casi todas están entre 15 y 60 Mbps; en el extremo derecho, una franja sombreada marca el 5 % más alto, con picos de hasta 300 Mbps, que se descartan. Una línea horizontal naranja marca la medición que queda en el percentil 95, 68 Mbps, que es la que se cobra. A la derecha, para comparar, el promedio (35 Mbps) y el máximo (300 Mbps): cobrar por el máximo castigaría al cliente por diez minutos de pico; cobrar por el promedio premiaría al que satura el enlace todas las tardes.</figcaption></figure><div class="prose"><p>Hay un quinto uso, que no es de facturación pero sale del mismo lugar: mostrarle al cliente su consumo en la app, responder un reclamo («según ustedes casi no uso Internet») y entregarle al regulador las estadísticas que pida. Todo eso lee de la mediación.</p></div></section>
+<section><h2>Registros perdidos, duplicados o tardíos</h2><div class="prose"><p>Un registro que sale de la red puede llegar a la factura de tres maneras equivocadas, y cada una cuesta dinero o un cliente.</p><p><b>Perdido.</b> El registro nunca llega. Las causas son prosaicas: un archivo que la mediación no recogió porque la central cambió el nombre de los archivos después de una actualización; una carpeta llena que dejó de recibir; una regla de filtro mal escrita que descarta llamadas válidas; registros que entraron a la cuarentena y nadie revisó jamás. El uso perdido no genera ningún reclamo, porque nadie llama para pedir que le cobren. Solo se encuentra comparando totales: los registros que escribió la central contra los que recibió la mediación, y los que salieron de la mediación contra los que entraron a la factura.</p><p><b>Duplicado.</b> El registro llega dos veces y se cobra dos veces. El cliente sí reclama, y con razón: el capítulo 7 muestra cómo un archivo cargado dos veces termina en miles de notas de crédito. La defensa es la etapa de duplicados, con una clave bien elegida y una memoria lo bastante larga: si la mediación solo recuerda las claves de las últimas 24 horas, un archivo reenviado tres días después pasa como nuevo.</p><p><b>Tardío.</b> El registro llega, pero después del cierre del ciclo. La llamada de Carmen del 7 de enero a las 23:58 pertenece a la factura del 8 de enero, pero si su archivo llega a las 03:00, cuando la facturación ya cerró, queda para la factura del 8 de febrero. No se pierde, pero aparece en un período que el cliente no reconoce, y si llega meses tarde, la regla de muchos operadores, y a veces la del regulador, es no cobrarla. Por eso la facturación espera unas horas a los últimos archivos antes de cerrar el ciclo, y por eso las bolsas de minutos se calculan con la fecha de la llamada y no con la de llegada.</p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 1000 440" style="min-width:780px" role="img" aria-label="Tres formas de que un registro llegue mal, sobre el ciclo del día 8 de Carmen, del 8 de diciembre al 7 de enero, con el cierre del ciclo en la madrugada del 8 de enero. Perdido: el archivo 4128 de la central nunca llega a la mediación; lo detecta el hueco en la secuencia de archivos; si no hay control, no lo nota nadie. Duplicado: el archivo 4130 llega dos veces; el segundo se aparta por la clave repetida; si no, lo nota el cliente en la factura. Tardío: una llamada del 7 de enero a las 23:58 cuyo archivo llega a las 03:00 del 8, después del cierre, pasa a la factura del 8 de febrero; lo nota el cliente, que no reconoce el período.">
+  <defs>
+    <marker id="b65-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b65-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  
+  <line x1="130" y1="56" x2="780" y2="56" class="ln" style="stroke:var(--d-sis);stroke-width:4"/>
+  <text x="130" y="40" class="t t-s t-b">8 dic</text>
+  <text x="780" y="40" text-anchor="end" class="t t-s t-b">7 ene 23:59</text>
+  <text x="455" y="40" text-anchor="middle" class="t t-s t-m">período de uso del ciclo 8 (voz por mes vencido)</text>
+  <line x1="810" y1="30" x2="810" y2="400" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4"/>
+  <text x="818" y="34" class="t t-s t-b k-warm">cierre del ciclo</text>
+  <text x="818" y="50" class="t t-s k-warm">8 ene, 02:00</text>
+  <text x="818" y="72" class="t t-s t-m">después: factura</text>
+  <text x="818" y="87" class="t t-s t-m">del 8 de febrero</text>
+
+  
+  <g class="t t-b"><text x="16" y="138">Perdido</text><text x="16" y="248">Duplicado</text><text x="16" y="358">Tardío</text></g>
+  <line x1="10" y1="100" x2="990" y2="100" class="ln" style="stroke:var(--grid)"/>
+  <line x1="10" y1="210" x2="990" y2="210" class="ln" style="stroke:var(--grid)"/>
+  <line x1="10" y1="320" x2="990" y2="320" class="ln" style="stroke:var(--grid)"/>
+
+  
+  <rect x="140" y="116" width="96" height="36" rx="6" class="d-oper"/><text x="188" y="139" text-anchor="middle" class="t t-s t-mono">4127</text>
+  <rect x="250" y="116" width="96" height="36" rx="6" class="d-oper" style="opacity:.35"/><text x="298" y="139" text-anchor="middle" class="t t-s t-mono">4128</text>
+  <rect x="360" y="116" width="96" height="36" rx="6" class="d-oper"/><text x="408" y="139" text-anchor="middle" class="t t-s t-mono">4129</text>
+  <path d="M286 124l24 20M310 124l-24 20" style="stroke:var(--warm);stroke-width:3"/>
+  <text x="480" y="130" class="t t-s">el archivo 4128 nunca llega a la mediación</text>
+  <text x="480" y="148" class="t t-s t-m">control: hueco en la secuencia 4127 → 4129</text>
+  <text x="140" y="186" class="t t-s t-b k-warm">Si no hay control, no lo nota nadie: nadie reclama un cobro que no llegó.</text>
+
+  
+  <rect x="140" y="226" width="96" height="36" rx="6" class="d-oper"/><text x="188" y="249" text-anchor="middle" class="t t-s t-mono">4130</text>
+  <rect x="250" y="226" width="96" height="36" rx="6" class="d-oper"/><text x="298" y="249" text-anchor="middle" class="t t-s t-mono">4130</text>
+  <path d="M286 234l24 20M310 234l-24 20" style="stroke:var(--warm);stroke-width:3"/>
+  <text x="480" y="240" class="t t-s">el mismo archivo llega dos veces</text>
+  <text x="480" y="258" class="t t-s t-m">control: la clave repetida aparta el segundo</text>
+  <text x="140" y="296" class="t t-s t-b k-warm">Si no hay control, lo nota el cliente: paga dos veces la misma llamada.</text>
+
+  
+  <circle cx="770" cy="346" r="7" style="fill:var(--c-apl)"/>
+  <text x="760" y="372" text-anchor="end" class="t t-s">llamada: 7 ene, 23:58</text>
+  <path d="M777 346 C 830 330, 860 330, 900 344" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b65-o)"/>
+  <rect x="902" y="330" width="86" height="34" rx="6" class="d-oper"/><text x="945" y="345" text-anchor="middle" class="t t-s">llega</text><text x="945" y="359" text-anchor="middle" class="t t-s">03:00</text>
+  <text x="140" y="346" class="t t-s">el archivo llega después del cierre: la llamada pasa a la factura siguiente</text>
+  <text x="140" y="396" class="t t-s t-b k-warm">Lo nota el cliente: no reconoce el período. Si llega meses tarde, a veces ya no se cobra.</text>
+</svg></div><figcaption><b>Tres formas de llegar mal.</b> Una línea de tiempo con el ciclo del día 8 de Carmen, del 8 de diciembre al 7 de enero, y el cierre del ciclo marcado en la madrugada del 8 de enero. Tres carriles. En el de arriba, perdido: un archivo de la central nunca llega a la mediación; una cruz roja y, al costado, el control que lo detecta, la secuencia de archivos con un hueco. En el del medio, duplicado: el mismo archivo llega dos veces; el segundo se aparta por la clave repetida. En el de abajo, tardío: una llamada del 7 de enero a las 23:58 cuyo archivo llega a las 03:00, después del cierre, y una flecha que la lleva a la factura siguiente. Debajo de cada carril, quién lo nota primero: nadie, el cliente y el cliente, otra vez.</figcaption></figure><div class="prose"><p>Los controles que atajan estos tres problemas son siempre del mismo tipo: <b>contar y comparar</b>. Contar los archivos y buscar huecos en la secuencia. Contar los registros en cada etapa y explicar cada diferencia. Medir la antigüedad de la cuarentena y no dejar que nada se quede ahí más de unos días sin dueño. Comparar el uso de cada día con el del mismo día de la semana anterior: una caída del 30 % en las llamadas a celulares de un martes no es un cambio de hábitos, es un archivo que falta. Esos controles son parte del aseguramiento de ingresos que desarrolla el capítulo 11.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región actualizó el software de su núcleo de voz un fin de semana. Todo funcionó: las llamadas salían, se oían bien y nadie reclamó. Pero la versión nueva escribía los archivos de CDR con un nombre ligeramente distinto, y la mediación, que buscaba archivos con el nombre viejo, simplemente no los veía. Durante casi tres semanas, las llamadas a celulares y de larga distancia de una de sus ciudades no llegaron a la factura. Lo descubrió el control que comparaba el uso diario con el de la semana anterior, cuando alguien por fin miró el informe. Los archivos seguían en el servidor y se pudieron procesar tarde, pero buena parte de ese uso quedó fuera de las facturas del ciclo y se cobró un mes después, con llamadas de clientes sorprendidos. Desde entonces, cualquier cambio en un equipo que produce registros de uso incluye una prueba de punta a punta: hacer una llamada y verla salir tarificada.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención y un cliente dice que le cobraron dos veces una llamada, pide el detalle con la hora y la duración: dos líneas idénticas casi siempre son un duplicado de la mediación, y conviene avisar, porque probablemente no le pasó solo a él. Si trabajas en finanzas, el ingreso por voz de un mes que cae sin razón comercial es la primera pista de registros perdidos. Si trabajas en la red, cualquier cambio en un equipo que escribe registros de uso (una actualización, un cambio de reloj, un equipo nuevo) es también un cambio en la facturación: avisa a quien opera la mediación antes, no después.</p></div><div class="prose"><p>Lo que te llevas de este capítulo: <b>lo que no se mide bien no se cobra bien: la mediación es la aduana entre la red y la factura.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace la mediación que no hace la tarificación?</summary><p>Recoge los registros de todos los equipos, los valida, los pone en un formato común, quita los duplicados y los asigna a un cliente y una cuenta. La tarificación solo recibe registros ya limpios y les pone precio.</p></details><details><summary>Carmen habla 265 segundos con un celular. ¿Cuánto cuesta en Fibra Ejemplo y por qué?</summary><p>US$0,25: se cobra por minuto iniciado, así que 265 segundos son 5 minutos, a US$0,05 cada uno.</p></details><details><summary>¿Qué es un registro huérfano y por qué no se borra?</summary><p>Un registro cuya línea no aparece en ningún producto activo del BSS. No se borra porque puede ser un alta sin cerrar, una baja que la red no apagó o una línea de prueba: va a la cuarentena hasta que alguien encuentre su dueño, y si se borra, ese uso se pierde.</p></details><details><summary>¿Qué diferencia hay entre el cobro en línea y el cobro fuera de línea?</summary><p>Fuera de línea, la red anota el uso y se cobra después, en la factura: es el postpago. En línea, la red pide permiso al OCS antes y durante el uso, y el OCS descuenta del saldo y puede cortar cuando se acaba: es el prepago.</p></details><details><summary>Una llamada del 7 de enero a las 23:58 llega a la mediación a las 03:00 del 8, después del cierre del ciclo. ¿Qué pasa?</summary><p>Es un registro tardío: no entra en la factura del 8 de enero y queda para la del 8 de febrero. No se pierde, pero aparece en un período que el cliente no espera.</p></details><details><summary>¿Para qué se miden los registros de uso de Internet si los planes son de tarifa plana?</summary><p>Para los excedentes de planes con tope, para comprobar que quien usa una IP fija la tiene contratada, para cobrar enlaces de empresa por percentil 95 y para mostrar el consumo al cliente y al regulador.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son los códigos de causa de liberación de una llamada (como el 16) y quién los define?<small>Pista: busca «Q.850 cause codes».</small></li><li>¿Cómo se liquidan entre operadores las llamadas que empiezan en una red y terminan en otra, y qué es un cargo de terminación?<small>Pista: busca «interconexión cargo de terminación móvil» y el regulador de tu país.</small></li><li>¿Qué es ASN.1 y por qué las normas de telecomunicaciones lo prefieren a un formato de texto como CSV?<small>Pista: busca «ASN.1 BER codificación».</small></li><li>¿Por qué los sistemas guardan las fechas en UTC y qué problemas trae el horario de verano en los registros de uso?<small>Pista: busca «UTC timestamps daylight saving bugs».</small></li><li>¿Qué es SNMP y cómo lee un sistema los contadores de tráfico de la interfaz de un router?<small>Pista: busca «SNMP ifHCInOctets».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://github.com/tmforum-apis/TMF635_UsageManagement" target="_blank" rel="noopener">TMF635 Usage Management: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc8506" target="_blank" rel="noopener">RFC 8506: Diameter Credit-Control Application (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Call_detail_record" target="_blank" rel="noopener">Call detail record (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Burstable_billing" target="_blank" rel="noopener">Burstable billing: la facturación por percentil 95 (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP, capítulo 22 de Cómo funciona un telco <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const CLI={'025550148':'cliente 48214','025550151':'cliente 48219','025550163':'cliente 48226'};
+  const BASE=[
+    ['NV-0918274','025550148','095550172',265],['NV-0918275','025550151','025550101',180],['NV-0918276','025550148','045550190',412],
+    ['NV-0918277','025550163','095550133',95],['NV-0918278','025550151','095550188',61],['NV-0918279','025550148','025550101',180],
+    ['NV-0918280','025550163','045550121',1200],['NV-0918281','025550148','095550188',61],['NV-0918282','025550151','045550190',75],
+    ['NV-0918283','025550163','025550160',40]
+  ].map(r=>({id:r[0],o:r[1],d:r[2],s:r[3]}));
+  const MAS={
+    dup:()=>Object.assign({},BASE[0],{nuevo:1,tipo:'duplicado'}),
+    cor:()=>({id:'NV-0918290',o:'025550148',d:'',s:-30,nuevo:1,tipo:'corrupto'}),
+    hue:()=>({id:'NV-0918291',o:'025550999',d:'095550172',s:95,nuevo:1,tipo:'huérfano'}),
+    cero:()=>({id:'NV-0918292',o:'025550148',d:'095550172',s:0,nuevo:1,tipo:'sin contestar'})
+  };
+  let extra=[],hecho=false;
+  const clase=d=>d.startsWith('09')?'celular':d.startsWith('02')?'local':'nacional';
+  const TAR={celular:.05,local:0,nacional:.03};
+  const f2=x=>'US$'+x.toFixed(2).replace('.',',');
+  function etapas(){
+    const on={val:$('#b6a-val').checked,dup:$('#b6a-dup').checked,fil:$('#b6a-fil').checked,cua:$('#b6a-cua').checked};
+    const E=[['recolectar',1],['validar',on.val],['normalizar',1],['quitar duplicados',on.dup],['filtrar',on.fil],['enriquecer',1],['distribuir',1]];
+    $('#b6a-et').innerHTML=E.map(e=>'<span class="'+(e[1]?'':'off')+'">'+e[0]+'</span>').join('<i>→</i>');
+    return on;
+  }
+  function procesa(){
+    const on=etapas();
+    const lote=BASE.concat(extra);
+    const vistos=new Set();let total=0,mal=0,okN=0,cuN=0,fiN=0,perd=0,cobrado2=0;
+    let h='<tr><th>Registro</th><th>Línea</th><th>Destino</th><th>Seg.</th><th>Resultado</th><th>Cargo</th></tr>';
+    lote.forEach(r=>{
+      let res,cls,cargo='';
+      const corrupto=!r.d||r.s<0;
+      if(corrupto&&on.val){res='cuarentena: registro corrupto';cls='b6a-cu';cuN++;}
+      else if(corrupto){res='se coló: llega a la tarificación con '+r.s+' s y sin destino; el ciclo falla o cobra un valor absurdo';cls='b6a-mal';mal++;}
+      else if(vistos.has(r.id)&&on.dup){res='descartado: clave repetida';cls='b6a-fi';fiN++;}
+      else if(r.s===0&&on.fil){vistos.add(r.id);res='filtrado: no contestada';cls='b6a-fi';fiN++;}
+      else if(!CLI[r.o]){vistos.add(r.id);if(on.cua){res='cuarentena: línea sin cliente';cls='b6a-cu';cuN++;}else{res='borrado: ese uso se perdió para siempre';cls='b6a-mal';perd++;}}
+      else{
+        const dup=vistos.has(r.id);vistos.add(r.id);
+        const c=clase(r.d),min=Math.ceil(r.s/60),v=min*TAR[c];total+=v;okN++;
+        if(dup){cobrado2+=v;res='se coló: '+CLI[r.o]+' paga dos veces esta llamada';cls='b6a-mal';mal++;}
+        else if(r.s===0){res='se coló: '+CLI[r.o]+' verá en su detalle una llamada de 0 s';cls='b6a-mal';mal++;}
+        else{res='a tarificación · '+CLI[r.o]+' · '+c+' · '+min+' min';cls='b6a-ok';}
+        cargo=f2(v);
+      }
+      h+='<tr class="'+(r.nuevo?'nuevo':'')+'"><td class="m">'+r.id+'</td><td class="m">'+r.o+'</td><td class="m">'+(r.d||'—')+'</td><td class="n">'+r.s+'</td><td class="'+cls+'">'+res+'</td><td class="n">'+cargo+'</td></tr>';
+    });
+    $('#b6a-tbl').innerHTML=h;
+    $('#b6a-out').innerHTML='<span class="big">'+lote.length+' recibidos → '+okN+' a tarificación · '+cuN+' en cuarentena · '+fiN+' descartados o filtrados'+(perd?' · '+perd+' borrados':'')+'</span>'+
+      '<span>Total tarificado del lote: '+f2(total)+(cobrado2?' (incluye '+f2(cobrado2)+' cobrados de más)':'')+'</span>'+
+      (mal||perd?'<span class="warn">'+(mal?mal+' registro(s) malos llegaron a la tarificación. ':'')+(perd?'Un uso real se borró: nadie lo va a reclamar, y nunca se va a cobrar.':'')+'</span>':
+       (extra.length?'<span class="ok">La planta apartó todo lo que no debía pasar, y nada se borró: lo de la cuarentena espera que alguien lo revise.</span>':'<span>Lote limpio: mete registros malos con los botones de arriba y vuelve a procesar.</span>'));
+    hecho=true;
+  }
+  function pinta(){ // sin procesar: muestra la entrada
+    etapas();
+    const lote=BASE.concat(extra);
+    let h='<tr><th>Registro</th><th>Línea</th><th>Destino</th><th>Seg.</th><th>Resultado</th><th>Cargo</th></tr>';
+    lote.forEach(r=>{h+='<tr class="'+(r.nuevo?'nuevo':'')+'"><td class="m">'+r.id+'</td><td class="m">'+r.o+'</td><td class="m">'+(r.d||'—')+'</td><td class="n">'+r.s+'</td><td class="b6a-fi">en la entrada'+(r.tipo?' ('+r.tipo+')':'')+'</td><td></td></tr>';});
+    $('#b6a-tbl').innerHTML=h;
+    $('#b6a-out').innerHTML='<span>'+lote.length+' registros esperan en la entrada. Aprieta «Procesar el lote».</span>';
+    hecho=false;
+  }
+  document.querySelectorAll('[id="06-lab-1"] [data-m]').forEach(b=>b.addEventListener('click',()=>{extra.push(MAS[b.dataset.m]());pinta();}));
+  $('#b6a-limpiar').addEventListener('click',()=>{extra=[];pinta();});
+  ['#b6a-val','#b6a-dup','#b6a-fil','#b6a-cua'].forEach(s=>$(s).addEventListener('change',()=>{hecho?procesa():etapas();}));
+  $('#b6a-proc').addEventListener('click',procesa);
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // fecha, hora, destino, clase, segundos
+  const LL=[
+    ['12 dic','10:12','095550172','celular',265],['12 dic','12:05','045550190','nacional',412],['12 dic','21:15','095550188','celular',61],
+    ['13 dic','22:40','095550172','celular',410],['15 dic','08:15','025550101','local',600],['18 dic','23:10','045550190','nacional',470],
+    ['20 dic','14:30','095550133','celular',30],['22 dic','21:45','095550172','celular',412]
+  ];
+  let U='min';
+  const f2=x=>'US$'+x.toFixed(2).replace('.',',');
+  const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function tasa(s,u){
+    if(u==='min')return Math.ceil(s/60);
+    if(u==='30')return Math.ceil(s/30)/2;
+    if(u==='seg')return s/60;
+    return s<=60?1:s/60;
+  }
+  const noche=h=>{const x=+h.split(':')[0];return x>=22||x<7;};
+  function calc(){
+    const tc=+$('#b6b-tc').value,nd=+$('#b6b-n').value,bolsa=+$('#b6b-b').value;
+    $('#b6b-tcv').textContent=f2(tc);$('#b6b-nv').textContent=nd?('−'+nd+' %'):'sin franja';$('#b6b-bv').textContent=bolsa+' min';
+    let resto=bolsa,total=0,base=0,usadaB=0;
+    const max=Math.max(...LL.map(l=>l[4]));
+    let h='<tr><th>Llamada</th><th>Destino</th><th class="n">Duración</th><th class="n">Min. tasados</th><th>De dónde sale</th><th class="n">Cargo</th></tr>';
+    LL.forEach(l=>{
+      const [fe,ho,de,cl,s]=l;
+      const bT=cl==='celular'?.05:cl==='nacional'?.03:0;
+      base+=Math.ceil(s/60)*bT;
+      let m=tasa(s,U),t=cl==='celular'?tc:cl==='nacional'?.03:0,x=[],cobrables=m;
+      if(cl==='local'){x.push('fijo local: incluido');cobrables=0;}
+      if(cl==='celular'&&resto>0){const usa=Math.min(resto,m);resto-=usa;usadaB+=usa;cobrables=m-usa;x.push(usa.toFixed(usa%1?2:0).replace('.',',')+' min de la bolsa');}
+      let v=cobrables*t;
+      if(nd&&noche(ho)&&v>0){v=v*(1-nd/100);x.push('franja nocturna −'+nd+' %');}
+      if(cobrables>0&&cl!=='local')x.push((cobrables%1?cobrables.toFixed(2).replace('.',','):cobrables)+' min × '+f2(t));
+      if(cobrables>0&&cl==='celular'&&bolsa>0&&resto===0)x.push('excedente');
+      total+=v;
+      h+='<tr><td>'+fe+' '+ho+(noche(ho)?'<span class="b6b-tag">noche</span>':'')+'</td><td>'+de+'<br><span class="x" style="color:var(--muted)">'+cl+'</span></td><td class="n">'+mm(s)+'</td><td class="n">'+(m%1?m.toFixed(2).replace('.',','):m)+'</td><td class="x">'+x.join(' · ')+'</td><td class="n">'+f2(v)+' <span class="b6b-bar" style="width:'+Math.round(v/0.9*60)+'px"></span></td></tr>';
+    });
+    $('#b6b-tbl').innerHTML=h;
+    const dif=total-base;
+    $('#b6b-out').innerHTML='<span class="big">Total del lote: '+f2(total)+'</span>'+
+      '<span>Con la regla de Fibra Ejemplo: '+f2(base)+'. Diferencia: '+(dif>=0?'+':'−')+f2(Math.abs(dif))+' ('+(base?Math.round(dif/base*100):0)+' %).</span>'+
+      (bolsa?'<span>Bolsa: se usaron '+(usadaB%1?usadaB.toFixed(2).replace('.',','):usadaB)+' de '+bolsa+' minutos, en el orden de las llamadas; lo que pasa de la bolsa es excedente.</span>':'')+
+      '<span>'+(U==='min'?'Minuto iniciado: una llamada de 61 s se cobra como 2 minutos.':U==='seg'?'Por segundo: se cobra exactamente lo hablado; es la regla más barata para el cliente.':U==='30'?'Bloques de 30 s: un punto medio; 61 s se cobran como 1,5 minutos.':'Primer minuto entero: las llamadas muy cortas pagan un minuto completo; las largas, casi lo hablado.')+'</span>'+
+      '<span>Multiplica la diferencia por cien mil clientes: así se ve por qué la unidad de tasación es parte del precio.</span>';
+  }
+  ['#b6b-tc','#b6b-n','#b6b-b'].forEach(s=>$(s).addEventListener('input',calc));
+  document.querySelectorAll('#b6b-u button').forEach(b=>b.addEventListener('click',()=>{U=b.dataset.u;document.querySelectorAll('#b6b-u button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));calc();}));
+  calc();
+})();
+</script>
+</body>
+</html>

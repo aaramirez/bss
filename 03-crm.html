@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El CRM · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="crm">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 13</span><h1>El CRM: la ficha única del cliente</h1><p class="lede">Cuando Carmen llama por su primera factura, la agente ve en una sola pantalla quién es, qué contrató, qué pidió, qué le facturaron y qué habló antes con el operador. Este capítulo abre esa pantalla: la jerarquía de persona, cliente, cuenta y servicio que la ordena, los permisos que guarda y el costo de tener a la misma persona dos veces.</p></header>
+<section><div class="prose"><p>Es lunes 9 de diciembre, 10:15 de la mañana, en Contacto Uno, el centro de contacto que atiende a Fibra Ejemplo. Lucía, agente de la cola de Fibra Ejemplo, contesta una llamada: «Hola, soy Carmen Díaz. Contraté la fibra el martes pasado y ayer me llegó la primera factura. Dice US$42,90, y en la web me ofrecieron 39 dólares. ¿Qué me están cobrando?».</p><p>Lucía escribe el nombre de Carmen en el buscador. La pantalla le muestra dos resultados: «Carmen Diaz», sin tilde, un registro de una campaña de noviembre, y «Carmen Díaz», clienta 48214. Elige el segundo y, en un segundo, tiene delante todo: la dirección de la casa 214 de Las Acacias, el plan «Hogar 500 + Voz», el pedido <code>PC-48213</code> completado el jueves, la factura <code>FAC-0104821</code> emitida el domingo y la <b>ONT</b> (<i>Optical Network Terminal</i>, la caja donde termina la fibra en la casa) en línea. Le explica a Carmen de dónde sale cada cifra, anota el motivo de la llamada y cuelga en cuatro minutos.</p><p>Esa pantalla es el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), la ficha única del cliente. Este capítulo la abre por dentro, y explica también por qué apareció aquel registro sin tilde.</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 480" style="min-width:700px" role="img" aria-label="La ficha de Carmen en cuatro niveles. Persona: Carmen Díaz, con documento ficticio, correo y celular. Cliente: 48214, activa desde el 3 de diciembre. Cuenta de facturación: CF-48214, ciclo del día 8, vence el 23, débito automático, factura al correo. Servicios: Internet 500 megas y la línea (02) 555-0148, en la casa 214 de Las Acacias. A la derecha, qué nivel cambia cuando Carmen cambia de correo, cuando otra persona paga, cuando se muda o cuando agrega una IP fija.">
+  <defs>
+    <marker id="c3d1-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="30" y="26" class="t t-xs t-b t-m">NIVEL Y PREGUNTA</text>
+  <text x="560" y="26" class="t t-xs t-b t-m">QUÉ LO CAMBIA</text>
+
+  
+  <rect x="30" y="40" width="490" height="82" rx="10" class="c-apl"/>
+  <text x="46" y="64" class="t t-b k-apl">Persona · ¿quién es?</text>
+  <text x="46" y="86" class="t">Carmen Díaz · documento ficticio</text>
+  <text x="46" y="106" class="t t-mono">carmen.diaz@ejemplo.com · (09) 555-0199</text>
+  <line x1="275" y1="122" x2="275" y2="148" class="ln" marker-end="url(#c3d1-fl)"/>
+
+  
+  <rect x="30" y="150" width="490" height="72" rx="10" class="c-tra"/>
+  <text x="46" y="174" class="t t-b k-tra">Cliente · ¿qué relación tiene?</text>
+  <text x="46" y="198" class="t"><tspan class="t-mono t-b">48214</tspan> · activa desde el 3 de diciembre</text>
+  <line x1="275" y1="222" x2="275" y2="248" class="ln" marker-end="url(#c3d1-fl)"/>
+
+  
+  <rect x="30" y="250" width="490" height="82" rx="10" class="c-red"/>
+  <text x="46" y="274" class="t t-b k-red">Cuenta de facturación · ¿a quién y cómo se cobra?</text>
+  <text x="46" y="296" class="t"><tspan class="t-mono t-b">CF-48214</tspan> · ciclo del día 8, vence el 23</text>
+  <text x="46" y="316" class="t">débito automático · factura electrónica al correo</text>
+  <line x1="160" y1="332" x2="160" y2="358" class="ln" marker-end="url(#c3d1-fl)"/>
+  <line x1="390" y1="332" x2="390" y2="358" class="ln" marker-end="url(#c3d1-fl)"/>
+
+  
+  <rect x="30" y="360" width="235" height="82" rx="10" class="c-enl"/>
+  <text x="46" y="384" class="t t-b k-enl">Servicio · Internet</text>
+  <text x="46" y="406" class="t">«Hogar 500» · 500/250 Mbps</text>
+  <text x="46" y="426" class="t t-m">casa 214, Las Acacias</text>
+  <rect x="285" y="360" width="235" height="82" rx="10" class="c-enl"/>
+  <text x="301" y="384" class="t t-b k-enl">Servicio · Voz</text>
+  <text x="301" y="406" class="t t-mono">(02) 555-0148</text>
+  <text x="301" y="426" class="t t-m">casa 214, Las Acacias</text>
+  <text x="275" y="466" text-anchor="middle" class="t t-s t-m">Los dos servicios forman el producto «Hogar 500 + Voz» (US$40, con promoción web US$30)</text>
+
+  
+  <g class="t">
+    <rect x="550" y="48" width="330" height="66" rx="8" class="caja"/>
+    <text x="564" y="72" class="t-b">Cambia de correo</text>
+    <text x="564" y="94" class="t-m">solo la persona</text>
+    <rect x="550" y="158" width="330" height="56" rx="8" class="caja"/>
+    <text x="564" y="182" class="t-b">Traspasa el contrato a su hermana</text>
+    <text x="564" y="202" class="t-m">el cliente pasa a otra persona</text>
+    <rect x="550" y="258" width="330" height="66" rx="8" class="caja"/>
+    <text x="564" y="282" class="t-b">Su hijo paga con su tarjeta</text>
+    <text x="564" y="304" class="t-m">solo la cuenta: el servicio no se corta</text>
+    <rect x="550" y="364" width="330" height="76" rx="8" class="caja"/>
+    <text x="564" y="388" class="t-b">Se muda a Los Pinos</text>
+    <text x="564" y="408" class="t-m">solo la dirección del servicio</text>
+    <text x="564" y="428" class="t-m">Agrega IP fija: un producto más</text>
+  </g>
+  <line x1="522" y1="81" x2="548" y2="81" class="ln ln-d"/>
+  <line x1="522" y1="186" x2="548" y2="186" class="ln ln-d"/>
+  <line x1="522" y1="291" x2="548" y2="291" class="ln ln-d"/>
+  <line x1="522" y1="401" x2="548" y2="401" class="ln ln-d"/>
+</svg></div><figcaption><b>Persona, cliente, cuenta y servicio: la ficha de Carmen.</b> Cuatro niveles, de arriba abajo, cada uno con su color y su pregunta. Arriba, la persona (quién es): Carmen Díaz, con su documento, su correo y su celular. Debajo, el cliente (qué relación tiene con el operador): 48214, clienta desde el 3 de diciembre. Más abajo, la cuenta de facturación (a quién y cómo se le cobra): <code>CF-48214</code>, ciclo del día 8, débito automático y factura al correo. Abajo del todo, los servicios contratados (qué usa y dónde): Internet de 500 megas y la línea <code>(02) 555-0148</code>, los dos en la casa 214 de Las Acacias. A la derecha de cada nivel, qué cambia en ese nivel y qué no cuando Carmen se muda, cuando otra persona paga o cuando agrega un servicio.</figcaption></figure></section>
+<section><h2>Persona, cliente, cuenta de facturación y servicio: cuatro cosas distintas</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en el colegio de tus hijos. Están las <b>personas</b>: el alumno, su madre, su padre, cada uno con su nombre y su documento. Está la <b>familia matriculada</b>, que es la relación con el colegio: desde cuándo está, en qué situación, con qué historia. Está <b>quien paga la mensualidad</b>: puede ser la madre, el padre o la abuela, y es a quien le llega el recibo, con su forma de pago. Y está <b>lo que usa cada alumno</b>: el curso, el transporte, el almuerzo. Si la familia se muda, cambia el transporte, no la matrícula. Si la abuela empieza a pagar, cambia el recibo, no el alumno.</p></div><div class="prose"><p>Un operador ordena su ficha de la misma manera, en cuatro niveles que en el día a día se confunden y que el sistema mantiene separados:</p><ul><li>La <b>persona</b> (<i>individual</i>) o la <b>organización</b> (<i>organization</i>): alguien que existe fuera del operador, con su nombre, su documento y sus medios de contacto. En el lenguaje de la industria las dos son una <b>parte</b> (<i>party</i>), cualquier persona u organización con la que el operador se relaciona.</li><li>El <b>cliente</b> (<i>customer</i>): el papel que esa parte cumple cuando contrata. A esto se le dice <b>rol</b> (<i>party role</i>): la misma persona puede ser clienta, contacto de la cuenta de su madre o empleada del operador, y cada papel es un registro distinto que apunta a la misma persona. El cliente tiene un estado (activo, suspendido, dado de baja), una fecha de alta y una historia.</li><li>La <b>cuenta de facturación</b> (<i>billing account</i>): a quién se le cobra y cómo. Guarda el ciclo, el medio de pago, la dirección o el correo donde llega la factura y el saldo. Un cliente puede tener una o varias.</li><li>El <b>servicio contratado</b>, que el catálogo llama <b>producto</b> (<i>product</i>): cada cosa que el cliente usa, con su plan, su precio, su dirección de instalación y su fecha de inicio. Cuelga de una cuenta, que es la que lo paga.</li></ul><p>En la ficha de Carmen, los cuatro niveles se ven así. La persona es Carmen Díaz, con un documento de identidad ficticio, su correo y su celular. La clienta es la 48214, activa desde el 3 de diciembre. La cuenta es <code>CF-48214</code>: ciclo del día 8, vencimiento el 23, débito automático con tarjeta y factura electrónica al correo. Y su producto es «Hogar 500 + Voz», que en la casa 214 de Las Acacias se traduce en dos servicios: el Internet de 500 megas y la línea fija <code>(02) 555-0148</code>. Del puerto, la ONT o la <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual, la etiqueta que separa el tráfico de cada servicio), el CRM no sabe nada: eso es del inventario del <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que operan la red).</p><p>¿Por qué tanto cuidado? Porque cada cosa que le pasa a un cliente toca <b>un solo nivel</b>, y si el sistema los mezcla, cada cambio se vuelve un trámite:</p><div class="tbl"><table><thead><tr><th>Qué pasa</th><th>Qué nivel cambia</th><th>Qué queda igual</th></tr></thead><tbody><tr><td>Carmen se muda a Los Pinos con su mismo número</td><td>El servicio: la dirección de instalación</td><td>La persona, la clienta, la cuenta y su historia</td></tr><tr><td>Su hijo empieza a pagar con su tarjeta</td><td>La cuenta: el medio de pago (o una cuenta nueva a nombre de él)</td><td>Los servicios: ni un segundo sin Internet</td></tr><tr><td>Carmen agrega una IP fija</td><td>El servicio: un producto más en la misma cuenta</td><td>La persona, la clienta y la cuenta</td></tr><tr><td>Carmen cambia de correo</td><td>La persona: un medio de contacto</td><td>Todo lo demás</td></tr><tr><td>Carmen le traspasa el contrato a su hermana</td><td>El cliente: la titularidad pasa a otra persona</td><td>El servicio en la casa, si así se pacta</td></tr></tbody></table></div><p>Un sistema que guarda todo en una sola fila obliga a dar de baja y de alta para mudar a alguien y pierde la historia en cada traspaso.</p><p>La industria fijó estos niveles en su diccionario de datos, el <b>SID</b> (<i>Shared Information/Data model</i>, modelo compartido de información y datos) de TM Forum, que el <a href="02-tm-forum.html">capítulo 2</a> presenta. Sus interfaces públicas los separan en tres <b>APIs</b> (<i>Application Programming Interfaces</i>, interfaces de programación): la TMF632 para las partes, la TMF629 para los clientes y la TMF666 para las cuentas. Míralas por dentro.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira cómo la industria separa persona, cliente y cuenta</h3></div><p>Vas a descargar tres especificaciones públicas de TM Forum (persona, cliente y cuenta) y listar los campos de cada molde. Solo descargas tres archivos de texto a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf632.json https://raw.githubusercontent.com/tmforum-apis/TMF632_PartyManagement/main/TMF632-Party-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -sL -o tmf629.json https://raw.githubusercontent.com/tmforum-apis/TMF629_CustomerManagement/main/TMF629-Customer-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -sL -o tmf666.json https://raw.githubusercontent.com/tmforum-apis/TMF666_AccountManagement/main/TMF666-Account-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf632.json -Raw | ConvertFrom-Json).definitions.Individual.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf629.json -Raw | ConvertFrom-Json).definitions.Customer.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf666.json -Raw | ConvertFrom-Json).definitions.BillingAccount.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf632.json https://raw.githubusercontent.com/tmforum-apis/TMF632_PartyManagement/main/TMF632-Party-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -sL -o tmf629.json https://raw.githubusercontent.com/tmforum-apis/TMF629_CustomerManagement/main/TMF629-Customer-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -sL -o tmf666.json https://raw.githubusercontent.com/tmforum-apis/TMF666_AccountManagement/main/TMF666-Account-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf632.json'))['definitions']['Individual']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf629.json'))['definitions']['Customer']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf666.json'))['definitions']['BillingAccount']['properties']))"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la persona (<code>Individual</code>) busca los datos que son de la persona y de nadie más: <code>givenName</code>, <code>familyName</code>, <code>birthDate</code>, <code>individualIdentification</code> (sus documentos) y <code>contactMedium</code>.</span></li><li><span>En el cliente (<code>Customer</code>) busca <code>engagedParty</code>, <code>status</code>, <code>account</code>, <code>creditProfile</code> y <code>paymentMethod</code>.</span></li><li><span>En la cuenta (<code>BillingAccount</code>) busca <code>billStructure</code>, <code>defaultPaymentMethod</code>, <code>accountBalance</code>, <code>creditLimit</code> y <code>accountRelationship</code>. Borra los archivos al terminar.</span></li></ol><p><b>Qué observar:</b> el cliente no repite el documento ni los datos de la persona: su <code>name</code> es solo un rótulo, y el campo <code>engagedParty</code> <b>apunta</b> a la persona (o a la organización) que hace de cliente. La cuenta tampoco: guarda cómo se arma la factura (<code>billStructure</code>), con qué se paga y cuánto se debe. El campo <code>accountRelationship</code> es el que permite colgar unas cuentas de otras, que es la jerarquía de la sección siguiente. Si los nombres cambian, TM Forum pudo publicar una versión nueva; estas siguen en los mismos repositorios.</p></div></section>
+<section><h2>Jerarquías: el hogar con varios servicios y la empresa con cien sucursales</h2><div class="prose"><p>Con los cuatro niveles separados, el CRM puede representar relaciones que no caben en una fila. Hay dos casos que todo operador tiene que resolver.</p><p><b>El hogar con varios servicios.</b> Esteban Molina es cliente de Fibra Ejemplo en otra ciudad. Tiene «Hogar 500» en su casa, le paga a su madre el «Hogar 200» de la casa de ella y tiene una panadería con «Hogar 1000» e IP fija. Es una sola persona y un solo cliente (52410), pero no quiere una sola factura: la de la panadería la lleva su contador, se paga por transferencia desde la cuenta del negocio y conviene que cierre el día 1, cuando el contador hace sus cuentas. Así que Esteban tiene <b>dos cuentas</b>: <code>CF-52410</code>, «Casa», con débito automático y ciclo del 15, que paga su Internet y el de su madre, y <code>CF-52410-2</code>, «Panadería», con transferencia y ciclo del 1.</p><p>La pregunta de diseño es siempre la misma: <b>cada cuenta es una factura</b>. Un servicio cuelga de la cuenta que lo paga, y moverlo de cuenta cambia qué factura lo trae, con qué medio se paga y en qué ciclo cierra. A la red le da igual: el puerto, la ONT y la velocidad no se enteran.</p><p><b>La empresa con cien sucursales.</b> Imagina una cadena de farmacias ficticia, Farmacias Ejemplo, con cien locales en las tres ciudades, cada uno con su enlace de fibra. Quiere tres cosas a la vez: que cada sucursal vea su consumo, que cada una de sus tres regiones controle su presupuesto y que la casa matriz pague <b>una sola factura</b> al mes. Eso no se resuelve con cien clientes, ni con una cuenta de cien líneas: se resuelve con una <b>jerarquía de cuentas</b> (<i>account hierarchy</i>).</p><ul><li>Arriba, el cliente: la organización Farmacias Ejemplo, con su número fiscal y sus contactos (el gerente de compras, el de tecnología, el que firma).</li><li>Debajo, una <b>cuenta pagadora</b> (<i>paying account</i>): la de la casa matriz, la única que recibe factura y paga.</li><li>Debajo, tres cuentas de región y, debajo de cada una, las cuentas de sus sucursales. Son <b>cuentas no pagadoras</b> (<i>non-paying accounts</i>): acumulan cargos y emiten un detalle, pero su saldo sube a la cuenta de arriba.</li><li>En cada sucursal, sus servicios.</li></ul></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:760px" role="img" aria-label="Dos jerarquías. A la izquierda, el hogar de Esteban Molina: una persona, el cliente 52410 y dos cuentas; la cuenta Casa, CF-52410, paga su Internet y el de su madre; la cuenta Panadería, CF-52410-2, paga el Internet con IP fija de la panadería. Cada cuenta recibe su factura. A la derecha, Farmacias Ejemplo: una organización, una cuenta pagadora en la casa matriz que recibe la única factura, tres cuentas de región que no pagan y, debajo, cuentas de sucursal con sus enlaces; el saldo sube de las sucursales a las regiones y de las regiones a la casa matriz.">
+  <defs>
+    <marker id="c3d2-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <symbol id="c3d2-fac" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h4" stroke-linecap="round"/></g></symbol>
+  </defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">UN HOGAR</text>
+  <text x="400" y="24" class="t t-xs t-b t-m">UNA EMPRESA CON CIEN SUCURSALES</text>
+  <line x1="380" y1="14" x2="380" y2="450" class="ln ln-d"/>
+
+  
+  <rect x="60" y="40" width="250" height="56" rx="10" class="c-apl"/>
+  <text x="185" y="63" text-anchor="middle" class="t t-b k-apl">Esteban Molina</text>
+  <text x="185" y="84" text-anchor="middle" class="t">persona · cliente <tspan class="t-mono">52410</tspan></text>
+  <line x1="130" y1="96" x2="100" y2="146" class="ln" marker-end="url(#c3d2-fl)"/>
+  <line x1="240" y1="96" x2="275" y2="146" class="ln" marker-end="url(#c3d2-fl)"/>
+  <rect x="20" y="150" width="160" height="70" rx="10" class="c-red"/>
+  <text x="34" y="172" class="t t-b k-red">Cuenta «Casa»</text>
+  <text x="34" y="192" class="t t-mono">CF-52410</text>
+  <text x="34" y="210" class="t t-s">débito · ciclo 15</text>
+  <use href="#c3d2-fac" x="150" y="154" width="24" height="24" class="ico"/>
+  <rect x="200" y="150" width="160" height="70" rx="10" class="c-red"/>
+  <text x="214" y="172" class="t t-b k-red">Cuenta «Panadería»</text>
+  <text x="214" y="192" class="t t-mono">CF-52410-2</text>
+  <text x="214" y="210" class="t t-s">transferencia · ciclo 1</text>
+  <use href="#c3d2-fac" x="330" y="182" width="24" height="24" class="ico"/>
+  <line x1="60" y1="220" x2="60" y2="270" class="ln" marker-end="url(#c3d2-fl)"/>
+  <line x1="130" y1="220" x2="150" y2="340" class="ln" marker-end="url(#c3d2-fl)"/>
+  <line x1="280" y1="220" x2="280" y2="270" class="ln" marker-end="url(#c3d2-fl)"/>
+  <rect x="20" y="274" width="150" height="54" rx="8" class="c-enl"/>
+  <text x="32" y="296" class="t t-b">Su casa</text>
+  <text x="32" y="316" class="t t-s">Hogar 500 · US$45</text>
+  <rect x="80" y="344" width="150" height="54" rx="8" class="c-enl"/>
+  <text x="92" y="366" class="t t-b">Casa de su madre</text>
+  <text x="92" y="386" class="t t-s">Hogar 200 · US$30</text>
+  <rect x="210" y="274" width="150" height="54" rx="8" class="c-enl"/>
+  <text x="222" y="296" class="t t-b">Panadería</text>
+  <text x="222" y="316" class="t t-s">Hogar 1000 + IP · US$75</text>
+  <text x="190" y="430" text-anchor="middle" class="t t-s t-m">Dos cuentas = dos facturas.</text>
+  <text x="190" y="448" text-anchor="middle" class="t t-s t-m">Mover un servicio cambia la factura, no la red.</text>
+
+  
+  <rect x="560" y="40" width="250" height="56" rx="10" class="c-apl"/>
+  <text x="685" y="63" text-anchor="middle" class="t t-b k-apl">Farmacias Ejemplo</text>
+  <text x="685" y="84" text-anchor="middle" class="t">organización · cliente</text>
+  <line x1="685" y1="96" x2="685" y2="124" class="ln" marker-end="url(#c3d2-fl)"/>
+  <rect x="560" y="126" width="250" height="52" rx="10" class="c-red"/>
+  <text x="574" y="148" class="t t-b k-red">Casa matriz</text>
+  <text x="574" y="168" class="t t-s">cuenta pagadora: la única factura</text>
+  <use href="#c3d2-fac" x="778" y="138" width="26" height="26" class="ico"/>
+  
+  <g class="t">
+    <rect x="410" y="222" width="150" height="48" rx="8" class="caja"/>
+    <text x="485" y="242" text-anchor="middle" class="t-b">Región Norte</text>
+    <text x="485" y="260" text-anchor="middle" class="t-s t-m">no pagadora</text>
+    <rect x="610" y="222" width="150" height="48" rx="8" class="caja"/>
+    <text x="685" y="242" text-anchor="middle" class="t-b">Región Centro</text>
+    <text x="685" y="260" text-anchor="middle" class="t-s t-m">no pagadora</text>
+    <rect x="790" y="222" width="150" height="48" rx="8" class="caja"/>
+    <text x="865" y="242" text-anchor="middle" class="t-b">Región Sur</text>
+    <text x="865" y="260" text-anchor="middle" class="t-s t-m">no pagadora</text>
+  </g>
+  <line x1="485" y1="220" x2="620" y2="180" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  <line x1="685" y1="220" x2="685" y2="180" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  <line x1="865" y1="220" x2="750" y2="180" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  
+  <g class="t">
+    <rect x="400" y="318" width="80" height="62" rx="8" class="c-enl"/>
+    <text x="440" y="340" text-anchor="middle" class="t-b">Suc. 01</text>
+    <text x="440" y="358" text-anchor="middle" class="t-s">enlace</text>
+    <text x="440" y="373" text-anchor="middle" class="t-s">fibra</text>
+    <rect x="490" y="318" width="80" height="62" rx="8" class="c-enl"/>
+    <text x="530" y="340" text-anchor="middle" class="t-b">Suc. 02</text>
+    <text x="530" y="358" text-anchor="middle" class="t-s">enlace</text>
+    <text x="530" y="373" text-anchor="middle" class="t-s">fibra</text>
+    <rect x="645" y="318" width="80" height="62" rx="8" class="c-enl"/>
+    <text x="685" y="340" text-anchor="middle" class="t-b">Suc. 41</text>
+    <text x="685" y="358" text-anchor="middle" class="t-s">enlace</text>
+    <text x="685" y="373" text-anchor="middle" class="t-s">fibra</text>
+    <rect x="825" y="318" width="80" height="62" rx="8" class="c-enl"/>
+    <text x="865" y="340" text-anchor="middle" class="t-b">Suc. 100</text>
+    <text x="865" y="358" text-anchor="middle" class="t-s">enlace</text>
+    <text x="865" y="373" text-anchor="middle" class="t-s">fibra</text>
+  </g>
+  <line x1="440" y1="316" x2="470" y2="272" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  <line x1="530" y1="316" x2="505" y2="272" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  <line x1="685" y1="316" x2="685" y2="272" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  <line x1="865" y1="316" x2="865" y2="272" class="ln ln-d" marker-end="url(#c3d2-fl)"/>
+  <text x="760" y="354" text-anchor="middle" class="t t-m">…</text>
+  <text x="600" y="354" text-anchor="middle" class="t t-m">…</text>
+  <text x="670" y="420" text-anchor="middle" class="t t-s t-m">Cada sucursal ve su detalle; cada región, su suma; la casa matriz paga todo.</text>
+  <text x="670" y="440" text-anchor="middle" class="t t-s t-m">Las flechas punteadas muestran hacia dónde sube el saldo.</text>
+</svg></div><figcaption><b>Dos jerarquías, la misma regla.</b> A la izquierda, el hogar de Esteban Molina: una persona, un cliente y dos cuentas; la cuenta «Casa» paga dos servicios (su casa y la de su madre) y la cuenta «Panadería» paga uno. A la derecha, Farmacias Ejemplo: una organización, una cuenta pagadora en la casa matriz, tres cuentas de región que no pagan y, debajo, las cuentas de las sucursales con sus enlaces (se dibujan cuatro de cien). El símbolo de factura marca qué cuentas reciben una factura para pagar; las demás solo reciben un detalle. Las flechas punteadas muestran hacia dónde sube el saldo.</figcaption></figure><div class="prose"><p>Las jerarquías también explican muchos reclamos de empresas: una sucursal que cerró y se sigue facturando, o una región que recibe cobros de otra.</p><p>Arma una jerarquía y mueve un servicio entre cuentas. Mira qué facturas cambian y qué no.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma la jerarquía</h3></div><p class="hint">Esteban Molina tiene dos cuentas y tres servicios. Mueve cada servicio a la cuenta que lo paga o crea una tercera cuenta para que su madre pague el suyo. Mira cómo cambian las facturas de cada cuenta, su medio de pago y su ciclo, y qué no se entera de nada.</p><style>
+[id="03-lab-1"] .c3a-svc{display:grid;gap:10px}
+[id="03-lab-1"] .c3a-fila{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="03-lab-1"] .c3a-fila b{font:600 .9rem var(--f-display)}
+[id="03-lab-1"] .c3a-fila small{color:var(--muted)}
+[id="03-lab-1"] svg{width:100%;min-width:560px;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-1"] svg .tx{fill:var(--ink);font-size:13px}
+[id="03-lab-1"] svg .tb{fill:var(--ink);font-size:13px;font-weight:700}
+[id="03-lab-1"] svg .tm{fill:var(--muted);font-size:12px}
+[id="03-lab-1"] svg .tmono{fill:var(--ink);font:12px var(--f-mono)}
+[id="03-lab-1"] svg .per{fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4}
+[id="03-lab-1"] svg .cta{fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4}
+[id="03-lab-1"] svg .cta.vacia{fill:var(--paper);stroke:var(--line);stroke-dasharray:5 4}
+[id="03-lab-1"] svg .cta.cambio{stroke:var(--warm);stroke-width:3}
+[id="03-lab-1"] svg .srv{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4}
+[id="03-lab-1"] svg .srv.movido{stroke:var(--warm);stroke-width:3}
+[id="03-lab-1"] svg .ln{stroke:var(--line);stroke-width:1.6;fill:none}
+[id="03-lab-1"] svg .tot{fill:var(--accent);font:700 13px var(--f-mono)}
+[id="03-lab-1"] svg .red{fill:var(--good);font-size:12px}
+</style>
+<div class="btns" style="margin-bottom:10px">
+  <button type="button" id="c3a-nueva" aria-pressed="false">Crear la cuenta «Mamá» (paga ella, en efectivo)</button>
+  <button type="button" id="c3a-reset">Volver al inicio</button>
+</div>
+<div class="c3a-svc" id="c3a-svc"></div>
+<div class="lab-desliza" style="overflow-x:auto;margin-top:10px"><svg id="c3a-fig" viewBox="0 0 720 360" role="img" aria-label="Árbol de Esteban Molina: cliente, cuentas y servicios, con el total de la factura de cada cuenta"></svg></div>
+<div class="readout texto" id="c3a-out" aria-live="polite"></div>
+<p class="hint">Precios de ejemplo con el impuesto de ejemplo del 15 % ya incluido. Una cuenta es una factura: el servicio cuelga de la cuenta que lo paga.</p></div></section>
+<section><h2>Identidad, documentos y evaluación de crédito antes de vender</h2><div class="prose"><p>Antes de venderle a alguien, el operador quiere responder tres preguntas: <b>¿es quien dice ser?, ¿ya lo conozco? y ¿va a pagar?</b> Las tres se responden en el CRM o desde el CRM, en segundos, mientras la persona espera en la web o frente al vendedor.</p><p><b>¿Ya lo conozco?</b> Con el documento, el correo y el celular, el CRM busca si esa persona ya existe: como cliente, como excliente con deuda o como <b>prospecto</b> (<i>lead</i>), alguien que mostró interés pero no compró. Si existe, la venta se cuelga de esa ficha: es la primera defensa contra los duplicados.</p><p><b>¿Es quien dice ser?</b> A esto la banca le dice <b>conocer al cliente</b> (<i>Know Your Customer</i>, KYC), y los operadores lo adoptaron por dos motivos: el fraude de suscripción, en el que alguien contrata con datos ajenos y desaparece con los equipos, y las reglas de algunos países que exigen identificar al titular de cada línea. Las formas de comprobarlo van de la más simple a la más fuerte: un código de un solo uso enviado al celular, la foto del documento por los dos lados, una foto de la cara comparada con la del documento (<b>biometría</b>, <i>biometrics</i>) o la consulta del documento en un registro oficial donde el país lo permite.</p><p><b>¿Va a pagar?</b> La <b>evaluación de crédito</b> (<i>credit check</i>) mira dos fuentes. La externa es un <b>buró de crédito</b> (<i>credit bureau</i>), una empresa que reúne el historial de pagos de las personas con bancos y comercios y entrega un puntaje. La interna es la propia historia: ¿fue cliente antes?, ¿se fue debiendo?, ¿se le castigó una deuda? El resultado se guarda en el <b>perfil de crédito</b> (<i>credit profile</i>) del cliente (en la TMF629, el campo <code>creditProfile</code>, con un puntaje y un nivel de riesgo) y decide qué se le puede vender:</p><ul><li><b>Riesgo bajo</b>: se aprueba lo que pidió.</li><li><b>Riesgo medio</b>: se aprueba con condiciones, como débito automático obligatorio, un depósito en garantía o sin equipos adicionales en comodato.</li><li><b>Riesgo alto</b>: se le ofrece el plan prepago, que no presta dinero (capítulo 8), o se rechaza.</li></ul></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1000 560" style="min-width:780px" role="img" aria-label="Flujo de identidad y crédito antes de vender, con cinco participantes: web, CRM, validación de identidad, buró de crédito y gestión de pedidos. 1: la web manda al CRM el documento, el correo y el celular de Carmen. 2: el CRM responde que no encuentra a nadie, porque el correo del prospecto de noviembre tiene una mayúscula. 3: el CRM pide a la validación de identidad que mande un código al celular. 4: la validación confirma que el código es correcto. 5: el CRM consulta el documento en el buró y en su propia historia. 6: el buró responde riesgo bajo. 7: el CRM crea la clienta 48214 y la cuenta CF-48214. 8: el CRM avisa a la gestión de pedidos que la clienta está aprobada sin depósito.">
+  <defs>
+    <marker id="c3d3-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <g class="t">
+    <rect x="10" y="16" width="120" height="50" rx="10" class="caja"/>
+    <text x="70" y="38" text-anchor="middle" class="t-b">Web</text>
+    <text x="70" y="56" text-anchor="middle" class="t-s t-m">canal</text>
+    <rect x="240" y="16" width="120" height="50" rx="10" class="d-sis"/>
+    <text x="300" y="38" text-anchor="middle" class="t-b k-sis">CRM</text>
+    <text x="300" y="56" text-anchor="middle" class="t-s">la ficha</text>
+    <rect x="435" y="16" width="130" height="50" rx="10" class="caja"/>
+    <text x="500" y="38" text-anchor="middle" class="t-b">Validación</text>
+    <text x="500" y="56" text-anchor="middle" class="t-s t-m">de identidad</text>
+    <rect x="600" y="16" width="120" height="50" rx="10" class="caja"/>
+    <text x="660" y="38" text-anchor="middle" class="t-b">Buró</text>
+    <text x="660" y="56" text-anchor="middle" class="t-s t-m">de crédito</text>
+    <rect x="740" y="16" width="120" height="50" rx="10" class="d-sis"/>
+    <text x="800" y="38" text-anchor="middle" class="t-b k-sis">Pedidos</text>
+    <text x="800" y="56" text-anchor="middle" class="t-s">capítulo 5</text>
+  </g>
+  <line x1="70" y1="66" x2="70" y2="520" class="vida"/>
+  <line x1="300" y1="66" x2="300" y2="520" class="vida"/>
+  <line x1="500" y1="66" x2="500" y2="520" class="vida"/>
+  <line x1="660" y1="66" x2="660" y2="520" class="vida"/>
+  <line x1="800" y1="66" x2="800" y2="520" class="vida"/>
+
+  <line x1="70" y1="122" x2="298" y2="122" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c3d3-fl)"/>
+  <text x="78" y="112" class="t">① documento, correo y celular</text>
+  <line x1="300" y1="170" x2="72" y2="170" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c3d3-fl)"/>
+  <text x="86" y="144" class="t">② «no encuentro a nadie»</text><text x="86" y="161" class="t t-s t-m">(el correo del prospecto tiene mayúscula)</text>
+
+  <line x1="300" y1="230" x2="498" y2="230" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c3d3-fl)"/>
+  <text x="308" y="220" class="t">③ código al celular</text>
+  <line x1="500" y1="274" x2="302" y2="274" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c3d3-fl)"/>
+  <text x="308" y="264" class="t">④ «código correcto»</text>
+
+  <line x1="300" y1="334" x2="658" y2="334" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c3d3-fl)"/>
+  <text x="308" y="324" class="t">⑤ consulta el documento y la historia</text>
+  <line x1="660" y1="378" x2="302" y2="378" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c3d3-fl)"/>
+  <text x="510" y="368" class="t">⑥ «riesgo bajo»</text>
+
+  <rect x="180" y="398" width="250" height="52" rx="8" class="d-sis"/>
+  <text x="192" y="419" class="t">⑦ crea la clienta <tspan class="t-mono t-b">48214</tspan></text>
+  <text x="192" y="439" class="t">y la cuenta <tspan class="t-mono t-b">CF-48214</tspan></text>
+  <line x1="300" y1="488" x2="798" y2="488" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c3d3-fl)"/>
+  <text x="450" y="478" class="t">⑧ «aprobada, sin depósito»</text>
+
+  <g class="t t-xs t-b">
+    <path d="M880 100v84" class="ln s-apl" style="stroke-width:3"/><text x="890" y="134" class="k-apl">BÚSQUEDA</text><text x="890" y="150" class="t-m">menos de 1 s</text>
+    <path d="M880 210v78" class="ln s-apl" style="stroke-width:3"/><text x="890" y="240" class="k-apl">IDENTIDAD</text><text x="890" y="256" class="t-m">lo que tarda</text><text x="890" y="270" class="t-m">en escribirlo</text>
+    <path d="M880 314v78" class="ln s-apl" style="stroke-width:3"/><text x="890" y="346" class="k-apl">CRÉDITO</text><text x="890" y="362" class="t-m">1 a 3 s</text>
+    <path d="M880 398v100" class="ln s-apl" style="stroke-width:3"/><text x="890" y="440" class="k-apl">DECISIÓN</text><text x="890" y="456" class="t-m">menos de 1 s</text>
+  </g>
+  <text x="440" y="548" text-anchor="middle" class="t t-s t-m">Flechas continuas: pedidos; punteadas: respuestas. Carmen escribe el código en la web (paso omitido).</text>
+</svg></div><figcaption><b>Antes de vender: identidad y crédito, mensaje por mensaje.</b> Cinco participantes, de izquierda a derecha: la web, el CRM, el servicio de validación de identidad, el buró de crédito y la gestión de pedidos. El tiempo corre hacia abajo. En la búsqueda (① y ②), la web manda el documento, el correo y el celular de Carmen, y el CRM no encuentra a nadie: el correo del prospecto de noviembre tiene una mayúscula. En la identidad (③ y ④), el CRM pide que se le mande un código al celular y Carmen lo escribe. En el crédito (⑤ y ⑥), el CRM consulta el buró y su propia historia, y recibe «riesgo bajo». En la decisión (⑦ y ⑧), el CRM crea la clienta 48214 y la cuenta <code>CF-48214</code> y le avisa a la gestión de pedidos que puede seguir. A la derecha, cuánto tarda cada fase: todo en unos segundos.</figcaption></figure><div class="prose"><p>Con Carmen, todo salió en verde: el código llegó a su celular, su documento no tenía deudas y el buró la puso en riesgo bajo. Sin depósito y con la tarjeta registrada para el débito automático. Lo que pasa en el pedido cuando una validación falla es tema del <a href="05-el-pedido.html">capítulo 5</a>; el fraude de suscripción a fondo, del <a href="11-aseguramiento-de-ingresos.html">capítulo 11</a> y del curso <a href="https://aaramirez.github.io/antifraude/" target="_blank" rel="noopener">Antifraude</a>.</p><p>La evaluación de crédito <b>es una regla, no una opinión sobre la persona</b>, y se revisa con datos: cuántos aprobados terminaron en mora y cuántos rechazados habrían pagado.</p></div></section>
+<section><h2>La vista de 360 grados: todo el cliente en una pantalla</h2><div class="prose"><p>La pantalla que usó Lucía se llama <b>vista 360</b> (<i>360-degree customer view</i>): una sola página con todo lo que importa del cliente, para no abrir seis sistemas mientras el cliente espera.</p><p>Lo importante de la vista 360 es lo que <b>no</b> es: no es una copia de todo en el CRM. La mayoría de sus datos los <b>lee en el momento</b> de su fuente de verdad, el sistema que es dueño de cada dato, como explica el capítulo 1. El plan y su precio salen del catálogo; el pedido, de la gestión de pedidos; la factura y el saldo, de la facturación; el último pago, de los pagos; el estado de la ONT, del OSS o del <b>NMS</b> (<i>Network Management System</i>, el sistema que vigila la red). Lo que sí es propio del CRM son la persona, el cliente, las cuentas, los contactos y la historia de <b>interacciones</b> (<i>interactions</i>): cada llamada, chat, visita a la tienda o correo, con su fecha, su canal, su motivo y su resultado.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 500" style="min-width:780px" role="img" aria-label="La vista 360 de Carmen que ve Lucía, con el sistema dueño de cada recuadro. Cabecera con Carmen Díaz, 48214, activa: del CRM. Servicios Hogar 500 más Voz a US$52, US$39 con promoción: del catálogo. Último pedido PC-48213 completado el 5 de diciembre a las 11:05: de la gestión de pedidos. ONT EJMP0002D214 en línea: del OSS y el NMS. Medio de pago débito automático: de pagos. Última factura FAC-0104821, emitida el 8 de diciembre y con vencimiento el 23: de facturación. Línea de tiempo de interacciones (compra del 3 de diciembre, llamada del 4 y llamada del 9 de diciembre; la campaña del 12 y la llamada del 20 de noviembre quedaron en fichas duplicadas y no se ven): del CRM. Los datos del CRM están guardados en él; los demás se leen en el momento de su sistema.">
+  
+  <rect x="250" y="20" width="500" height="460" rx="14" class="caja"/>
+  <text x="270" y="46" class="t t-xs t-b t-m">VISTA 360 · LO QUE VE LUCÍA</text>
+
+  <rect x="270" y="60" width="460" height="50" rx="8" class="d-sis"/>
+  <text x="284" y="82" class="t t-b">Carmen Díaz · <tspan class="t-mono">48214</tspan></text>
+  <text x="284" y="100" class="t t-s">activa · cuenta <tspan class="t-mono">CF-48214</tspan> · ciclo del 8</text>
+
+  <rect x="270" y="122" width="225" height="58" rx="8" class="caja"/>
+  <text x="282" y="142" class="t t-xs t-b t-m">SERVICIOS</text>
+  <text x="282" y="160" class="t t-s t-b">Hogar 500 + Voz · US$52</text>
+  <text x="282" y="174" class="t t-s">US$39 con promoción web</text>
+  <rect x="505" y="122" width="225" height="58" rx="8" class="caja"/>
+  <text x="517" y="142" class="t t-xs t-b t-m">ESTADO DE LA ONT</text>
+  <text x="517" y="160" class="t t-s t-mono">EJMP0002D214</text>
+  <text x="517" y="174" class="t t-s">en línea desde el 5 dic</text>
+
+  <rect x="270" y="190" width="225" height="58" rx="8" class="caja"/>
+  <text x="282" y="210" class="t t-xs t-b t-m">ÚLTIMO PEDIDO</text>
+  <text x="282" y="228" class="t t-s t-mono t-b">PC-48213</text>
+  <text x="282" y="242" class="t t-s">completado 5 dic, 11:05</text>
+  <rect x="505" y="190" width="225" height="58" rx="8" class="caja"/>
+  <text x="517" y="210" class="t t-xs t-b t-m">MEDIO DE PAGO</text>
+  <text x="517" y="228" class="t t-s t-b">débito automático</text>
+  <text x="517" y="242" class="t t-s">tarjeta registrada</text>
+
+  <rect x="270" y="258" width="460" height="50" rx="8" class="caja"/>
+  <text x="282" y="278" class="t t-xs t-b t-m">ÚLTIMA FACTURA</text>
+  <text x="282" y="298" class="t t-s"><tspan class="t-mono t-b">FAC-0104821</tspan> · emitida 8 dic · vence 23 dic · pendiente</text>
+
+  <rect x="270" y="318" width="460" height="146" rx="8" class="d-sis"/>
+  <text x="282" y="338" class="t t-xs t-b t-m">INTERACCIONES</text>
+  <line x1="300" y1="390" x2="560" y2="390" class="ln" style="stroke-width:2"/>
+  <g class="t t-s">
+    <circle cx="320" cy="390" r="6" class="c-apl"/><text x="320" y="366" text-anchor="middle" class="t-b">3 dic</text><text x="320" y="414" text-anchor="middle">compra</text><text x="320" y="430" text-anchor="middle" class="t-m">web</text>
+    <circle cx="430" cy="390" r="6" class="c-apl"/><text x="430" y="366" text-anchor="middle" class="t-b">4 dic</text><text x="430" y="414" text-anchor="middle">llamada</text><text x="430" y="430" text-anchor="middle" class="t-m">visita</text>
+    <circle cx="540" cy="390" r="7" class="c-tra"/><text x="540" y="366" text-anchor="middle" class="t-b">9 dic</text><text x="540" y="414" text-anchor="middle">llamada</text><text x="540" y="430" text-anchor="middle" class="t-m">factura</text>
+    <text x="650" y="378" text-anchor="middle" class="t-m">12 y 20 nov:</text><text x="650" y="396" text-anchor="middle" class="t-m">en fichas</text><text x="650" y="414" text-anchor="middle" class="t-m">duplicadas</text>
+  </g>
+  <text x="282" y="454" class="t t-s t-m">motivo, canal, agente y resultado de cada contacto</text>
+
+  
+  <g class="t">
+    <rect x="20" y="60" width="180" height="50" rx="10" class="d-sis"/><text x="110" y="82" text-anchor="middle" class="t-b k-sis">CRM</text><text x="110" y="100" text-anchor="middle" class="t-s">persona, cliente, cuenta</text>
+    <rect x="20" y="126" width="180" height="50" rx="10" class="caja"/><text x="110" y="148" text-anchor="middle" class="t-b">Catálogo</text><text x="110" y="166" text-anchor="middle" class="t-s t-m">plan y precio</text>
+    <rect x="20" y="194" width="180" height="50" rx="10" class="caja"/><text x="110" y="216" text-anchor="middle" class="t-b">Pedidos</text><text x="110" y="234" text-anchor="middle" class="t-s t-m">estado del pedido</text>
+    <rect x="20" y="366" width="180" height="50" rx="10" class="d-sis"/><text x="110" y="388" text-anchor="middle" class="t-b k-sis">CRM</text><text x="110" y="406" text-anchor="middle" class="t-s">historia de contactos</text>
+  </g>
+  <line x1="200" y1="85" x2="268" y2="85" class="ln" style="stroke-width:2"/>
+  <line x1="200" y1="151" x2="268" y2="151" class="ln ln-d" style="stroke-width:2"/>
+  <line x1="200" y1="219" x2="268" y2="219" class="ln ln-d" style="stroke-width:2"/>
+  <line x1="200" y1="391" x2="268" y2="391" class="ln" style="stroke-width:2"/>
+
+  
+  <g class="t">
+    <rect x="800" y="126" width="180" height="50" rx="10" class="caja"/><text x="890" y="148" text-anchor="middle" class="t-b">OSS y NMS</text><text x="890" y="166" text-anchor="middle" class="t-s t-m">fuera del BSS</text>
+    <rect x="800" y="194" width="180" height="50" rx="10" class="caja"/><text x="890" y="216" text-anchor="middle" class="t-b">Pagos</text><text x="890" y="234" text-anchor="middle" class="t-s t-m">medio y último pago</text>
+    <rect x="800" y="258" width="180" height="50" rx="10" class="caja"/><text x="890" y="280" text-anchor="middle" class="t-b">Facturación</text><text x="890" y="298" text-anchor="middle" class="t-s t-m">factura y saldo</text>
+  </g>
+  <line x1="732" y1="151" x2="800" y2="151" class="ln ln-d" style="stroke-width:2"/>
+  <line x1="732" y1="219" x2="800" y2="219" class="ln ln-d" style="stroke-width:2"/>
+  <line x1="732" y1="283" x2="800" y2="283" class="ln ln-d" style="stroke-width:2"/>
+
+  <g class="t t-s">
+    <line x1="800" y1="380" x2="840" y2="380" class="ln" style="stroke-width:2"/><text x="848" y="384">guardado en el CRM</text>
+    <line x1="800" y1="406" x2="840" y2="406" class="ln ln-d" style="stroke-width:2"/><text x="848" y="410">leído en el momento</text>
+    <text x="800" y="436" class="t-m">de su sistema dueño</text>
+  </g>
+</svg></div><figcaption><b>La vista 360 de Carmen, y de dónde sale cada dato.</b> En el centro, la pantalla que ve Lucía, dividida en recuadros: la cabecera con el nombre, el número de clienta y el estado; los servicios con el plan y su precio; el último pedido; la última factura con su vencimiento; el medio de pago; el estado de la ONT; y, abajo, la línea de tiempo de interacciones. Alrededor, los sistemas que son dueños de cada recuadro, unidos con una línea: el CRM (cabecera e interacciones), el catálogo (plan y precio), la gestión de pedidos (<code>PC-48213</code>), la facturación (<code>FAC-0104821</code>), los pagos (débito automático) y el OSS con el NMS (ONT en línea). Las líneas continuas son datos guardados en el CRM; las punteadas, datos que la pantalla lee en el momento de otro sistema.</figcaption></figure><div class="prose"><p>Con esa pantalla, la llamada de Carmen se resolvió sola. Lucía vio que el pedido <code>PC-48213</code> se completó el jueves 5 a las 11:05, que su ciclo corta el día 8 y que el miércoles 4 Carmen ya había llamado para confirmar la visita del técnico. La primera factura, <code>FAC-0104821</code>, trae los días del 5 al 7 de diciembre, que Carmen ya tuvo el servicio, y el mes que empieza el 8, porque los cargos fijos se cobran por adelantado; las dos partes con el precio de promoción: US$3,90 por los tres días y US$39 por el mes. La instalación aparece cobrada y bonificada, y el impuesto de ejemplo ya viene incluido: US$42,90. Cómo se calcula cada línea es tema del <a href="07-facturacion.html">capítulo 7</a>; lo que importa aquí es que Lucía no tuvo que preguntarle nada a nadie.</p><p>Al cerrar, Lucía registró la interacción: canal telefónico, motivo «consulta de primera factura», resultado «explicada, sin ajuste». Sumados, esos registros le dicen al operador cuántas personas llaman por la primera factura.</p><p>Tres reglas hacen que una vista 360 sirva y no estorbe:</p><ul><li><b>Lo urgente arriba.</b> Un servicio suspendido, una falla abierta en su zona o un reclamo sin cerrar se ven antes que la dirección.</li><li><b>Cada dato con su hora.</b> «ONT en línea» no dice nada si no dice desde cuándo; una deuda «al día» puede tener un pago de ayer que todavía no se concilió (capítulo 9).</li><li><b>Permisos por rol.</b> Un agente ve el documento enmascarado y no puede borrar una deuda; un supervisor puede aplicar un ajuste con un motivo. Lo que cada rol ve y hace se configura, no se deja a la buena voluntad.</li></ul></div></section>
+<section><h2>Prospectos, embudo de ventas y campañas</h2><div class="prose"><p>La ficha de Carmen no empezó el 3 de diciembre. Empezó a mediados de noviembre, cuando Fibra Ejemplo anunció la fibra en Las Acacias y ella dejó su correo en la web: «Avísame cuando pueda contratar». En ese momento Carmen no era clienta: era un <b>prospecto</b> (<i>lead</i>).</p><p>El CRM sigue a los prospectos por un <b>embudo de ventas</b> (<i>sales funnel</i>): las etapas que separan a una persona interesada de una que compró, con cuántas personas quedan en cada una. En una venta residencial por la web, el embudo de la promoción de diciembre en una ciudad podría verse así, con números de ejemplo:</p></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:680px" role="img" aria-label="Embudo de la promoción web de diciembre con números de ejemplo: 20.000 visitas a la página; 4.000 consultan la cobertura, el 20 %; 2.800 tienen cobertura, el 70 %; 1.100 empiezan el pedido, el 39 %; 640 lo completan, el 58 %. Las 1.200 direcciones sin cobertura van a planificación de la red y los 460 pedidos abandonados reciben un recordatorio si dieron permiso.">
+  <text x="20" y="26" class="t t-xs t-b t-m">ETAPA</text>
+  <text x="760" y="26" class="t t-xs t-b t-m">PASA A LA SIGUIENTE</text>
+  <g class="t">
+    <rect x="160" y="44" width="560" height="44" rx="6" class="d-sis"/>
+    <text x="20" y="71" class="t-b">Visitas</text><text x="440" y="71" text-anchor="middle" class="t-b">20.000</text>
+    <text x="760" y="71" class="t-b k-sis">20 %</text>
+
+    <rect x="260" y="98" width="360" height="44" rx="6" class="d-sis"/>
+    <text x="20" y="125" class="t-b">Consultan cobertura</text><text x="440" y="125" text-anchor="middle" class="t-b">4.000</text>
+    <text x="760" y="125" class="t-b k-sis">70 %</text>
+
+    <rect x="300" y="152" width="280" height="44" rx="6" class="d-sis"/>
+    <text x="20" y="179" class="t-b">Tienen cobertura</text><text x="440" y="179" text-anchor="middle" class="t-b">2.800</text>
+    <text x="760" y="179" class="t-b k-sis">39 %</text>
+
+    <rect x="350" y="206" width="180" height="44" rx="6" class="d-sis"/>
+    <text x="20" y="233" class="t-b">Empiezan el pedido</text><text x="440" y="233" text-anchor="middle" class="t-b">1.100</text>
+    <text x="760" y="233" class="t-b k-sis">58 %</text>
+
+    <rect x="380" y="260" width="120" height="44" rx="6" class="c-tra"/>
+    <text x="20" y="287" class="t-b">Completan la compra</text><text x="440" y="287" text-anchor="middle" class="t-b">640</text>
+  </g>
+  <line x1="20" y1="324" x2="880" y2="324" class="ln ln-d"/>
+  <text x="20" y="348" class="t t-xs t-b t-m">LO QUE EL OPERADOR APRENDE DE CADA SALTO</text>
+  <g class="t">
+    <rect x="20" y="360" width="420" height="56" rx="8" class="c-red"/>
+    <text x="34" y="383" class="t-b">1.200 direcciones sin cobertura</text>
+    <text x="34" y="403" class="t-s">van a planificación de la red: dónde llevar la fibra</text>
+    <rect x="460" y="360" width="420" height="56" rx="8" class="c-apl"/>
+    <text x="474" y="383" class="t-b">460 pedidos abandonados</text>
+    <text x="474" y="403" class="t-s">reciben un recordatorio, solo si dieron permiso</text>
+  </g>
+</svg></div><figcaption><b>El embudo de la promoción web de diciembre (números de ejemplo).</b> Cinco barras horizontales, cada una más corta que la anterior: 20.000 visitas a la página de la promoción, 4.000 personas que consultan la cobertura de su dirección, 2.800 con cobertura, 1.100 que empiezan el pedido y 640 que lo completan. A la derecha de cada barra, el porcentaje que pasa a la siguiente etapa. Debajo, en otro color, lo que el operador aprende de cada salto: las 1.200 direcciones sin cobertura van a planificación de la red, y los 460 pedidos abandonados reciben un recordatorio si dieron permiso.</figcaption></figure><div class="prose"><p>Cada salto del embudo tiene un dueño y una pregunta: ¿por qué casi la mitad de los que empiezan el pedido no lo terminan? Y los que no tienen cobertura son información para la red: una calle con cien prospectos sin fibra es un argumento para llevarla.</p><p>En las ventas a empresas, el prospecto que se califica (tiene presupuesto, necesidad y quién decide) se vuelve una <b>oportunidad</b> (<i>opportunity</i>): una venta posible, con un monto estimado, una probabilidad y una fecha de cierre, que un ejecutivo trabaja durante semanas. TM Forum describe prospectos y oportunidades en su API de ventas, la TMF699.</p><p>Las <b>campañas</b> (<i>campaigns</i>) son la otra cara: el operador elige un grupo de personas, un <b>segmento</b> (<i>segment</i>), y les manda una oferta por un canal. «Clientes de Hogar 200 con más de un año y sin deuda: suba a Hogar 500 por US$5 más durante seis meses». El CRM aporta el segmento, el catálogo aporta la oferta y el CRM registra quién respondió. Una campaña bien hecha excluye a quien ya tiene la oferta, a quien está en mora y a quien no dio permiso para recibir publicidad por ese canal, que es el tema de la sección siguiente.</p></div></section>
+<section><h2>Consentimientos y protección de datos personales</h2><div class="prose"><p>La ficha del cliente está llena de <b>datos personales</b> (<i>personal data</i>): nombre, documento, dirección, teléfono, correo, hábitos de pago. Casi todos los países de la región tienen una ley que dice qué puede hacer una empresa con ellos. Las reglas cambian de un país a otro (Brasil tiene la Ley 13.709 de 2018, la Ley General de Protección de Datos, o LGPD por su nombre en portugués; Colombia, la Ley 1581 de 2012; la Unión Europea, su Reglamento General de Protección de Datos, el RGPD), pero en términos generales dicen lo mismo:</p><ul><li>Se recogen los datos que hacen falta para una <b>finalidad</b> (<i>purpose</i>) concreta, no todos los que se puedan.</li><li>Lo necesario para cumplir el contrato (instalar, facturar, avisar de una falla o de una factura vencida) se apoya en el propio contrato. Lo demás, como la publicidad o compartir los datos con otra empresa, necesita un <b>consentimiento</b> (<i>consent</i>) específico, que se puede retirar en cualquier momento.</li><li>La persona puede pedir ver sus datos, corregirlos, oponerse a ciertos usos y, cuando ya no hay una obligación que obligue a guardarlos, pedir que se borren. En varios países de la región a esto se le dice derechos ARCO (acceso, rectificación, cancelación y oposición).</li><li>Los datos se protegen: cada empleado ve solo lo que necesita y queda registrado quién miró o cambió qué.</li></ul><p>En el CRM eso se traduce en campos concretos. Cada consentimiento se guarda <b>por finalidad y por canal</b>, con la fecha, el canal por donde se dio y el texto que la persona aceptó. Cuando Carmen contrató, aceptó el contrato y la factura electrónica y dijo que sí a los avisos de servicio y de cobranza por SMS y WhatsApp. Antes, como prospecto, había aceptado recibir ofertas por correo, y en la llamada del 20 de noviembre pidió que no la llamaran con publicidad. Las tres decisiones quedaron registradas, cada una con su fecha.</p><p>Dos consecuencias prácticas: <b>una campaña lee los permisos antes de salir</b>, no después, y <b>la baja no borra todo</b>: las facturas se guardan los años que pida la ley tributaria, y se borra o se anonimiza lo que ya no tiene una razón legal para quedarse.</p><p>TM Forum tiene una API para esto, la TMF644, de gestión de privacidad, que guarda las preferencias de cada parte y las consulta antes de usar sus datos. Los datos de tarjeta, que tienen sus propias reglas, no se guardan en el CRM: los custodia la pasarela, como cuenta el curso <a href="https://aaramirez.github.io/pasarelas-de-pago/" target="_blank" rel="noopener">Pasarelas de pago</a>.</p></div></section>
+<section><h2>Clientes duplicados y calidad del dato: el costo de no cuidarla</h2><div class="prose"><p>Volvamos al buscador de Lucía, que mostró dos Cármenes. El registro sin tilde era el prospecto de noviembre: cuando Carmen compró por la web, el sistema debía reconocerla por el correo y convertir ese prospecto en clienta, pero alguien había escrito el correo con una mayúscula y la búsqueda no coincidió. Quedaron dos fichas. Y había una tercera que Lucía no vio, porque el nombre no coincidía: el 20 de noviembre Carmen había llamado para preguntar si había cobertura en su casa, y el agente de turno creó un contacto nuevo con su celular y su nombre escrito «Carmen Díaz R.», en vez de buscarla primero.</p><p>Un <b>duplicado</b> (<i>duplicate record</i>) cuesta dinero de maneras muy concretas:</p><ul><li><b>Pagos que caen en la ficha equivocada.</b> Un pago aplicado al duplicado deja la cuenta real con deuda; la cobranza suspende a quien pagó (capítulos 9 y 10).</li><li><b>Crédito mal evaluado.</b> Alguien que se fue debiendo vuelve con el nombre escrito distinto y el CRM no lo reconoce: se le aprueba un equipo que no va a pagar.</li><li><b>Permisos que se pierden.</b> El «no me llamen» quedó en una ficha y la campaña usa otra.</li><li><b>Campañas mal dirigidas.</b> Se le ofrece «hazte cliente» a quien ya es cliente, o dos veces la misma oferta.</li><li><b>Historia partida.</b> El agente no ve la llamada anterior y el cliente tiene que contar todo de nuevo.</li><li><b>Números falsos.</b> El reporte dice que hay más clientes de los que hay, y las decisiones se toman con esa cifra.</li></ul><p>La solución tiene dos tiempos. <b>Prevenir</b> en la entrada: buscar antes de crear, validar el documento con su dígito verificador, escribir los correos en minúsculas, guardar los teléfonos con un solo formato y elegir la dirección de una lista normalizada, no escribirla a mano. Y <b>corregir</b> lo que ya entró, con un proceso de <b>deduplicación</b> (<i>deduplication</i>) que tiene tres pasos:</p><ol class="steps"><li><span><b>Encontrar candidatos.</b> Se comparan las fichas por claves: el mismo documento es casi seguro la misma persona; el mismo correo o el mismo celular, muy probable; un nombre parecido en la misma dirección, posible. A comparar con tolerancia («Diaz» y «Díaz», «Carmen Díaz R.» y «Carmen Díaz») se le dice <b>coincidencia aproximada</b> (<i>fuzzy matching</i>).</span></li><li><span><b>Decidir cuál sobrevive.</b> Se elige un <b>registro maestro</b> (<i>master record</i>) y, campo por campo, qué valor queda. A esas decisiones se les dice <b>reglas de supervivencia</b> (<i>survivorship rules</i>): el documento validado gana al no validado, el dato más reciente gana al más viejo y, en los permisos, gana el más restrictivo.</span></li><li><span><b>Fusionar sin perder historia.</b> Las interacciones, pedidos, facturas y permisos de las fichas que desaparecen se mueven al registro maestro, y cada ficha absorbida queda marcada como «fusionada en 48214», para que cualquier sistema que la tenga guardada sepa a dónde mirar.</span></li></ol><p>Al resultado se le dice <b>registro dorado</b> (<i>golden record</i>): la ficha única y confiable de esa persona. Fusiona las tres fichas de Carmen y mira qué se conserva según las reglas que elijas.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fichas duplicadas</h3></div><p class="hint">Hay tres fichas de Carmen: el prospecto de noviembre, el contacto de la llamada del 20 de noviembre y la clienta 48214. Mira qué las une, elige cuál sobrevive, qué historia conservas y qué regla aplicas a los permisos, y fusiona. Mira qué historia queda, qué se pierde y si algún permiso de Carmen quedó en riesgo.</p><style>
+[id="03-lab-2"] svg{width:100%;min-width:600px;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-2"] svg .tb{fill:var(--ink);font-size:13px;font-weight:700}
+[id="03-lab-2"] svg .tx{fill:var(--ink);font-size:12px}
+[id="03-lab-2"] svg .tm{fill:var(--muted);font-size:12px}
+[id="03-lab-2"] svg .tmono{fill:var(--ink);font:12px var(--f-mono)}
+[id="03-lab-2"] svg .ficha{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="03-lab-2"] svg .ficha.maestro{fill:var(--d-sis-s);stroke:var(--d-sis);stroke-width:3}
+[id="03-lab-2"] svg .ficha.fuera{opacity:.45}
+[id="03-lab-2"] svg .lazo{stroke:var(--c-apl);stroke-width:2.4;fill:none}
+[id="03-lab-2"] svg .lazo.no{stroke:var(--line);stroke-dasharray:5 5}
+[id="03-lab-2"] svg .lt{fill:var(--c-apl);font-size:12px;font-weight:600}
+[id="03-lab-2"] svg .lt.no{fill:var(--muted);font-weight:400}
+[id="03-lab-2"] svg .gold{fill:var(--card);stroke:var(--accent);stroke-width:2}
+[id="03-lab-2"] svg .ok{fill:var(--good);font-size:12px}
+[id="03-lab-2"] svg .mal{fill:var(--warm);font-size:12px;font-weight:600}
+</style>
+<div class="opciones">
+  <label>Comparar los correos
+    <span class="btns" role="group" aria-label="Cómo comparar los correos">
+      <button type="button" data-g="norm" data-v="1" aria-pressed="true">en minúsculas</button>
+      <button type="button" data-g="norm" data-v="0" aria-pressed="false">tal como se escribieron</button>
+    </span></label>
+  <label>Ficha que sobrevive
+    <span class="btns" role="group" aria-label="Ficha que sobrevive">
+      <button type="button" data-g="maestro" data-v="A" aria-pressed="false">A prospecto</button>
+      <button type="button" data-g="maestro" data-v="B" aria-pressed="false">B contacto</button>
+      <button type="button" data-g="maestro" data-v="C" aria-pressed="true">C clienta</button>
+    </span></label>
+  <label>Historia
+    <span class="btns" role="group" aria-label="Qué historia se conserva">
+      <button type="button" data-g="hist" data-v="todas" aria-pressed="false">la de todas</button>
+      <button type="button" data-g="hist" data-v="maestro" aria-pressed="true">solo la del maestro</button>
+    </span></label>
+  <label>Permisos
+    <span class="btns" role="group" aria-label="Regla para los permisos">
+      <button type="button" data-g="perm" data-v="estricto" aria-pressed="false">el más restrictivo por canal</button>
+      <button type="button" data-g="perm" data-v="maestro" aria-pressed="true">los del maestro</button>
+    </span></label>
+</div>
+<div class="btns" style="margin-top:10px"><button type="button" class="primary" id="c3b-fus">Fusionar</button></div>
+<div class="lab-desliza" style="overflow-x:auto;margin-top:10px"><svg id="c3b-fig" viewBox="0 0 720 500" role="img" aria-label="Tres fichas de Carmen, lo que las une y el registro que resulta de la fusión"></svg></div>
+<div class="readout texto" id="c3b-out" aria-live="polite"></div>
+<p class="hint">Cambia una opción y vuelve a fusionar. La combinación buena conserva toda la historia, el número de clienta y cada permiso con su fecha.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Encuentra los duplicados en una hoja de cálculo</h3></div><p>Vas a hacer el primer paso de una deduplicación con datos inventados. Abre una hoja de cálculo en blanco (Google Sheets, Excel en la web o LibreOffice Calc) y copia esta tabla desde la celda A1:</p><div class="tbl"><table><thead><tr><th>Ficha</th><th>Nombre</th><th>Correo</th><th>Celular</th></tr></thead><tbody><tr><td>F1</td><td>Carmen Diaz</td><td>Carmen.Diaz@ejemplo.com</td><td></td></tr><tr><td>F2</td><td>Carmen Díaz R.</td><td></td><td>(09) 555-0199</td></tr><tr><td>F3</td><td>Carmen Díaz</td><td>carmen.diaz@ejemplo.com</td><td>09 555 0199</td></tr><tr><td>F4</td><td>Marcos Ibáñez</td><td>marcos.ibanez@ejemplo.com</td><td>(09) 555-0137</td></tr><tr><td>F5</td><td>Marcos Ibañez</td><td></td><td>09-555-0137</td></tr><tr><td>F6</td><td>Elena Paredes</td><td>elena.paredes@ejemplo.com</td><td>(09) 555-0114</td></tr></tbody></table></div><ol class="steps"><li><span>En E2 normaliza el correo: <code>=MINUSC(ESPACIOS(C2))</code> (en una hoja en inglés, <code>=LOWER(TRIM(C2))</code>). Cópiala hasta E7.</span></li><li><span>En F2 deja solo los dígitos del celular: <code>=SUSTITUIR(SUSTITUIR(SUSTITUIR(SUSTITUIR(D2;"(";"");")";"");"-";"");" ";"")</code> (en inglés, <code>=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(D2,"(",""),")",""),"-","")," ","")</code>). Cópiala hasta F7.</span></li><li><span>En G2 cuenta cuántas fichas comparten ese correo o ese celular: <code>=SI(E2="";0;CONTAR.SI(E$2:E$7;E2)-1)+SI(F2="";0;CONTAR.SI(F$2:F$7;F2)-1)</code> (en inglés, <code>=IF(E2="",0,COUNTIF(E$2:E$7,E2)-1)+IF(F2="",0,COUNTIF(F$2:F$7,F2)-1)</code>). Cópiala hasta G7.</span></li><li><span>Compara el resultado con lo que habrías encontrado buscando el nombre tal como está escrito.</span></li></ol><p><b>Qué observar:</b> buscando el nombre exacto no aparece ningún duplicado, porque las seis fichas se escriben distinto. Con el correo y el celular normalizados, F1 y F3 coinciden por el correo, F2 y F3 por el celular, y F4 y F5 por el celular: tres pares, dos personas repetidas. F1 y F2 no tienen nada en común, y solo se unen a través de F3; por eso un buen proceso compara todas contra todas. Elena (F6) no tiene pareja. Si tu hoja usa coma como separador de argumentos en lugar de punto y coma, cambia los <code>;</code> por <code>,</code>.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región empezó a recibir reclamos de clientes suspendidos que juraban haber pagado. Tenían razón: sus pagos en agentes llegaban con el número de documento, y el sistema los aplicaba a la primera ficha que encontraba con ese documento, que a veces era un duplicado viejo sin servicios. El dinero entraba, la deuda real seguía abierta y la cobranza suspendía. La corrección no fue cambiar la cobranza: fue limpiar el CRM. Se cruzaron todas las fichas por documento, correo y teléfono, se fusionaron miles de duplicados con reglas escritas y revisadas por atención y por finanzas, y se agregó una regla en la entrada: nadie crea una ficha sin buscar antes. Los reclamos por «pagué y me cortaron» bajaron a una fracción en dos ciclos.</p></div></section>
+<section><h2>Lo que este curso no desarrolla del CRM</h2><div class="prose"><p>Varios temas del CRM tienen su propio curso en esta biblioteca:</p><ul><li><b>El CRM a fondo</b>: los canales digitales, la automatización de campañas, la analítica y la inteligencia del cliente, en <a href="https://aaramirez.github.io/sistemas-crm/temario.html" target="_blank" rel="noopener">Sistemas CRM</a>.</li><li><b>La atención</b>: cómo llegan las llamadas, los chats y los mensajes, cómo se reparten entre los agentes y cómo se mide la atención, en <a href="https://aaramirez.github.io/call-center/temario.html" target="_blank" rel="noopener">Cómo funciona un call center</a>.</li><li><b>El ticket técnico</b>: cuando el reclamo es de la red, el caso se sigue en el curso <a href="https://aaramirez.github.io/nms/temario.html" target="_blank" rel="noopener">NMS</a>.</li></ul><p>En el mercado hay CRM genéricos que se adaptan a un operador, como Salesforce, Microsoft Dynamics 365 o los de código abierto SuiteCRM y Odoo, y suites de la industria con el CRM integrado al catálogo y la facturación. Son solo ejemplos públicos: los cuatro niveles de la ficha, la vista 360 y los permisos existen en todos con otros nombres.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes clientes, busca siempre antes de crear: por documento, por celular y por correo. Si encuentras dos fichas de la misma persona, no elijas una y sigas: repórtalas para fusionarlas, porque la próxima vez un pago puede caer en la equivocada. Si vendes, separa desde el principio quién es el cliente, quién paga y dónde se instala: un hijo que paga el Internet de su madre es una cuenta, no un cliente inventado. Y si trabajas en mercadeo, pide el segmento con los permisos ya aplicados; una campaña que llama a quien dijo «no me llamen» cuesta más que la venta que consigue.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que ordena toda la ficha: <b>separar persona, cuenta y servicio es lo que permite facturar bien a un hogar y a una empresa con el mismo sistema.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre el cliente y la cuenta de facturación?</summary><p>El cliente es la relación de una persona u organización con el operador, con su estado y su historia; la cuenta es a quién y cómo se le cobra: ciclo, medio de pago, dónde llega la factura y saldo. Un cliente puede tener varias cuentas, y cada cuenta es una factura.</p></details><details><summary>Carmen se muda a Los Pinos con su mismo número. ¿Qué nivel de su ficha cambia?</summary><p>El servicio, porque cambia la dirección de instalación. La persona, la clienta 48214, la cuenta <code>CF-48214</code> y su historia quedan iguales.</p></details><details><summary>Una empresa quiere una sola factura para cien sucursales, pero que cada región vea su gasto. ¿Cómo se representa?</summary><p>Con una jerarquía de cuentas: una cuenta pagadora en la casa matriz, cuentas de región y de sucursal que no pagan y suben su saldo a la de arriba, y los servicios colgados de cada sucursal.</p></details><details><summary>¿Por qué la vista 360 no debería copiar todos los datos en el CRM?</summary><p>Porque cada dato tiene un sistema dueño. Si la vista copia el precio, el saldo o el estado de la ONT, tarde o temprano muestra una copia vieja; si los lee en el momento de su fuente de verdad, muestra lo que es.</p></details><details><summary>Carmen dijo «sí» a ofertas por correo como prospecto y «no» a llamadas de publicidad en la llamada del 20 de noviembre. Al fusionar sus fichas, ¿qué regla se aplica a los permisos?</summary><p>La más restrictiva por canal, con su fecha: se conserva el «no» a las llamadas y el «sí» al correo, porque cada permiso es de una finalidad y un canal distintos.</p></details><details><summary>Nombra tres costos de tener clientes duplicados.</summary><p>Pagos aplicados a la ficha equivocada (y suspensiones injustas), créditos aprobados a quien ya debía, permisos perdidos, campañas mal dirigidas, historia partida y reportes con más clientes de los que hay.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el dígito verificador de un documento de identidad y cómo detecta un error de tipeo?<small>Pista: busca «dígito verificador módulo 11».</small></li><li>¿Qué datos reúne un buró de crédito en tu país, quién lo regula y qué derecho tienes a ver tu propio reporte?</li><li>¿Qué es la distancia de Levenshtein y por qué sirve para decidir si dos nombres escritos distinto son el mismo?<small>Pista: busca «distancia de edición entre cadenas».</small></li><li>¿Qué es la anonimización de datos y en qué se diferencia de la seudonimización?<small>Pista: búscalo junto con el nombre de la ley de protección de datos de tu país.</small></li><li>¿Qué es un sistema de gestión de datos maestros (MDM) y cuándo una empresa lo pone al lado de su CRM?<small>Pista: busca «Master Data Management golden record».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">BSS: del producto a la factura, capítulo 34 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF629_CustomerManagement" target="_blank" rel="noopener">TMF629 Customer Management API, especificación pública de TM Forum (inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF666_AccountManagement" target="_blank" rel="noopener">TMF666 Account Management API, especificación pública de TM Forum (inglés) <small>norma</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Customer_relationship_management" target="_blank" rel="noopener">Gestión de relaciones con clientes (Wikipedia) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Record_linkage" target="_blank" rel="noopener">Deduplicación de registros, record linkage (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const CTAS={
+    c1:{id:'CF-52410',n:'Casa',pago:'débito automático',ciclo:15,correo:'Esteban'},
+    c2:{id:'CF-52410-2',n:'Panadería',pago:'transferencia',ciclo:1,correo:'su contador'},
+    c3:{id:'CF-52410-3',n:'Mamá',pago:'efectivo en un agente',ciclo:8,correo:'la madre de Esteban'}
+  };
+  const SVC=[
+    {k:'s1',n:'Su casa',p:'Hogar 500',v:45},
+    {k:'s2',n:'Casa de su madre',p:'Hogar 200',v:30},
+    {k:'s3',n:'Panadería',p:'Hogar 1000 + IP fija',v:75}
+  ];
+  const INI={s1:'c1',s2:'c1',s3:'c2'};
+  let asig=Object.assign({},INI), hayC3=false, ultimo=null, antes=null;
+  const f=x=>'US$'+x.toFixed(2).replace('.',',');
+  function totales(a){const t={c1:0,c2:0,c3:0};SVC.forEach(s=>{t[a[s.k]]+=s.v;});return t;}
+  function ctasVivas(){return hayC3?['c1','c2','c3']:['c1','c2'];}
+  function controles(){
+    let h='';
+    SVC.forEach(s=>{
+      h+='<div class="c3a-fila"><b>'+s.n+'</b><small>'+s.p+' · '+f(s.v)+' al mes</small><div class="btns" role="group" aria-label="Cuenta que paga '+s.n+'">';
+      ctasVivas().forEach(c=>{h+='<button type="button" data-s="'+s.k+'" data-c="'+c+'" aria-pressed="'+(asig[s.k]===c)+'">'+CTAS[c].n+'</button>';});
+      h+='</div></div>';
+    });
+    $('#c3a-svc').innerHTML=h;
+    $('#c3a-svc').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      const s=b.dataset.s,c=b.dataset.c; if(asig[s]===c)return;
+      antes=Object.assign({},asig); asig[s]=c; ultimo=s; pintar();
+    }));
+  }
+  function pintar(){
+    controles();
+    const vivas=ctasVivas(), t=totales(asig), t0=antes?totales(antes):t;
+    const W=720, cw=vivas.length===3?220:300, gap=(W-cw*vivas.length)/(vivas.length+1);
+    let h='<rect x="235" y="12" width="250" height="48" rx="10" class="per"/><text x="360" y="33" text-anchor="middle" class="tb">Esteban Molina</text><text x="360" y="51" text-anchor="middle" class="tmono">cliente 52410</text>';
+    vivas.forEach((c,i)=>{
+      const x=gap+i*(cw+gap), cx=x+cw/2, svs=SVC.filter(s=>asig[s.k]===c), vac=!svs.length;
+      const camb=antes&&Math.abs(t[c]-t0[c])>0.001;
+      h+='<path d="M360 60 C360 84 '+cx+' 80 '+cx+' 100" class="ln"/>';
+      h+='<rect x="'+x+'" y="100" width="'+cw+'" height="74" rx="10" class="cta'+(vac?' vacia':'')+(camb?' cambio':'')+'"/>';
+      h+='<text x="'+(x+12)+'" y="120" class="tb">Cuenta «'+CTAS[c].n+'»</text><text x="'+(x+12)+'" y="138" class="tmono">'+CTAS[c].id+'</text>';
+      h+='<text x="'+(x+12)+'" y="156" class="tm">'+CTAS[c].pago+' · ciclo '+CTAS[c].ciclo+'</text>';
+      h+='<text x="'+(x+12)+'" y="170" class="tm">factura a '+CTAS[c].correo+'</text>';
+      svs.forEach((s,j)=>{
+        const y=192+j*46;
+        h+='<path d="M'+cx+' 174 L'+cx+' '+(y)+'" class="ln"/>';
+        h+='<rect x="'+(x+14)+'" y="'+y+'" width="'+(cw-28)+'" height="38" rx="8" class="srv'+(s.k===ultimo?' movido':'')+'"/>';
+        h+='<text x="'+(x+24)+'" y="'+(y+16)+'" class="tb">'+s.n+'</text><text x="'+(x+24)+'" y="'+(y+31)+'" class="tm">'+s.p+' · '+f(s.v)+'</text>';
+      });
+      if(vac)h+='<text x="'+cx+'" y="220" text-anchor="middle" class="tm">sin servicios: no emite factura</text>';
+      h+='<text x="'+cx+'" y="350" text-anchor="middle" class="tot">'+(vac?'—':'factura '+f(t[c]))+'</text>';
+    });
+    $('#c3a-fig').innerHTML=h;
+    let o='';
+    if(!antes){
+      o='<span class="big">Dos cuentas, dos facturas: Casa '+f(t.c1)+' y Panadería '+f(t.c2)+', impuesto incluido.</span><span>Mueve un servicio a otra cuenta o crea la cuenta de la madre de Esteban.</span>';
+    }else{
+      const s=SVC.find(x=>x.k===ultimo), de=antes[ultimo], a=asig[ultimo];
+      o+='<span class="big">'+s.n+' pasó de la cuenta «'+CTAS[de].n+'» a «'+CTAS[a].n+'».</span>';
+      vivas.forEach(c=>{if(Math.abs(t[c]-t0[c])>0.001)o+='<span>Factura «'+CTAS[c].n+'»: de '+(t0[c]?f(t0[c]):'ninguna')+' a '+(t[c]?f(t[c]):'ninguna')+'.</span>';});
+      o+='<span>Ahora se paga con '+CTAS[a].pago+', la factura le llega a '+CTAS[a].correo+' y cierra el día '+CTAS[a].ciclo+(CTAS[a].ciclo!==CTAS[de].ciclo?'; como cambia de ciclo, el primer mes se prorratea (capítulo 7)':'')+'.</span>';
+      o+='<span class="ok">Lo que no se enteró: la red. El puerto, la ONT, la velocidad y la dirección de '+s.n.toLowerCase()+' siguen igual; el cliente sigue siendo el 52410.</span>';
+      const vacias=vivas.filter(c=>t[c]===0);
+      if(vacias.length)o+='<span class="warn">La cuenta «'+CTAS[vacias[0]].n+'» quedó sin servicios: no emite factura, pero sigue abierta. Hay que cerrarla o dejarla con un motivo, para que no confunda a nadie.</span>';
+    }
+    $('#c3a-out').innerHTML=o;
+  }
+  $('#c3a-nueva').addEventListener('click',()=>{
+    hayC3=!hayC3; $('#c3a-nueva').setAttribute('aria-pressed',hayC3);
+    if(!hayC3&&Object.values(asig).includes('c3')){antes=Object.assign({},asig);SVC.forEach(s=>{if(asig[s.k]==='c3'){asig[s.k]=INI[s.k];ultimo=s.k;}});}
+    else if(hayC3){antes=Object.assign({},asig);asig.s2='c3';ultimo='s2';}
+    pintar();
+  });
+  $('#c3a-reset').addEventListener('click',()=>{asig=Object.assign({},INI);hayC3=false;ultimo=null;antes=null;$('#c3a-nueva').setAttribute('aria-pressed','false');pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const F={
+    A:{t:'A · Prospecto',l:['Carmen Diaz','Carmen.Diaz@ejemplo.com','sin celular','campaña web, 12 nov'],h:['12 nov: correo de campaña','26 nov: correo de campaña'],p:{correo:'sí a ofertas por correo (12 nov)'}},
+    B:{t:'B · Contacto',l:['Carmen Díaz R.','sin correo','(09) 555-0199','llamada, 20 nov'],h:['20 nov: llamada por cobertura'],p:{llamada:'no a llamadas de publicidad (20 nov)'}},
+    C:{t:'C · Clienta 48214',l:['Carmen Díaz','carmen.diaz@ejemplo.com','(09) 555-0199','web, 3 dic · CF-48214'],h:['3 dic: compra web PC-48213','4 dic: llamada por la visita','9 dic: llamada por la factura'],p:{avisos:'sí a avisos por SMS y WhatsApp (3 dic)'}}
+  };
+  const st={norm:'1',maestro:'C',hist:'maestro',perm:'maestro'};
+  let hecho=false;
+  document.querySelectorAll('[id="03-lab-2"] [data-g]').forEach(b=>b.addEventListener('click',()=>{
+    st[b.dataset.g]=b.dataset.v;
+    document.querySelectorAll('[id="03-lab-2"] [data-g="'+b.dataset.g+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    hecho=false; pintar();
+  }));
+  $('#c3b-fus').addEventListener('click',()=>{hecho=true;pintar();});
+  function grupo(){ // fichas que se encuentran como la misma persona
+    const g=new Set(['B','C']); if(st.norm==='1')g.add('A'); return g;
+  }
+  function pintar(){
+    const g=grupo(), X={A:20,B:250,C:480};
+    let h='';
+    // lazos
+    const lazo=(a,b,txt,ok,y,ly)=>{h+='<path d="M'+(X[a]+110)+' 148 C'+(X[a]+110)+' '+y+' '+(X[b]+110)+' '+y+' '+(X[b]+110)+' 148" class="lazo'+(ok?'':' no')+'"/><text x="'+((X[a]+X[b])/2+110)+'" y="'+(y+ly)+'" text-anchor="middle" class="lt'+(ok?'':' no')+'">'+txt+'</text>';};
+    lazo('B','C','mismo celular',true,180,2);
+    lazo('A','C',st.norm==='1'?'mismo correo (en minúsculas)':'correo distinto: no coincide',st.norm==='1',262,-8);
+    ['A','B','C'].forEach(k=>{
+      const x=X[k], cls='ficha'+(hecho&&k===st.maestro?' maestro':'')+(hecho&&!g.has(k)?'':'')+(!g.has(k)?' fuera':'');
+      h+='<rect x="'+x+'" y="16" width="220" height="132" rx="10" class="'+cls+'"/>';
+      h+='<text x="'+(x+12)+'" y="38" class="tb">'+F[k].t+'</text>';
+      F[k].l.forEach((l,i)=>{h+='<text x="'+(x+12)+'" y="'+(62+i*22)+'" class="'+(i===1||i===2?'tmono':'tx')+'">'+l+'</text>';});
+    });
+    h+='<text x="360" y="276" text-anchor="middle" class="tm">A y B no tienen nada en común: solo se unen a través de C.</text>';
+    let o='';
+    if(!hecho){
+      h+='<text x="360" y="370" text-anchor="middle" class="tm">Elige las reglas y aprieta «Fusionar».</text>';
+      o='<span>La búsqueda encontró '+g.size+' fichas de la misma persona'+(g.has('A')?'.':': la A queda afuera porque su correo tiene mayúsculas.')+'</span>';
+      $('#c3b-fig').innerHTML=h; $('#c3b-out').innerHTML=o; return;
+    }
+    const m=st.maestro, miembros=[...g];
+    const okM=g.has(m);
+    // historia
+    const todasH=[].concat(...miembros.map(k=>F[k].h)), totalH=6;
+    const hist=st.hist==='todas'?todasH:(okM?F[m].h:[]);
+    // permisos
+    const perm={};
+    if(st.perm==='estricto')miembros.forEach(k=>Object.assign(perm,F[k].p)); else if(okM)Object.assign(perm,F[m].p);
+    // resultado
+    h+='<rect x="120" y="292" width="480" height="196" rx="12" class="gold"/>';
+    h+='<text x="136" y="316" class="tb">Registro dorado · sobrevive la ficha '+m+(m==='C'?' (48214)':' (sin número de clienta)')+'</text>';
+    h+='<text x="136" y="340" class="tx">Historia: '+hist.length+' de '+totalH+' interacciones</text>';
+    hist.slice(0,7).forEach((x,i)=>{h+='<text x="'+(136+(i%2)*232)+'" y="'+(362+Math.floor(i/2)*18)+'" class="tm">· '+x+'</text>';});
+    const py=362+Math.ceil(Math.max(hist.length,1)/2)*18+6;
+    h+='<text x="136" y="'+py+'" class="tx">Permisos: '+(Object.keys(perm).length||'ninguno')+'</text>';
+    Object.values(perm).forEach((v,i)=>{h+='<text x="'+(136+(i%2)*232)+'" y="'+(py+20+Math.floor(i/2)*18)+'" class="tm">· '+v+'</text>';});
+    $('#c3b-fig').innerHTML=h;
+    // lectura
+    let bien=0;
+    if(m==='C'){bien++;o+='<span class="ok">Sobrevive la clienta 48214: la cuenta CF-48214, el pedido y las facturas siguen colgando de la misma ficha.</span>';}
+    else o+='<span class="warn">Sobrevive una ficha sin número de clienta: la cuenta CF-48214 y el pedido PC-48213 quedarían colgando de una ficha fusionada, y facturación, pagos y el OSS apuntan a la 48214. La regla: sobrevive la ficha que ya es cliente.</span>';
+    if(hist.length===totalH){bien++;o+='<span class="ok">Se conserva toda la historia: las 6 interacciones.</span>';}
+    else o+='<span class="warn">Se pierden '+(totalH-hist.length)+' interacciones'+(st.hist==='maestro'?': la historia de las fichas absorbidas tiene que moverse al maestro, no borrarse':'')+(st.norm==='0'?'; las de la ficha A ni siquiera se encontraron':'')+'.</span>';
+    if(perm.llamada){bien++;o+='<span class="ok">El «no a llamadas de publicidad» del 20 de noviembre sigue vigente.</span>';}
+    else o+='<span class="warn">Se perdió el «no a llamadas de publicidad» que Carmen dio el 20 de noviembre: la próxima campaña la llamaría. Es un riesgo legal y un cliente molesto.</span>';
+    if(g.has('A')){bien++;o+='<span class="ok">Las tres fichas se encontraron.</span>';}
+    else o+='<span class="warn">La ficha A sigue suelta: Carmen queda dos veces en el CRM y seguirá recibiendo «hazte cliente».</span>';
+    o='<span class="big">'+bien+' de 4 reglas cumplidas'+(bien===4?': un registro dorado.':'.')+'</span>'+o;
+    $('#c3b-out').innerHTML=o;
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

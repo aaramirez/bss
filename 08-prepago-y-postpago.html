@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prepago y postpago · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="prepago-y-postpago">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 13</span><h1>Prepago y postpago por dentro: saldo, recargas y crédito</h1><p class="lede">Carmen usa el servicio y paga después; su vecino Diego paga antes y usa lo que pagó. Parece un detalle de cobro, pero cambia los sistemas que intervienen, el dinero que entra a la caja, quién asume el riesgo y quién decide cortar. Este capítulo abre la billetera del prepago y la compara con el crédito del postpago.</p></header>
+<section><div class="prose"><p>Diego Salas vive en la casa 96 de Las Acacias, tres cuadras más allá de Carmen. Trabaja por su cuenta y cobra cuando termina cada encargo, así que no quiere un contrato con débito automático ni una factura que llegue el día menos pensado. Cuando Fibra Ejemplo lanzó su línea prepago, la tomó: «Prepago 200», 30 días de Internet a 200 megas por US$32, con el impuesto incluido y sin permanencia. Cada mes pasa por el almacén de la esquina, paga en efectivo y sigue navegando.</p><p>Para Diego y para Carmen la fibra es la misma: la misma <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica: el equipo de la central que reparte la fibra), la misma clase de <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica: el equipo de la casa) y la misma velocidad que podría tener cualquier vecino. Lo que cambia es todo lo que hay detrás del cobro. Carmen tiene una cuenta de facturación, un ciclo, una factura y, si un día no paga, una cobranza que decide qué hacer. Diego tiene una <b>billetera</b> con saldo y una fecha de vencimiento, y nadie lo llama para cobrarle: cuando su tiempo se acaba, un sistema lo pasa al portal de recarga en el mismo segundo.</p><p>En Fibra Ejemplo todo es postpago salvo esta línea. Este capítulo la usa para mostrar cómo funciona un prepago por dentro.</p></div></section>
+<section><h2>La analogía del gimnasio: membresía mensual o pase por días</h2><div class="analogia"><b>Imagínalo así</b><p>Un gimnasio puede cobrar de dos maneras. Con la <b>membresía mensual</b>, el socio entra todo el mes y paga después, con la cuota que le cargan a la tarjeta; si la tarjeta falla, el gimnasio lo llama, le da unos días y, al final, le cierra la puerta. Con el <b>pase por días</b>, el cliente compra diez días en la recepción y entra mientras le queden; el torniquete no le pregunta a nadie: cuando el pase vence, no abre. El primero tiene que perseguir a los que no pagan. El segundo nunca persigue a nadie, pero cada vez que un pase vence corre el riesgo de que el cliente no vuelva.</p></div><div class="prose"><p>En telecomunicaciones, la membresía es el <b>postpago</b> (<i>postpaid</i>): el cliente usa el servicio y paga después, contra una factura. El pase es el <b>prepago</b> (<i>prepaid</i>): el cliente paga antes y usa lo que pagó. El capítulo 44 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/44-corte-y-reconexion.html" target="_blank" rel="noopener">Corte y reconexión</a>, recorre el ciclo de cobro de punta a punta y muestra los dos modelos desde la red y desde el cliente. Aquí se abren los sistemas del negocio que los hacen funcionar.</p><p>La diferencia de fondo es <b>quién asume el riesgo</b>. En el postpago, el operador <b>presta</b>: entrega un mes de servicio y confía en que el cliente pague después. Si no paga, pierde ese dinero. En el prepago, el cliente <b>adelanta</b>: el operador ya cobró y lo único que arriesga es que el cliente no vuelva a recargar.</p></div><figure class="fig fig-comparacion" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:720px" role="img" aria-label="Comparación entre postpago y prepago. En el postpago de Carmen, el servicio corre todo el mes, la factura sale en la fecha de corte y el pago llega después: el dinero va detrás del servicio y el operador presta. En el prepago de Diego, la recarga llega primero y el servicio corre mientras dura la vigencia: el dinero va delante y el cliente adelanta. Una tabla compara cuándo entra el dinero, quién asume el riesgo, quién decide cortar y qué sistema es el centro del cobro.">
+  <defs>
+    <marker id="b81-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  
+  <text x="20" y="34" class="t t-b">Postpago · Carmen</text>
+  <text x="20" y="52" class="t t-s t-m">usa y paga después</text>
+  <rect x="200" y="26" width="420" height="30" rx="5" class="c-red"/>
+  <text x="410" y="46" text-anchor="middle" class="t t-s t-b k-red">servicio: todo el mes</text>
+  <line x1="200" y1="66" x2="200" y2="82" class="ln" style="stroke-width:2"/><text x="200" y="98" text-anchor="middle" class="t t-s">factura (corte)</text>
+  <rect x="440" y="70" width="140" height="26" rx="13" class="c-enl"/><text x="510" y="88" text-anchor="middle" class="t t-s t-b k-enl">pago, día +15</text>
+  <path d="M206 76H436" class="ln ln-d" marker-end="url(#b81-fl)"/>
+  <text x="640" y="46" class="t t-s">el dinero va <tspan class="t-b">detrás</tspan></text>
+  <text x="640" y="64" class="t t-s">del servicio:</text>
+  <text x="640" y="82" class="t t-s t-b k-apl">el operador presta</text>
+
+  
+  <text x="20" y="144" class="t t-b">Prepago · Diego</text>
+  <text x="20" y="162" class="t t-s t-m">paga y después usa</text>
+  <rect x="200" y="136" width="420" height="30" rx="5" class="c-red"/>
+  <text x="410" y="156" text-anchor="middle" class="t t-s t-b k-red">servicio: mientras dure la vigencia (30 días)</text>
+  <rect x="140" y="180" width="120" height="26" rx="13" class="c-enl"/><text x="200" y="198" text-anchor="middle" class="t t-s t-b k-enl">recarga, día 0</text>
+  <text x="640" y="156" class="t t-s">el dinero va <tspan class="t-b">delante</tspan></text>
+  <text x="640" y="174" class="t t-s">del servicio:</text>
+  <text x="640" y="192" class="t t-s t-b k-apl">el cliente adelanta</text>
+
+  
+  <line x1="20" y1="230" x2="880" y2="230" class="ln"/>
+  <g class="t t-xs t-b t-m"><text x="20" y="250">PREGUNTA</text><text x="270" y="250">POSTPAGO</text><text x="590" y="250">PREPAGO</text></g>
+  <g class="t t-s">
+    <text x="20" y="280" class="t-b">¿Cuándo entra el dinero?</text><text x="270" y="280">después de la factura, si paga</text><text x="590" y="280">antes del servicio, menos la comisión</text>
+    <line x1="20" y1="294" x2="880" y2="294" class="ln" style="opacity:.4"/>
+    <text x="20" y="316" class="t-b">¿Quién asume el riesgo?</text><text x="270" y="316">el operador: mora e incobrable</text><text x="590" y="316">el operador, otro: que no vuelva a recargar</text>
+    <line x1="20" y1="330" x2="880" y2="330" class="ln" style="opacity:.4"/>
+    <text x="20" y="352" class="t-b">¿Quién decide cortar?</text><text x="270" y="352">la cobranza, con su política (día +15)</text><text x="590" y="352">el cobro en línea, al vencer</text>
+    <line x1="20" y1="366" x2="880" y2="366" class="ln" style="opacity:.4"/>
+    <text x="20" y="388" class="t-b">¿Qué sistema es el centro?</text><text x="270" y="388">facturación y cobranza</text><text x="590" y="388">billetera y cobro en línea</text>
+    <line x1="20" y1="402" x2="880" y2="402" class="ln" style="opacity:.4"/>
+    <text x="20" y="424" class="t-b">¿Qué registra?</text><text x="270" y="424">lo que el cliente debe</text><text x="590" y="424">lo que el cliente tiene</text>
+  </g>
+</svg></div><figcaption><b>Prepago y postpago, frente a frente.</b> Arriba, dos líneas de tiempo de un mes. En la de Carmen, postpago, el servicio corre todo el mes, la factura sale en el corte y el pago llega días después: el dinero va detrás del servicio. En la de Diego, prepago, la recarga llega primero y el servicio corre mientras dura la vigencia: el dinero va delante. Abajo, una tabla compara los dos modelos: cuándo entra el dinero, quién asume el riesgo, quién decide cortar, qué sistema es el centro del cobro y qué registra (lo que el cliente debe o lo que tiene).</figcaption></figure></section>
+<section><h2>La billetera del cliente: saldo en dinero, en días y en datos</h2><div class="prose"><p>En el postpago, el corazón del cobro es la cuenta de facturación: un registro de lo que el cliente <b>debe</b>. En el prepago, el corazón es la <b>billetera</b> (<i>wallet</i>, también llamada <b>saldo</b> o <i>balance</i>): un registro de lo que el cliente <b>tiene</b>. Cada vez que paga, la billetera sube; cada vez que usa, baja; y cuando llega a cero, o cuando se acaba el tiempo, el servicio se detiene.</p><p>Una billetera no guarda un solo número. Guarda varios <b>cubos</b> (<i>buckets</i>), cada uno con su unidad y su fecha de vencimiento:</p><ul><li><b>Saldo en dinero.</b> Dólares que el cliente recargó y todavía no gastó. Sirve para comprar paquetes o, en telefonía, para pagar llamadas minuto a minuto.</li><li><b>Saldo en días.</b> El derecho a usar un servicio hasta una fecha y hora. Es el cubo que importa en la fibra prepago: Diego no compra megas ni minutos, compra 30 días de «Prepago 200».</li><li><b>Saldo en datos o en minutos.</b> Gigabytes o minutos con un vencimiento, típicos de los celulares prepago. En la fibra de Fibra Ejemplo no se usan, porque la navegación es ilimitada, pero el mismo sistema los soportaría.</li></ul><p>Cuando Diego paga US$35 en el almacén, su cubo de dinero sube a US$35. El sistema compra enseguida el paquete de 30 días: el cubo de dinero baja a US$3 y el cubo de días se llena hasta dentro de 30 días, a la misma hora. Esos US$3 de vuelto quedan guardados para la próxima recarga.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="La billetera de Diego Salas, cliente 48460, con tres cubos: dinero con 3 dólares, que no vence mientras la línea siga viva; días, con Prepago 200 vigente hasta el 20 de enero a las 18:40; y datos, en gris, porque la fibra no lo usa. Alrededor, cuatro operaciones con su nombre en la API TMF654: recargar (topupBalance), reservar (reserveBalance), que aparta el precio del paquete para descontarlo al confirmar la compra, ajustar (adjustBalance) y vencer. Todas quedan en el historial (balanceActionHistory).">
+  <defs>
+    <marker id="b82-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <rect x="220" y="70" width="460" height="230" rx="14" class="d-sis"/>
+  <text x="450" y="96" text-anchor="middle" class="t t-b">Billetera del cliente 48460 · Diego Salas</text>
+
+  <rect x="240" y="112" width="130" height="170" rx="10" class="caja"/>
+  <text x="305" y="134" text-anchor="middle" class="t t-xs t-b t-m">DINERO</text>
+  <rect x="262" y="146" width="86" height="80" rx="4" class="caja"/><rect x="262" y="214" width="86" height="12" rx="2" class="c-enl"/>
+  <text x="305" y="196" text-anchor="middle" class="t t-b t-mono">US$3,00</text>
+  <text x="305" y="250" text-anchor="middle" class="t t-s t-mono t-m">monetary</text>
+  <text x="305" y="268" text-anchor="middle" class="t t-s">vence con la línea</text>
+
+  <rect x="385" y="112" width="130" height="170" rx="10" class="caja"/>
+  <text x="450" y="134" text-anchor="middle" class="t t-xs t-b t-m">DÍAS</text>
+  <rect x="407" y="146" width="86" height="80" rx="4" class="c-red"/>
+  <text x="450" y="182" text-anchor="middle" class="t t-s t-b">Prepago 200</text>
+  <text x="450" y="200" text-anchor="middle" class="t t-s">30 días</text>
+  <text x="450" y="250" text-anchor="middle" class="t t-s t-mono t-m">validFor</text>
+  <text x="450" y="268" text-anchor="middle" class="t t-s">hasta 20 ene 18:40</text>
+
+  <g class="apagado">
+    <rect x="530" y="112" width="130" height="170" rx="10" class="caja"/>
+    <text x="595" y="134" text-anchor="middle" class="t t-xs t-b t-m">DATOS</text>
+    <rect x="552" y="146" width="86" height="80" rx="4" class="caja"/>
+    <text x="595" y="190" text-anchor="middle" class="t t-s">— GB</text>
+    <text x="595" y="250" text-anchor="middle" class="t t-s t-mono">data</text>
+    <text x="595" y="268" text-anchor="middle" class="t t-s">solo en móvil</text>
+  </g>
+
+  
+  <rect x="20" y="110" width="170" height="52" rx="10" class="c-enl"/>
+  <text x="32" y="132" class="t t-s t-b">Recargar</text><text x="32" y="150" class="t t-s t-mono">topupBalance</text>
+  <path d="M190 136H258" class="ln s-enl" style="stroke-width:2" marker-end="url(#b82-fl)"/>
+  <rect x="20" y="218" width="170" height="52" rx="10" class="caja"/>
+  <text x="32" y="240" class="t t-s t-b">Ajustar (con motivo)</text><text x="32" y="258" class="t t-s t-mono">adjustBalance</text>
+  <path d="M190 244H238" class="ln" style="stroke-width:2" marker-end="url(#b82-fl)"/>
+  <rect x="360" y="16" width="180" height="44" rx="10" class="c-red"/>
+  <text x="372" y="34" class="t t-s t-b">Reservar y descontar</text><text x="372" y="51" class="t t-s t-mono">reserveBalance</text>
+  <path d="M360 38C320 38 305 60 305 110" class="ln s-red" style="stroke-width:2" marker-end="url(#b82-fl)"/>
+  <text x="560" y="34" class="t t-s">aparta US$32 del cubo de dinero y</text><text x="560" y="51" class="t t-s">los descuenta al confirmar los 30 días</text>
+  <rect x="710" y="150" width="170" height="52" rx="10" class="c-fis"/>
+  <text x="722" y="172" class="t t-s t-b">Vencer</text><text x="722" y="190" class="t t-s">el cubo pasa a «expired»</text>
+  <path d="M795 204V292H480V286" class="ln s-fis" style="stroke-width:2" marker-end="url(#b82-fl)"/>
+
+  <rect x="220" y="320" width="460" height="44" rx="10" class="caja"/>
+  <text x="450" y="340" text-anchor="middle" class="t t-s t-b">Historial: cada operación con fecha, canal y motivo</text>
+  <text x="450" y="356" text-anchor="middle" class="t t-s t-mono t-m">balanceActionHistory</text>
+  <path d="M450 300V318" class="ln" marker-end="url(#b82-fl)"/>
+  <text x="450" y="392" text-anchor="middle" class="t t-s t-m">Los nombres en letra fija son los de la API TMF654 de TM Forum.</text>
+</svg></div><figcaption><b>La billetera de Diego.</b> En el centro, la billetera del cliente 48460 con tres cubos. El de dinero tiene US$3 y no vence mientras la línea siga viva. El de días dice «Prepago 200, vigente hasta el 20 de enero a las 18:40». El de datos aparece en gris: la fibra no lo usa, un celular prepago sí. Alrededor, las cuatro operaciones que cambian la billetera, con el nombre que les da la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación) de TM Forum: recargar (<code>topupBalance</code>) suma dinero, reservar (<code>reserveBalance</code>) aparta el precio del paquete, que se descuenta al confirmar la compra, ajustar (<code>adjustBalance</code>) corrige a mano con un motivo y vencer pasa un cubo a «expirado». Cada operación queda en el historial (<code>balanceActionHistory</code>).</figcaption></figure><div class="prose"><p>La billetera no es un invento de cada fabricante. TM Forum publica una API para ella, la <b>TMF654</b> (<i>Prepay Balance Management</i>, gestión de saldos prepago), con los cubos y las operaciones que acabas de ver. Míralos en la especificación pública.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Abre la billetera según TM Forum</h3></div><p>Vas a descargar la especificación pública de la API TMF654 desde el repositorio de TM Forum en GitHub y listar qué guarda un cubo y qué guarda una recarga. Solo lee un archivo de texto; no se conecta a ningún sistema.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>$u = 'https://raw.githubusercontent.com/tmforum-apis/TMF654_PrepayBalanceManagement/main/TMF654-PrepayBalance-v4.0.0.swagger.json'</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Invoke-RestMethod $u).definitions.Bucket.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Invoke-RestMethod $u).definitions.UsageType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Invoke-RestMethod $u).definitions.TopupBalance.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -s https://raw.githubusercontent.com/tmforum-apis/TMF654_PrepayBalanceManagement/main/TMF654-PrepayBalance-v4.0.0.swagger.json -o tmf654.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf654.json')); print('\n'.join(d['definitions']['Bucket']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf654.json')); print(d['definitions']['UsageType']['enum'])"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf654.json')); print('\n'.join(d['definitions']['TopupBalance']['properties']))"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En los campos del cubo (<code>Bucket</code>), busca lo que queda (<code>remainingValue</code>), el tipo de saldo (<code>usageType</code>), la vigencia (<code>validFor</code>) y el estado (<code>status</code>).</span></li><li><span>Mira la lista de tipos de saldo y busca cuál corresponde al dinero de Diego.</span></li><li><span>En los campos de la recarga (<code>TopupBalance</code>), busca el canal (<code>channel</code>), el medio de pago (<code>paymentMethod</code>), el cupón (<code>voucher</code>) y la marca de recarga automática (<code>isAutoTopup</code>). Si usaste macOS o Linux, borra <code>tmf654.json</code> al terminar.</span></li></ol><p><b>Qué observar:</b> el tipo de saldo puede ser <code>monetary</code> (dinero), <code>data</code>, <code>voice</code>, <code>sms</code> u <code>other</code>: un mismo sistema guarda dólares, gigabytes y minutos con las mismas reglas. Cada cubo tiene su propio <code>validFor</code>, y por eso el dinero y los días de Diego pueden vencer en fechas distintas. Y la recarga guarda por qué canal entró, el dato que después permite conciliar con cada comercio y pagarle su comisión.</p></div></section>
+<section><h2>Recargas: comercios, apps, agentes y pasarelas</h2><div class="prose"><p>Una <b>recarga</b> (<i>top-up</i>) es un pago que entra a la billetera en lugar de cancelar una factura. Diego puede recargar por varios caminos, y cada uno tiene un sistema distinto detrás:</p><div class="tbl"><table><thead><tr><th>Canal</th><th>Cómo paga Diego</th><th>Quién le habla al BSS</th><th>Costo para el operador</th></tr></thead><tbody><tr><td>Comercio (almacén, farmacia)</td><td>Efectivo en el mostrador</td><td>Un <b>agregador de recargas</b>, la red que conecta miles de terminales de comercios</td><td>Comisión por recarga, de ejemplo 5 %</td></tr><tr><td>App de Fibra Ejemplo</td><td>Tarjeta o billetera digital</td><td>Una <b>pasarela de pago</b> (<i>payment gateway</i>), el servicio que procesa la tarjeta</td><td>Comisión de la pasarela</td></tr><tr><td>Agente bancario o corresponsal</td><td>Efectivo en un punto de pago</td><td>El banco o la red de agentes, por API o por archivo</td><td>Comisión por transacción</td></tr><tr><td>Banca en línea</td><td>Transferencia con su número de cliente como referencia</td><td>El banco, por archivo o en línea</td><td>Costo bancario</td></tr></tbody></table></div><p>El camino del comercio es el más común en prepago, y vale la pena seguirlo mensaje por mensaje, mientras Diego espera su comprobante.</p></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:760px" role="img" aria-label="Flujo de una recarga en un comercio. Diego paga 32 dólares en efectivo; la terminal del comercio manda la recarga al agregador con el número de cliente 48460 y un identificador único; el agregador llama a la billetera con topupBalance; la billetera suma el saldo, compra 30 días y fija la vigencia nueva; como Diego estaba en el portal de recarga, la billetera le pide la reconexión al OSS; el servicio de órdenes del OSS deja su ficha del RADIUS en PLAN-200, le manda un CoA al BNG y el BNG confirma; la billetera responde aplicada, la terminal imprime el comprobante y Diego recibe un SMS.">
+  <defs>
+    <marker id="b83-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="b83-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <g>
+    <rect x="10" y="14" width="110" height="50" rx="10" class="d-casa"/><text x="65" y="36" text-anchor="middle" class="t t-b">Diego</text><text x="65" y="54" text-anchor="middle" class="t t-s">cliente 48460</text>
+    <rect x="135" y="14" width="110" height="50" rx="10" class="caja"/><text x="190" y="36" text-anchor="middle" class="t t-b">Comercio</text><text x="190" y="54" text-anchor="middle" class="t t-s t-m">terminal</text>
+    <rect x="270" y="14" width="110" height="50" rx="10" class="caja"/><text x="325" y="36" text-anchor="middle" class="t t-b">Agregador</text><text x="325" y="54" text-anchor="middle" class="t t-s t-m">de recargas</text>
+    <rect x="420" y="14" width="110" height="50" rx="10" class="d-sis" style="stroke-width:2.4"/><text x="475" y="36" text-anchor="middle" class="t t-b">Billetera</text><text x="475" y="54" text-anchor="middle" class="t t-s">BSS</text>
+    <rect x="570" y="14" width="110" height="50" rx="10" class="d-oper"/><text x="625" y="36" text-anchor="middle" class="t t-b">OSS</text><text x="625" y="54" text-anchor="middle" class="t t-s">órdenes y RADIUS</text>
+    <rect x="700" y="14" width="110" height="50" rx="10" class="d-oper"/><text x="755" y="36" text-anchor="middle" class="t t-b">BNG</text><text x="755" y="54" text-anchor="middle" class="t t-s">la sesión</text>
+  </g>
+  <g class="vida"><line x1="65" y1="64" x2="65" y2="530"/><line x1="190" y1="64" x2="190" y2="530"/><line x1="325" y1="64" x2="325" y2="530"/><line x1="475" y1="64" x2="475" y2="530"/><line x1="625" y1="64" x2="625" y2="530"/><line x1="755" y1="64" x2="755" y2="530"/></g>
+
+  
+  <line x1="65" y1="108" x2="188.2" y2="108" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b83-fl)"/>
+  <text x="70.4" y="100" class="t t-s">① US$32 en efectivo</text>
+  <line x1="190" y1="152" x2="323.2" y2="152" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b83-fl)"/>
+  <text x="195.4" y="144" class="t t-s">② recarga 48460</text>
+  <text x="195.4" y="168" class="t t-s t-mono t-m">id R-7731…</text>
+
+  
+  <line x1="325" y1="206" x2="473.1" y2="206" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b83-fl)"/>
+  <text x="330.6" y="198" class="t t-s">③ <tspan class="t-mono">topupBalance</tspan></text>
+  <rect x="478.1" y="226" width="140" height="62" rx="6" class="caja"/>
+  <text x="490" y="245" class="t t-s">④ suma US$32,</text>
+  <text x="490" y="262" class="t t-s">compra 30 días,</text>
+  <text x="490" y="279" class="t t-s">vigencia nueva</text>
+
+  
+  <line x1="475" y1="320" x2="623.1" y2="320" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b83-fr)"/>
+  <text x="480.6" y="312" class="t t-s">⑤ orden: reconectar</text>
+  <line x1="625" y1="356" x2="753.1" y2="356" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b83-fr)"/>
+  <text x="630.6" y="348" class="t t-s">⑥ CoA <tspan class="t-mono">PLAN-200</tspan></text>
+  <line x1="755" y1="390" x2="626.9" y2="390" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#b83-fr)"/>
+  <text x="747.6" y="382" text-anchor="end" class="t t-s">⑦ CoA-ACK</text>
+
+  
+  <line x1="475" y1="436" x2="191.8" y2="436" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b83-fl)"/>
+  <text x="467.5" y="428" text-anchor="end" class="t t-s">⑧ «aplicada» → comprobante impreso</text>
+  <line x1="475" y1="486" x2="66.8" y2="486" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#b83-fl)"/>
+  <text x="467.5" y="478" text-anchor="end" class="t t-s">⑨ SMS: «Tu Internet vence el 24 mar a las 18:40»</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M 835 92 v 84" class="ln s-apl" style="stroke-width:3"/><text x="845.9" y="126" class="k-apl">PAGO</text><text x="845.9" y="140" class="t-m">un minuto</text>
+    <path d="M 835 192 v 100" class="ln s-apl" style="stroke-width:3"/><text x="845.9" y="236" class="k-apl">ACREDITACIÓN</text><text x="845.9" y="250" class="t-m">menos de 1 s</text>
+    <path d="M 835 304 v 94" class="ln s-red" style="stroke-width:3"/><text x="845.9" y="346" class="k-red">RECONEXIÓN</text><text x="845.9" y="360" class="t-m">1 a 2 s</text>
+    <path d="M 835 418 v 80" class="ln s-apl" style="stroke-width:3"/><text x="845.9" y="454" class="k-apl">CONFIRMACIÓN</text><text x="845.9" y="468" class="t-m">segundos</text>
+  </g>
+  <text x="418.8" y="552" text-anchor="middle" class="t t-s t-m">Si la terminal reintenta con el mismo identificador, la billetera responde «ya aplicada» y no suma dos veces.</text>
+</svg></div><figcaption><b>La recarga del 22 de febrero, mensaje por mensaje.</b> Seis participantes: Diego, el comercio con su terminal, el agregador de recargas, la billetera del BSS, el <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que operan la red), con su servicio de órdenes y el <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, el servidor que guarda el perfil de cada cliente), y el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que controla la navegación; el tiempo corre hacia abajo. En el pago (① y ②), Diego paga US$32 en efectivo y la terminal manda la recarga al agregador con su número de cliente, 48460, y un identificador único. En la acreditación (③ y ④), el agregador llama a la billetera (<code>topupBalance</code>) y la billetera suma el saldo, compra 30 días y fija la vigencia nueva. En la reconexión (⑤ a ⑦), como Diego estaba en el portal de recarga, la billetera le pide la reconexión al OSS; el servicio de órdenes deja su ficha del RADIUS en <code>PLAN-200</code> y le manda al BNG un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización), y el BNG confirma con un ACK (<i>acknowledgement</i>, acuse de recibo). En la confirmación (⑧ y ⑨), la billetera responde «aplicada» y la terminal imprime el comprobante; Diego recibe un <b>SMS</b> (<i>Short Message Service</i>, mensaje de texto) con su vigencia nueva. A la derecha, el tiempo de cada fase: segundos.</figcaption></figure><div class="prose"><p>Tres detalles técnicos separan una recarga bien hecha de una que genera reclamos:</p><ul><li><b>El identificador único.</b> Si la red del comercio falla después de cobrar, la terminal reintenta. Sin un identificador que la billetera reconozca, el reintento se aplica dos veces. Con él, la billetera ve que esa recarga ya entró y responde «ya aplicada». A esa propiedad se le llama <b>idempotencia</b> (<i>idempotency</i>): repetir el mismo pedido no cambia el resultado.</li><li><b>La reversa.</b> Si el comerciante se equivocó de número, la recarga se <b>revierte</b> (<i>reversal</i>) dentro de un plazo corto, con el mismo identificador.</li><li><b>La conciliación.</b> Al final del día, el agregador manda un archivo con todas las recargas que cobró y el operador lo cruza con las que entraron a la billetera. Las diferencias se investigan y la comisión se paga sobre lo conciliado. Es el mismo trabajo del <a href="09-pagos-y-conciliacion.html">capítulo 9</a>, con otro archivo.</li></ul><p>Las pasarelas, los datos de tarjeta y sus normas de seguridad son tema del curso <a href="https://aaramirez.github.io/pasarelas-de-pago/" target="_blank" rel="noopener">Pasarelas de pago</a>.</p></div></section>
+<section><h2>Vigencia y vencimiento: qué pasa con el saldo que no se usó</h2><div class="prose"><p>La <b>vigencia</b> (<i>validity period</i>) es la fecha y hora hasta la que el cliente puede usar lo que compró. En Fibra Ejemplo, los 30 días de «Prepago 200» corren desde el momento de la compra: si Diego recargó el 21 de diciembre a las 18:40, su vigencia termina el 20 de enero a las 18:40.</p><p>Alrededor de ese momento, Fibra Ejemplo tiene reglas fijas. Son de ejemplo, como todas las del curso:</p><ol class="steps"><li><span><b>Tres días antes</b>, un SMS y un WhatsApp: «Tu Internet vence el lunes a las 18:40. Recarga en la app o en cualquier comercio con tu número de cliente 48460».</span></li><li><span><b>Un día antes</b>, el mismo aviso, y una notificación en la app.</span></li><li><span><b>Al vencer</b>, si hay saldo suficiente y Diego activó la <b>renovación automática</b> (<i>auto-renewal</i>), la billetera compra otros 30 días sola. Si no, el servicio pasa al <b>portal de recarga</b>: el BNG solo deja entrar a la página de recarga y a la app, igual que el portal cautivo de la suspensión postpago.</span></li><li><span><b>A los 30 días en el portal sin recargar</b>, la línea se da de <b>baja</b> y se agenda el retiro de la ONT, que es del operador y está en comodato, como la de Carmen.</span></li></ol><p>¿Y los US$3 que le sobraron a Diego? Ese es el saldo que no se usó, y su destino depende de las reglas del operador y de la ley de cada país. Fibra Ejemplo lo conserva mientras la línea esté viva y lo suma a la próxima recarga; si la línea se da de baja, el saldo <b>vence</b> (<i>expires</i>). Al dinero que se cobró y que el cliente nunca usará, los contadores le dicen en inglés <i>breakage</i> (lo que «se rompe» y no se consume). En algunos países la regulación obliga a devolverlo o a conservarlo un plazo mínimo; por eso las reglas de vencimiento viven en el catálogo, con fecha y responsable, y no escritas en el código.</p></div><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 320" style="min-width:720px" role="img" aria-label="La vida de una vigencia prepago. Antes del vencimiento, servicio normal con avisos los días menos 3 y menos 1. En el día 0 hay dos caminos: si recarga a tiempo o tiene renovación automática, la vigencia se extiende 30 días sin corte; si no tiene saldo, pasa al portal de recarga, del que vuelve en segundos si recarga. Si llega al día más 30 sin recargar, la línea se da de baja, se ordena el retiro de la ONT y el saldo en dinero vence.">
+  <defs>
+    <marker id="b84-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  
+  <rect x="40" y="112" width="210" height="30" rx="5" class="c-enl"/>
+  <text x="50" y="132" class="t t-s t-b k-enl">navega con PLAN-200</text>
+  <circle cx="199" cy="100" r="6" class="c-apl"/><circle cx="233" cy="100" r="6" class="c-apl"/>
+  <text x="196" y="86" text-anchor="end" class="t t-s k-apl">avisos: −3 y −1</text>
+  <line x1="250" y1="24" x2="250" y2="250" class="ln" style="stroke-width:2"/>
+  <text x="256" y="244" class="t t-s t-b">día 0: vence</text>
+
+  
+  <rect x="254" y="40" width="590" height="30" rx="5" class="c-enl"/>
+  <text x="266" y="60" class="t t-s t-b k-enl">recarga a tiempo o renovación automática con saldo: 30 días más, sin corte</text>
+
+  
+  <rect x="254" y="112" width="508" height="30" rx="5" class="c-fis"/>
+  <text x="400" y="132" class="t t-s t-b k-fis">portal de recarga (SUSPENDIDO)</text>
+  <path d="M305 112V74" class="ln s-enl" style="stroke-width:2" marker-end="url(#b84-fl)"/>
+  <text x="312" y="96" class="t t-s k-enl">recarga: vuelve en segundos</text>
+  <rect x="762" y="112" width="82" height="30" rx="5" class="caja"/>
+  <text x="803" y="132" text-anchor="middle" class="t t-s t-b t-m">baja</text>
+  <line x1="762" y1="104" x2="762" y2="250" class="ln" style="stroke-width:2"/>
+  <text x="756" y="170" text-anchor="end" class="t t-s">día +30 sin recargar:</text>
+  <text x="756" y="188" text-anchor="end" class="t t-s">baja de la línea, orden de retiro de la ONT</text>
+  <text x="756" y="206" text-anchor="end" class="t t-s">y el saldo en dinero que quedaba vence</text>
+
+  
+  <line x1="40" y1="270" x2="860" y2="270" class="ln" marker-end="url(#b84-fl)"/>
+  <g class="t t-s t-m" text-anchor="middle"><text x="199" y="290">−3</text><text x="233" y="290">−1</text><text x="250" y="306">0</text><text x="762" y="290">+30</text></g>
+  <text x="860" y="290" text-anchor="end" class="t t-s t-m">días</text>
+</svg></div><figcaption><b>La vida de una vigencia.</b> Una línea de tiempo con el vencimiento de Diego en el centro (día 0). Antes, en verde, el servicio normal con dos avisos: el día −3 y el día −1. En el día 0 la línea se divide en dos caminos. Arriba, «recarga a tiempo o renovación automática»: la vigencia se extiende 30 días sin corte. Abajo, «sin saldo»: el servicio pasa al portal de recarga, en ámbar; si Diego recarga en ese tramo, vuelve en segundos; si llega el día +30 sin recargar, la línea se da de baja, se ordena el retiro de la ONT y el saldo que quedaba vence, en gris.</figcaption></figure><div class="prose"><p>Pruébalo tú: maneja la billetera de Diego durante cuatro meses.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Billetera</h3></div><p class="hint">Diego empieza con US$3 de saldo y 30 días de «Prepago 200». Avanza los días, recarga por el comercio o por la app, compra días con el saldo y activa o desactiva la renovación automática. Mira en la línea de tiempo cuándo llegan los avisos, cuándo pasa al portal de recarga, cuándo vuelve y, si lo dejas, cuándo se da de baja y qué pasa con su saldo.</p><style>
+[id="08-lab-1"] .b8a-svg{min-width:480px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-1"] .b8a-svg .tx{fill:var(--muted);font-size:11px}
+[id="08-lab-1"] .b8a-svg .act{fill:var(--good)}
+[id="08-lab-1"] .b8a-svg .sus{fill:var(--warm)}
+[id="08-lab-1"] .b8a-svg .baj{fill:var(--line)}
+[id="08-lab-1"] .b8a-svg .fut{fill:var(--grid)}
+[id="08-lab-1"] .b8a-svg .rec{fill:var(--accent)}
+[id="08-lab-1"] .b8a-svg .avi{fill:var(--c-apl)}
+[id="08-lab-1"] .b8a-svg .hoy{stroke:var(--ink);stroke-width:2}
+[id="08-lab-1"] .b8a-svg .vig{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3}
+[id="08-lab-1"] .b8a-btns button{font:600 .86rem var(--f-display);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="08-lab-1"] .b8a-btns button:disabled{opacity:.45;cursor:not-allowed}
+[id="08-lab-1"] .b8a-btns button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+[id="08-lab-1"] .b8a-log{list-style:none;margin:0;padding:0;display:grid;gap:3px;font:500 .82rem var(--f-display)}
+[id="08-lab-1"] .b8a-log li{padding:3px 8px;border-left:3px solid var(--line);background:var(--paper);border-radius:4px}
+[id="08-lab-1"] .b8a-log li b{font-family:var(--f-mono);font-weight:600;margin-right:6px}
+[id="08-lab-1"] .b8a-log li.w{border-left-color:var(--warm)}
+[id="08-lab-1"] .b8a-log li.g{border-left-color:var(--good)}
+[id="08-lab-1"] .b8a-log li.a{border-left-color:var(--accent)}
+</style>
+<div class="btns b8a-btns">
+  <button type="button" id="b8a-d1">Avanzar 1 día</button>
+  <button type="button" id="b8a-d7">Avanzar 7 días</button>
+  <button type="button" id="b8a-r10">Recargar US$10 en el comercio</button>
+  <button type="button" id="b8a-r27">Recargar US$32 en la app</button>
+  <button type="button" id="b8a-buy">Comprar 30 días con el saldo</button>
+  <button type="button" id="b8a-auto" aria-pressed="true">Renovación automática con saldo</button>
+  <button type="button" id="b8a-reset">Empezar de nuevo</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Días en el portal antes de la baja <output id="b8a-bv">30</output><input type="range" id="b8a-b" min="10" max="60" step="5" value="30" aria-label="Días que puede estar suspendido antes de la baja"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b8a-svg" class="b8a-svg" viewBox="0 0 640 120" role="img" aria-label="Línea de tiempo de 120 días de la línea de Diego: días con servicio, en el portal de recarga o dados de baja, con las recargas y los avisos"></svg></div>
+<div class="readout texto" id="b8a-out" aria-live="polite"></div>
+<ul class="b8a-log" id="b8a-log" aria-label="Últimos eventos de la billetera"></ul>
+<p class="hint">«Prepago 200»: 30 días por US$32 (precio de ejemplo, con el impuesto incluido). Verde: navega. Naranja: portal de recarga. Gris: baja. Azul: recargas; rosado: avisos. Con la renovación automática apagada, el servicio vence aunque haya saldo en la billetera.</p></div></section>
+<section><h2>Límite de crédito y planes mixtos</h2><div class="prose"><p>Entre «pagar todo antes» y «pagar todo después» hay muchas posiciones intermedias, y casi todas se arman con dos herramientas: el <b>límite de crédito</b> y la combinación de cubos.</p><p>El <b>límite de crédito</b> (<i>credit limit</i>) es la deuda máxima que el operador le acepta a una cuenta postpago antes de restringir el servicio. Para un cliente sin historia, con una evaluación de crédito floja en la venta (capítulo 3), el operador puede ofrecer postpago con un límite bajo: si la deuda vencida lo supera, se suspende sin esperar el día +15 de la política normal.</p><p>Hay una variante que protege al cliente y al operador a la vez: el <b>límite de consumo</b> (<i>spending limit</i>) sobre lo que se cobra por uso. Carmen paga su plan fijo, pero las llamadas internacionales se cobran por minuto y según el destino. Si alguien le hackea la línea y hace llamadas a números de tarifa especial, la factura puede llegar a cientos de dólares. Con un límite de consumo de voz, por ejemplo de US$20 al mes, la llamada que lo pasaría se bloquea en el momento. Ese bloqueo no lo puede hacer la facturación, que trabaja al cierre del mes: lo hace el cobro en línea, como verás en la última sección. El fraude telefónico se cuenta en el capítulo 22 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP</a>.</p><p>Con esas piezas se arman los <b>planes mixtos</b> (<i>hybrid plans</i>):</p><div class="tbl"><table><thead><tr><th>Modelo</th><th>Cómo funciona</th><th>Qué sistema manda</th></tr></thead><tbody><tr><td>Postpago con límite</td><td>Contrato mensual y factura, con suspensión automática al pasar cierto monto de deuda</td><td>Facturación, con una regla de cobranza más estricta</td></tr><tr><td>Plan fijo con recargas</td><td>Una cuota mensual en la factura y extras que se compran por adelantado: un día a 1.000 megas, una IP fija por una semana</td><td>Facturación para la cuota; billetera para los extras</td></tr><tr><td>Prepago con renovación automática</td><td>El cliente deja una tarjeta y la recarga se hace sola al vencer</td><td>Billetera, con una recarga programada</td></tr><tr><td>Pago por días o por semana</td><td>Vigencias cortas a precio proporcional</td><td>Billetera</td></tr></tbody></table></div><p>Todos usan las mismas piezas: una cuenta con factura, una billetera con cubos y reglas en el catálogo. Un BSS <b>convergente</b> (<i>convergent</i>) maneja las dos en la misma cuenta, y el cliente puede pasar de prepago a postpago sin perder su número ni su historia.</p></div></section>
+<section><h2>Para finanzas: ingreso diferido y flujo de caja en cada modelo</h2><div class="prose"><p><b>Caja e ingreso no son lo mismo.</b> La <b>caja</b> (<i>cash</i>) es el dinero que entra al banco. El <b>ingreso</b> (<i>revenue</i>) es lo que el operador ya ganó porque ya prestó el servicio. Cuando Diego compra sus 30 días el 21 de diciembre, el operador ya cobró los US$32, pero todavía no ganó nada: le debe a Diego 30 días de Internet. Ese dinero cobrado y no ganado se registra como <b>ingreso diferido</b> (<i>deferred revenue</i>), que en contabilidad es una deuda con el cliente, un pasivo. Día a día, a medida que Diego navega, una parte pasa de diferido a ganado: 32 ÷ 30, unos US$1,07 por día. Al cierre de diciembre, el operador ganó 11 días (US$11,73) y todavía debe 19 (US$20,27). Las normas contables lo exigen así; la internacional que lo regula es la <b>NIIF 15</b> (<i>IFRS 15, Revenue from Contracts with Customers</i>).</p><p>El postpago de Fibra Ejemplo también tiene ingreso diferido, porque los cargos fijos se cobran por adelantado: la factura de Carmen del 8 de diciembre cobra hasta el 7 de enero, y al cierre de diciembre una parte todavía no se ganó. La voz, en cambio, va al revés: Carmen llama en diciembre y se le factura en enero. Ese ingreso ganado y todavía no facturado se registra como <b>ingreso devengado no facturado</b> (<i>unbilled revenue</i>), un activo.</p><p>La diferencia grande está en cuándo llega el dinero y en cuánto no llega nunca:</p><ul><li><b>Prepago.</b> La caja llega antes del servicio y completa, menos la comisión del canal. No hay <b>deuda incobrable</b> (<i>bad debt</i>), porque nadie usa sin pagar. Pero el ingreso es menos predecible: los días que Diego pasa en el portal antes de recargar son días sin ingreso, y las bajas son más frecuentes, porque no hay permanencia ni contrato.</li><li><b>Postpago.</b> La caja llega después de la factura, en el mejor caso el día del vencimiento y, para los morosos, semanas más tarde. Una parte no llega nunca y se <b>castiga</b> (<i>write-off</i>) como incobrable (capítulo 10). A cambio, el cliente se queda más tiempo y el ingreso de cada mes es casi el mismo.</li></ul></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Reconoce el ingreso de Diego mes a mes</h3></div><p>Vas a hacer el trabajo de contabilidad con los tres primeros paquetes de Diego. Abre una hoja de cálculo en blanco (Google Sheets, Excel en la web o LibreOffice Calc) y copia esta tabla desde la celda A1. Cada paquete cuesta US$32 por 30 días; las columnas C a F dicen cuántos de esos días caen en cada mes. El segundo se compró a tiempo; el tercero, tres días tarde, el 22 de febrero.</p><div class="tbl"><table><thead><tr><th>Paquete</th><th>Precio</th><th>Días en dic</th><th>Días en ene</th><th>Días en feb</th><th>Días en mar</th></tr></thead><tbody><tr><td>21 dic</td><td>32</td><td>11</td><td>19</td><td>0</td><td>0</td></tr><tr><td>20 ene</td><td>32</td><td>0</td><td>12</td><td>18</td><td>0</td></tr><tr><td>22 feb</td><td>32</td><td>0</td><td>0</td><td>7</td><td>23</td></tr></tbody></table></div><ol class="steps"><li><span>En la fila 5, debajo de cada mes, suma el ingreso ganado: en C5 escribe <code>=SUMAPRODUCTO($B2:$B4;C2:C4)/30</code> (en una hoja en inglés, <code>=SUMPRODUCT($B2:$B4,C2:C4)/30</code>) y cópiala hasta F5.</span></li><li><span>En la fila 6 escribe la caja de cada mes, lo que Diego pagó: 35 en diciembre (la primera recarga dejó US$3 de vuelto en la billetera), 32 en enero, 32 en febrero y 0 en marzo.</span></li><li><span>Calcula lo que el operador le debe a Diego al cierre de febrero: todo lo cobrado menos todo lo ganado hasta febrero.</span></li></ol><p><b>Qué observar:</b> la caja es de US$35, US$32 y US$32, pero el ingreso ganado es US$11,73 en diciembre, US$33,07 en enero y US$26,67 en febrero. Febrero gana menos porque tiene tres días sin servicio, cuando Diego estaba en el portal de recarga. Al cierre de febrero, el operador cobró US$99 y ganó US$71,47: le debe US$27,53, que son US$24,53 en días de servicio (la columna de marzo) y US$3 de saldo en dinero. Si Diego nunca usara ese saldo, se convertiría en el <i>breakage</i> de la sección anterior.</p></div><div class="prose"><p>Ahora míralo a escala de todo el operador: ¿qué pasaría si una parte de los cien mil clientes de Fibra Ejemplo fuera prepago?</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Prepago o postpago?</h3></div><p class="hint">Mueve la mezcla de clientes entre prepago y postpago y ajusta la mora, el incobrable, las bajas de cada modelo y los días que un cliente prepago tarda en recargar. Mira la caja de cada mes, cuánto se pierde por incobrable y por comisiones, cuánto queda en cuentas por cobrar y en ingreso diferido, y cuántos clientes quedan al cabo de un año.</p><style>
+[id="08-lab-2"] .b8b-svg{min-width:480px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-2"] .b8b-svg .tx{fill:var(--muted);font-size:11px}
+[id="08-lab-2"] .b8b-svg .eje{stroke:var(--line);stroke-width:1}
+[id="08-lab-2"] .b8b-svg .post{fill:var(--accent)}
+[id="08-lab-2"] .b8b-svg .pre{fill:var(--good)}
+[id="08-lab-2"] .b8b-svg .perd{fill:var(--warm)}
+[id="08-lab-2"] .b8b-svg .cli{fill:none;stroke:var(--ink);stroke-width:2}
+[id="08-lab-2"] .b8b-svg .cli0{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+</style>
+<div class="ctls">
+  <label class="ctl">Clientes en prepago <output id="b8b-pv">10 %</output><input type="range" id="b8b-p" min="0" max="100" step="5" value="10" aria-label="Porcentaje de clientes en prepago"></label>
+  <label class="ctl">Postpago: pagan tarde <output id="b8b-mv">12 %</output><input type="range" id="b8b-m" min="0" max="30" step="1" value="12" aria-label="Porcentaje de facturas postpago pagadas después del vencimiento"></label>
+  <label class="ctl">Postpago: nunca pagan <output id="b8b-iv">1,5 %</output><input type="range" id="b8b-i" min="0" max="5" step="0.5" value="1.5" aria-label="Porcentaje de la facturación postpago que termina incobrable"></label>
+  <label class="ctl">Bajas al mes, postpago <output id="b8b-bpv">1,0 %</output><input type="range" id="b8b-bp" min="0.5" max="4" step="0.5" value="1" aria-label="Bajas mensuales de clientes postpago"></label>
+  <label class="ctl">Bajas al mes, prepago <output id="b8b-bqv">4,0 %</output><input type="range" id="b8b-bq" min="1" max="10" step="0.5" value="4" aria-label="Bajas mensuales de clientes prepago"></label>
+  <label class="ctl">Prepago: días sin recargar <output id="b8b-gv">3</output><input type="range" id="b8b-g" min="0" max="10" step="1" value="3" aria-label="Días promedio que un cliente prepago pasa en el portal antes de recargar"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b8b-svg" class="b8b-svg" viewBox="0 0 640 260" role="img" aria-label="Caja neta de cada mes durante un año, separada en postpago y prepago, y la curva de clientes activos"></svg></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>caja postpago</span><span><i style="background:var(--good)"></i>caja prepago</span><span><i style="background:var(--warm)"></i>incobrable y comisiones</span><span><i style="background:var(--ink)"></i>clientes activos</span><span><i style="background:var(--muted)"></i>clientes si todos fueran postpago</span></div>
+<div class="readout texto" id="b8b-out" aria-live="polite"></div>
+<p class="hint">Cien mil clientes al empezar y sin ventas nuevas, para ver solo el efecto de cada modelo. Postpago a US$45 de promedio, prepago a US$32 por 30 días (con el impuesto incluido), comisión de recarga de 5 %. Todos los números son de ejemplo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región lanzó un plan prepago para barrios donde muchos clientes no podían acreditar ingresos. En pocos meses ese segmento tenía la mora más baja del operador, porque no tenía mora: el que no recargaba quedaba en el portal. Pero el área de logística empezó a notar otra cosa: muchas líneas prepago se daban de baja después de dos o tres recargas y las ONT no volvían. Cada equipo perdido costaba más que varios meses de recarga. El operador ajustó tres cosas: un primer paquete un poco más caro que incluía parte del costo del equipo, avisos más insistentes antes de la baja y una visita de retiro agendada automáticamente el mismo día de la baja. La lección: en prepago el riesgo no desaparece, se muda del dinero al equipo.</p></div></section>
+<section><h2>Quién decide el corte en prepago: el cobro en línea, sin pasar por cobranza</h2><div class="prose"><p>En el postpago, cortar es una decisión de negocio con muchas manos: la facturación emite, la cobranza espera, avisa, aplica su política (aviso el día −3, SMS el +1, WhatsApp el +7, suspensión parcial el +15) y recién entonces pide al OSS que suspenda. Marcos Ibáñez, del ciclo 1, pasa por esa escalera en el <a href="10-cobranza.html">capítulo 10</a>. Hay tiempo para una llamada, un acuerdo de pago o una disputa.</p><p>En el prepago no hay nada de eso. No hay deuda que cobrar, así que la cobranza no participa. El que decide es el <b>cobro en línea</b> (<i>online charging</i>): el sistema que descuenta el saldo en el momento en que se usa o en que vence, y que corta cuando no queda, sin esperar al cierre de ningún ciclo. Su contrario es el <b>cobro fuera de línea</b> (<i>offline charging</i>), el de la mediación y la facturación, que cuenta el uso y lo cobra después. El <a href="06-mediacion-y-tarificacion.html">capítulo 6</a> explica los dos; aquí importa quién toma la decisión de cortar.</p><p>En las redes móviles, ese papel lo cumple el <b>OCS</b> (<i>Online Charging System</i>, sistema de cobro en línea), que en <b>5G</b> (la quinta generación de redes móviles) es la <b>CHF</b> (<i>Charging Function</i>, función de cobro): reserva saldo antes de cada llamada o sesión de datos y corta cuando no queda, como muestra el capítulo 6.</p><p>En la fibra de Fibra Ejemplo el cobro en línea es más simple, porque lo que se vende son días y no megas. El curso BNG muestra las dos formas de hacerlo en <a href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">Prepago y postpago vistos desde el BNG</a>:</p><ul><li><b>Con una orden al vencer.</b> La billetera tiene un reloj por cliente. Cuando la vigencia de Diego termina, le avisa al OSS, y el servicio de órdenes del OSS cambia su ficha a <code>SUSPENDIDO</code> en el RADIUS y le manda al BNG un CoA que lo pasa al portal de recarga. El RADIUS no decide nada: guarda lo que la orden le dejó.</li><li><b>Con un tiempo de sesión.</b> Al abrir la sesión, el RADIUS le dice al BNG cuántos segundos le quedan a Diego, con el atributo <code>Session-Timeout</code>. Cuando se cumplen, el BNG cierra la sesión; la casa vuelve a entrar y el RADIUS, que ve en la ficha la vigencia vencida, la acepta solo con el perfil del portal. Así el corte ocurre aunque la billetera esté caída a esa hora.</li></ul><p>En los dos casos la vuelta es igual: la recarga llega, la billetera pide la reconexión, el OSS deja la ficha en <code>PLAN-200</code> y su CoA devuelve la sesión a la normalidad en segundos, sin que Diego reinicie nada.</p></div><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:760px" role="img" aria-label="Quién decide el corte en cada modelo. Arriba, el postpago de Marcos: la facturación emite la factura; la cobranza espera el vencimiento, manda avisos y el día más 15 pide al OSS una orden de suspensión; el servicio de órdenes del OSS cambia la ficha en el RADIUS y le manda un CoA al BNG. Quince días y varias áreas. Abajo, el prepago de Diego: la vigencia vence en la billetera, que le pide al OSS pasarlo al portal de recarga; el OSS cambia la ficha en el RADIUS y le manda el CoA al BNG. Un segundo y ninguna persona.">
+  <defs>
+    <marker id="b85-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="b85-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  
+  <text x="18.8" y="24" class="t t-xs t-b t-m">POSTPAGO · MARCOS IBÁÑEZ (CICLO 1)</text>
+  <g>
+    <rect x="20" y="36" width="110" height="44" rx="10" class="d-sis"/><text x="75" y="63" text-anchor="middle" class="t t-b">Facturación</text>
+    <rect x="160" y="36" width="110" height="44" rx="10" class="d-sis"/><text x="215" y="63" text-anchor="middle" class="t t-b">Cobranza</text>
+    <rect x="290" y="36" width="110" height="44" rx="10" class="c-tra"/><text x="345" y="63" text-anchor="middle" class="t t-b">OSS</text>
+    <rect x="465" y="36" width="110" height="44" rx="10" class="d-oper"/><text x="520" y="63" text-anchor="middle" class="t t-b">RADIUS</text>
+    <rect x="605" y="36" width="110" height="44" rx="10" class="d-oper"/><text x="660" y="63" text-anchor="middle" class="t t-b">BNG</text>
+  </g>
+  <g class="vida"><line x1="75" y1="80" x2="75" y2="262"/><line x1="215" y1="80" x2="215" y2="262"/><line x1="345" y1="80" x2="345" y2="262"/><line x1="520" y1="80" x2="520" y2="262"/><line x1="660" y1="80" x2="660" y2="262"/></g>
+  <line x1="75" y1="112" x2="213.1" y2="112" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b85-fl)"/>
+  <text x="80.6" y="104" class="t t-s">① factura vencida</text>
+  <rect x="213.1" y="126" width="132" height="62" rx="6" class="caja"/>
+  <text x="228.9" y="144" class="t t-s">② avisos: −3, +1, +7</text>
+  <text x="228.9" y="161" class="t t-s">espera la gracia</text>
+  <text x="228.9" y="178" class="t t-s t-b">decide el día +15</text>
+  <line x1="215" y1="208" x2="343.3" y2="208" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b85-fl)"/>
+  <text x="220.2" y="200" class="t t-s">③ orden: suspender</text>
+  <line x1="345" y1="228" x2="518.1" y2="228" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b85-fr)"/>
+  <text x="350.8" y="222" class="t t-s">④ ficha = SUSPENDIDO</text>
+  <line x1="345" y1="250" x2="658.2" y2="250" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b85-fr)"/>
+  <text x="350.8" y="244" class="t t-s">⑤ CoA: 1 Mbps y portal</text>
+  <rect x="735" y="110" width="180" height="96" rx="10" class="d-sis"/>
+  <text x="747" y="132" class="t t-s t-b">Decide: la cobranza</text>
+  <text x="747" y="152" class="t t-s">con su política</text>
+  <text x="747" y="172" class="t t-s">15 días después</text>
+  <text x="747" y="192" class="t t-s">del vencimiento</text>
+
+  <line x1="18.8" y1="286" x2="915" y2="286" class="ln ln-d"/>
+
+  
+  <text x="18.8" y="314" class="t t-xs t-b t-m">PREPAGO · DIEGO SALAS (CASA 96)</text>
+  <g>
+    <rect x="160" y="326" width="110" height="44" rx="10" class="d-sis"/><text x="215" y="353" text-anchor="middle" class="t t-b">Billetera</text>
+    <rect x="290" y="326" width="110" height="44" rx="10" class="c-tra"/><text x="345" y="353" text-anchor="middle" class="t t-b">OSS</text>
+    <rect x="465" y="326" width="110" height="44" rx="10" class="d-oper"/><text x="520" y="353" text-anchor="middle" class="t t-b">RADIUS</text>
+    <rect x="605" y="326" width="110" height="44" rx="10" class="d-oper"/><text x="660" y="353" text-anchor="middle" class="t t-b">BNG</text>
+  </g>
+  <g class="vida"><line x1="215" y1="370" x2="215" y2="505"/><line x1="345" y1="370" x2="345" y2="505"/><line x1="520" y1="370" x2="520" y2="505"/><line x1="660" y1="370" x2="660" y2="505"/></g>
+  <rect x="211.9" y="386" width="150" height="30" rx="6" class="caja"/>
+  <text x="228.9" y="406" class="t t-s">① vence: 19 feb 18:40</text>
+  <line x1="215" y1="440" x2="343.3" y2="440" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b85-fl)"/>
+  <text x="220.2" y="434" class="t t-s">② orden: portal</text>
+  <line x1="345" y1="464" x2="518.1" y2="464" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b85-fr)"/>
+  <text x="350.8" y="458" class="t t-s">③ ficha = SUSPENDIDO</text>
+  <line x1="345" y1="492" x2="658.2" y2="492" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b85-fr)"/>
+  <text x="350.8" y="486" class="t t-s">④ CoA: portal de recarga</text>
+  <rect x="735" y="396" width="180" height="96" rx="10" class="d-sis"/>
+  <text x="747" y="418" class="t t-s t-b">Decide: el reloj</text>
+  <text x="747" y="438" class="t t-s">de la billetera</text>
+  <text x="747" y="458" class="t t-s">en el segundo</text>
+  <text x="747" y="478" class="t t-s">del vencimiento</text>
+</svg></div><figcaption><b>Quién decide el corte en cada modelo.</b> Dos flujos, uno sobre otro, con los mismos participantes a la derecha: el OSS, el RADIUS y el BNG. Arriba, el postpago de Marcos: la facturación emite (①), la cobranza espera el vencimiento y la gracia, manda los avisos (②) y el día +15 pide al OSS una orden de suspensión (③); el servicio de órdenes del OSS cambia la ficha en el RADIUS (④) y le manda el CoA al BNG (⑤). Quince días y varias áreas. Abajo, el prepago de Diego: la vigencia vence en la billetera (①), que le pide al OSS pasarlo al portal (②); el OSS cambia la ficha en el RADIUS (③) y le manda el CoA al BNG (④). Un segundo y ninguna persona. A la derecha de cada flujo, quién decide y cuándo.</figcaption></figure><div class="prose"><p>Por eso la billetera y el cobro en línea son sistemas de <b>tiempo real</b> (<i>real-time</i>): si se caen, nadie puede recargar ni volver, y se diseñan con más redundancia que la facturación, que corre de noche.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en ventas, pregunta cómo cobra el cliente antes de ofrecer un plan: a quien tiene ingresos irregulares, el prepago le evita la mora y al operador, el incobrable. Si trabajas en atención, ante un cliente prepago sin servicio mira primero la vigencia: casi siempre es un vencimiento, no una avería. Si trabajas en finanzas, separa en los reportes la caja del ingreso, y vigila el ingreso diferido y el saldo que vence. Y si trabajas en sistemas, recuerda que la billetera no puede dormir de noche como la facturación: cada recarga es un cliente esperando frente al mostrador.</p></div><div class="prose"><p>La idea que deja este capítulo es la del gimnasio: <b>el modelo de cobro decide quién asume el riesgo; en prepago el cliente paga antes, en postpago el operador presta</b>, y todos los sistemas, desde la billetera hasta la cobranza, se ordenan alrededor de esa decisión.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre la cuenta de facturación de Carmen y la billetera de Diego?</summary><p>La cuenta registra lo que Carmen debe y se salda con pagos contra facturas; la billetera registra lo que Diego tiene, en cubos de dinero y de días con su vencimiento, y se descuenta al usar o al comprar paquetes.</p></details><details><summary>Diego recarga US$35 en el almacén. ¿Qué pasa en su billetera?</summary><p>El cubo de dinero sube a US$35, el sistema compra 30 días de «Prepago 200» por US$32, el cubo de días se llena hasta dentro de 30 días a la misma hora y quedan US$3 de saldo en dinero.</p></details><details><summary>¿Para qué sirve el identificador único de una recarga?</summary><p>Para que un reintento del comercio o del agregador no se aplique dos veces: la billetera reconoce la recarga y responde que ya está aplicada (idempotencia). También permite revertirla y conciliarla.</p></details><details><summary>¿Por qué en prepago no participa la cobranza en el corte?</summary><p>Porque no hay deuda: cuando la vigencia vence o el saldo se acaba, el cobro en línea pasa al cliente al portal de recarga en el momento, sin avisos de mora ni días de gracia.</p></details><details><summary>Diego compra 30 días por US$32 el 21 de diciembre. ¿Cuánto de ese paquete queda como ingreso diferido al cierre de diciembre?</summary><p>Se ganaron 11 días (del 21 al 31), US$11,73; quedan diferidos 19 días, US$20,27.</p></details><details><summary>¿Por qué un límite de consumo de voz lo aplica el cobro en línea y no la facturación?</summary><p>Porque hay que bloquear la llamada en el momento en que pasaría el límite; la facturación trabaja al cierre del ciclo, cuando el gasto ya ocurrió.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice la regulación de tu país sobre el saldo prepago que vence sin usarse: se pierde, se devuelve o se conserva un plazo mínimo?<small>Pista: busca el reglamento de usuarios de servicios de telecomunicaciones de tu regulador.</small></li><li>¿Cómo trata la NIIF 15 el <i>breakage</i>, el dinero cobrado que el cliente probablemente nunca usará?<small>Pista: busca «IFRS 15 breakage customer's unexercised rights».</small></li><li>¿Cómo funcionaban las tarjetas de recarga con PIN (los cupones raspables) y por qué casi desaparecieron frente a la recarga electrónica?<small>Pista: busca «voucher recarga prepago PIN historia».</small></li><li>¿Qué es un corresponsal bancario y por qué en muchos países de la región es uno de los canales más usados para pagar servicios?<small>Pista: busca «corresponsales bancarios inclusión financiera».</small></li><li>¿Qué es la norma PCI DSS y por qué la app de un operador casi nunca guarda el número completo de la tarjeta?<small>Pista: busca «PCI DSS tokenización de tarjetas».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/44-corte-y-reconexion.html" target="_blank" rel="noopener">Corte y reconexión, capítulo 44 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">Cambiar en caliente: CoA, portal de pago y prepago, en el curso BNG <small>curso</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement" target="_blank" rel="noopener">TMF654 Prepay Balance Management: especificación pública en GitHub (inglés) <small>referencia</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc8506" target="_blank" rel="noopener">RFC 8506: Diameter Credit-Control Application (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Online_charging_system" target="_blank" rel="noopener">Online charging system (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/" target="_blank" rel="noopener">NIIF 15, ingresos de contratos con clientes (IFRS Foundation, inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const H=120, P=32;
+  let st;
+  const m=x=>'US$'+x.toFixed(2).replace('.',',');
+  function reset(){st={t:0,saldo:3,vig:30,estado:'act',susp:null,auto:$('#b8a-auto').getAttribute('aria-pressed')==='true',hist:[],marcas:[{d:0,k:'rec'}],log:[]};
+    ev('Recarga US$35 en el almacén. La billetera compra 30 días (US$32) y quedan US$3. Vence el día 30.','a');pintar();}
+  function ev(t,c){st.log.unshift({d:st.t,t:t,c:c||''});st.log=st.log.slice(0,7);}
+  function dia(){ // avanza un día
+    if(st.t>=H)return;
+    st.hist[st.t]=st.estado; st.t++;
+    const d=st.t;
+    if(st.estado==='act'){
+      if(d===st.vig-3||d===st.vig-1){st.marcas.push({d:d,k:'avi'});ev('Aviso por SMS y WhatsApp: «tu Internet vence '+(d===st.vig-1?'mañana':'en 3 días')+'».');}
+      if(d>=st.vig){
+        if(st.auto&&st.saldo>=P){st.saldo-=P;st.vig+=30;ev('Renovación automática: la billetera descuenta US$32 del saldo. Vence el día '+st.vig+'.','g');}
+        else{st.estado='sus';st.susp=d;ev('Vence la vigencia. La billetera avisa al OSS, que cambia la ficha del RADIUS a SUSPENDIDO y manda un CoA al BNG: portal de recarga. Nadie de cobranza interviene.','w');}
+      }
+    } else if(st.estado==='sus'){
+      if(d-st.susp>=+$('#b8a-b').value){st.estado='baj';ev('Baja de la línea tras '+(d-st.susp)+' días en el portal. Orden de retiro de la ONT. El saldo de '+m(st.saldo)+' vence: es breakage.','w');st.saldo=0;}
+    }
+  }
+  function avanzar(n){for(let i=0;i<n;i++)dia();pintar();}
+  function comprar(origen){
+    if(st.saldo<P){ev('No alcanza: el saldo es '+m(st.saldo)+' y el paquete cuesta US$32.');return;}
+    st.saldo-=P;
+    if(st.estado==='sus'){st.vig=st.t+30;st.estado='act';st.susp=null;ev(origen+'La billetera compra 30 días y le pide la reconexión al OSS, que deja la ficha en PLAN-200 y manda un CoA: la sesión vuelve en segundos. Vence el día '+st.vig+'.','g');}
+    else{st.vig+=30;ev(origen+'La billetera compra 30 días más, que se suman a la vigencia: vence el día '+st.vig+'.','g');}
+  }
+  function recargar(monto,canal){
+    if(st.estado==='baj'){ev('La línea está dada de baja: la recarga se rechaza y el dinero vuelve al canal.');pintar();return;}
+    st.saldo+=monto;st.marcas.push({d:st.t,k:'rec'});
+    const txt='Recarga de '+m(monto)+' '+canal+' (topupBalance). Saldo: '+m(st.saldo)+'. ';
+    if(st.estado==='sus'&&st.saldo>=P)comprar(txt);
+    else ev(txt+(st.estado==='sus'?'Todavía no alcanza para 30 días: sigue en el portal.':'Queda guardado en la billetera.'),'a');
+    pintar();
+  }
+  function pintar(){
+    const X=d=>20+d/H*600;let s='';
+    for(let d=0;d<H;d++){const e=d<st.t?st.hist[d]:(d===st.t?st.estado:null);
+      const c=e==='act'?'act':e==='sus'?'sus':e==='baj'?'baj':'fut';
+      s+='<rect x="'+X(d)+'" y="40" width="'+(600/H+0.3)+'" height="26" class="'+c+'"/>';}
+    st.marcas.forEach(k=>{s+=k.k==='rec'?'<path d="M'+X(k.d)+' 36l-5 -9h10z" class="rec"/>':'<circle cx="'+X(k.d)+'" cy="76" r="4" class="avi"/>';});
+    if(st.estado==='act'&&st.vig<=H)s+='<line x1="'+X(st.vig)+'" y1="30" x2="'+X(st.vig)+'" y2="88" class="vig"/><text x="'+Math.min(X(st.vig)+3,560)+'" y="98" class="tx">vence</text>';
+    s+='<line x1="'+X(st.t)+'" y1="22" x2="'+X(st.t)+'" y2="70" class="hoy"/><text x="'+Math.min(X(st.t),580)+'" y="16" text-anchor="middle" class="tx">hoy: día '+st.t+'</text>';
+    [0,30,60,90,120].forEach(d=>{s+='<text x="'+X(d)+'" y="114" text-anchor="middle" class="tx">'+d+'</text>';});
+    $('#b8a-svg').innerHTML=s;
+    const est=st.estado==='act'?'<span class="ok">Navega con PLAN-200</span>':st.estado==='sus'?'<span class="warn">En el portal de recarga (SUSPENDIDO) desde el día '+st.susp+'</span>':'<span class="warn">Línea dada de baja</span>';
+    let r='<span class="big">Día '+st.t+' · saldo en dinero '+m(st.saldo)+'</span>'+est;
+    if(st.estado==='act')r+='<span>Vigencia hasta el día '+st.vig+' ('+(st.vig-st.t)+' días). '+(st.auto?(st.saldo>=P?'Al vencer, la renovación automática comprará 30 días con el saldo.':'Al vencer, el saldo no alcanza para renovar: pasará al portal.'):'La renovación automática está apagada: al vencer pasará al portal aunque tenga saldo.')+'</span>';
+    if(st.estado==='sus')r+='<span>Se dará de baja el día '+(st.susp+ +$('#b8a-b').value)+' si no recarga. Sin mora, sin cobranza: solo un reloj.</span>';
+    $('#b8a-out').innerHTML=r;
+    $('#b8a-log').innerHTML=st.log.map(l=>'<li class="'+l.c+'"><b>día '+l.d+'</b>'+l.t+'</li>').join('');
+    const baja=st.estado==='baj',fin=st.t>=H;
+    ['#b8a-r10','#b8a-r27','#b8a-buy'].forEach(q=>$(q).disabled=baja);
+    $('#b8a-d1').disabled=fin;$('#b8a-d7').disabled=fin;
+  }
+  $('#b8a-d1').addEventListener('click',()=>avanzar(1));
+  $('#b8a-d7').addEventListener('click',()=>avanzar(7));
+  $('#b8a-r10').addEventListener('click',()=>recargar(10,'en el comercio'));
+  $('#b8a-r27').addEventListener('click',()=>recargar(32,'en la app'));
+  $('#b8a-buy').addEventListener('click',()=>{if(st.estado==='baj')return;comprar('Compra con el saldo. ');pintar();});
+  $('#b8a-auto').addEventListener('click',e=>{const b=e.currentTarget,v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);st.auto=v;ev('Renovación automática '+(v?'activada':'desactivada')+'.');pintar();});
+  $('#b8a-b').addEventListener('input',()=>{$('#b8a-bv').textContent=$('#b8a-b').value;pintar();});
+  $('#b8a-reset').addEventListener('click',reset);
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N=100000, AP=45, AQ=32, COM=0.05;
+  const f=x=>{const r=Math.round(x);return (r<0?'−':'')+String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
+  const k=x=>'US$'+f(x/1000)+' mil';
+  const pc=x=>x.toLocaleString('es',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+  function calc(){
+    const p=+$('#b8b-p').value/100, m=+$('#b8b-m').value/100, i=+$('#b8b-i').value/100, bp=+$('#b8b-bp').value/100, bq=+$('#b8b-bq').value/100, g=+$('#b8b-g').value;
+    $('#b8b-pv').textContent=Math.round(p*100)+' %';$('#b8b-mv').textContent=Math.round(m*100)+' %';$('#b8b-iv').textContent=pc(i*100);
+    $('#b8b-bpv').textContent=pc(bp*100);$('#b8b-bqv').textContent=pc(bq*100);$('#b8b-gv').textContent=g;
+    const meses=[];let prevB=null;
+    for(let t=0;t<12;t++){
+      const np=N*(1-p)*Math.pow(1-bp,t), nq=N*p*Math.pow(1-bq,t);
+      const B=np*AP; if(prevB===null)prevB=B;
+      const cajaP=(1-m)*B+Math.max(m-i,0)*prevB, incob=i*B;
+      const R=nq*AQ*30/(30+g), com=R*COM, cajaQ=R-com;
+      meses.push({np,nq,B,cajaP,incob,R,com,cajaQ,cli:np+nq,cli0:N*Math.pow(1-bp,t)});prevB=B;}
+    // gráfico
+    const max=Math.max(...meses.map(x=>x.cajaP+x.cajaQ+x.incob+x.com),1)*1.1;
+    const Y=v=>220-v/max*120, X=t=>60+t*47;
+    let s='<line x1="55" y1="220" x2="630" y2="220" class="eje"/>';
+    [0.25,0.5,0.75].forEach(q=>{const v=max*q/1.1;s+='<line x1="55" y1="'+Y(v)+'" x2="630" y2="'+Y(v)+'" class="eje" style="stroke-dasharray:2 4"/><text x="50" y="'+(Y(v)+4)+'" text-anchor="end" class="tx">'+f(v/1000)+' mil</text>';});
+    meses.forEach((x,t)=>{const x0=X(t);let y=220;
+      const seg=(v,c)=>{const h=v/max*120;y-=h;s+='<rect x="'+x0+'" y="'+y+'" width="34" height="'+Math.max(h,0)+'" class="'+c+'"/>';};
+      seg(x.cajaP,'post');seg(x.cajaQ,'pre');seg(x.incob+x.com,'perd');
+      s+='<text x="'+(x0+17)+'" y="236" text-anchor="middle" class="tx">'+(t+1)+'</text>';});
+    const Yc=v=>88-(v-N*0.6)/(N*0.4)*60;
+    s+='<line x1="55" y1="28" x2="630" y2="28" class="eje" style="stroke-dasharray:2 4"/><text x="50" y="32" text-anchor="end" class="tx">100.000</text><line x1="55" y1="88" x2="630" y2="88" class="eje" style="stroke-dasharray:2 4"/><text x="50" y="92" text-anchor="end" class="tx">60.000</text>';
+    s+='<polyline class="cli0" points="'+meses.map((x,t)=>(X(t)+17)+','+Yc(x.cli0)).join(' ')+'"/>';
+    s+='<polyline class="cli" points="'+meses.map((x,t)=>(X(t)+17)+','+Yc(x.cli)).join(' ')+'"/>';
+    s+='<text x="60" y="18" class="tx">clientes activos (líneas)</text><text x="60" y="102" class="tx">caja por mes en US$ (barras)</text><text x="340" y="254" text-anchor="middle" class="tx">mes</text>';
+    $('#b8b-svg').innerHTML=s;
+    const a=meses[0], z=meses[11];
+    const cxc=a.B*0.5+a.B*m, difP=a.B*0.5, difQ=a.R*0.5;
+    const perdAnio=meses.reduce((q,x)=>q+x.incob+x.com,0);
+    $('#b8b-out').innerHTML=
+      '<span class="big">Mes 1: ingreso de '+k(a.B+a.R)+', caja neta de '+k(a.cajaP+a.cajaQ)+'</span>'+
+      '<span>Se pierden por mes '+k(a.incob)+' de incobrable (postpago) y '+k(a.com)+' de comisiones de recarga (prepago). En el año: '+k(perdAnio)+'.</span>'+
+      '<span>Cuentas por cobrar (lo que los clientes le deben al operador): unos '+k(cxc)+'. Ingreso diferido (servicio cobrado que el operador debe): unos '+k(difP+difQ)+', de los que '+k(difQ)+' son del prepago.</span>'+
+      (p>0?'<span>Los días sin recargar le restan al prepago '+k(meses[0].nq*AQ-a.R)+' de ingreso al mes: es su forma de «mora», sin deuda.</span>':'')+
+      '<span class="'+(z.cli<z.cli0-500?'warn':'ok')+'">Clientes al mes 12: '+f(z.cli)+' (si todos fueran postpago: '+f(z.cli0)+').</span>';
+  }
+  ['#b8b-p','#b8b-m','#b8b-i','#b8b-bp','#b8b-bq','#b8b-g'].forEach(q=>$(q).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

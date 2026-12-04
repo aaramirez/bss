@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El pedido · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-pedido">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 13</span><h1>El pedido comercial: de la venta a la orden</h1><p class="lede">Entre el clic en «Contratar» y la orden que recibe la red hay un documento que casi nadie ve: el pedido comercial. Este capítulo sigue el de Carmen desde el carrito hasta que se completa, con sus validaciones, sus estados, sus tipos y los pedidos que se traban en el camino.</p></header>
+<section><div class="prose"><p>Un martes a las 20:00, Carmen Díaz abre la web de Fibra Ejemplo desde el sofá de su casa, la 214 de Las Acacias. Escribe su dirección, elige «Hogar 500», le suma la telefonía fija y ve el total: US$52 al mes, que con la promoción web de diciembre quedan en US$39 los tres primeros meses, y la instalación gratis. Llena sus datos, acepta el contrato y, a las 20:04, aprieta «Contratar». Un minuto después le llega un correo: «Recibimos tu pedido PC-48213».</p><p>Para Carmen, el trámite terminó. Para Fibra Ejemplo, ese número es el comienzo de un documento que va a vivir dos días, va a pasar por media docena de sistemas y va a decidir tres cosas que importan mucho: qué tiene que hacer la red, desde cuándo se le cobra a Carmen y qué le prometió el operador. Ese documento es el <b>pedido comercial</b> (<i>product order</i>, pedido de producto), y es el tema de este capítulo.</p><p>El capítulo 4 mostró el catálogo, de donde sale lo que Carmen eligió. Aquí seguimos lo que pasa después del clic: cómo se arma el carrito, qué se valida antes de aceptar, por qué estados pasa el pedido, qué cambia según el tipo de pedido, cómo se le entrega al <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte a la operación) una orden clara y qué pasa cuando el pedido se traba.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un restaurante. El mozo anota la <b>comanda</b>: qué platos, con qué cambios («sin cebolla»), para qué mesa y a qué precio, según la carta del día. Antes de llevarla a la cocina pregunta lo que hace falta («¿queda pescado?») y confirma con el cliente. La cocina recibe la comanda sin precios: solo le importa qué cocinar. La caja recibe los precios, no la receta. Y la comanda sigue viva hasta que el último plato llega a la mesa, porque es la única hoja que sabe qué se pidió, qué ya salió y qué falta.</p></div><div class="prose"><p>En un operador, la carta es el catálogo; la comanda es el pedido comercial; la cocina es el OSS, que sabe cómo se hace cada servicio en la red; y la caja es la facturación. El pedido es la hoja que une a los tres.</p></div></section>
+<section><h2>Cotización y carrito: lo que el vendedor arma con el cliente</h2><div class="prose"><p>Todo pedido empieza como una pregunta: «¿qué me ofreces y cuánto me cuesta?». La respuesta se arma de dos maneras, según el cliente.</p><p>El <b>carrito de compras</b> (<i>shopping cart</i>) es la forma rápida, la de la web, la app o un vendedor en la tienda. Va juntando productos del catálogo, calcula el total y no compromete a nadie hasta que el cliente confirma. Es lo que usó Carmen. Así quedó su carrito:</p><div class="tbl"><table><thead><tr><th>Línea</th><th>Qué es</th><th>Tipo de cargo</th><th>Precio</th></tr></thead><tbody><tr><td>Hogar 500</td><td>Internet de 500/250 Mbps</td><td>recurrente, mensual</td><td>US$45</td></tr><tr><td>« + Voz»</td><td>línea fija <code>(02) 555-0148</code></td><td>recurrente, mensual</td><td>US$7</td></tr><tr><td>Promoción web de diciembre</td><td>25 % de descuento los 3 primeros meses</td><td>descuento sobre los recurrentes</td><td>−US$13 al mes</td></tr><tr><td>Instalación</td><td>cargo único</td><td>único</td><td>US$40, bonificada al 100 % en la web</td></tr><tr><td>ONT en comodato</td><td>el equipo de la casa, prestado</td><td>sin cargo</td><td>US$0 (US$60 si no se devuelve en la baja)</td></tr><tr><td>Permanencia</td><td>12 meses</td><td>condición del contrato</td><td>—</td></tr></tbody></table></div><p>El total mensual es US$39 los tres primeros meses y US$52 después, con el impuesto de ejemplo del 15 % incluido, como todos los precios de Fibra Ejemplo; la factura desglosa esa parte (capítulo 7).</p><p>Fíjate en que el carrito tiene más líneas que el folleto. La promoción, la bonificación de la instalación, el equipo prestado y la permanencia no son «productos» que Carmen quiera, pero son parte de lo que se acordó, y alguien tendrá que acordarse de ellos dentro de tres meses (cuando termina el descuento), dentro de doce (cuando termina la permanencia) y el día de la baja (cuando hay que recuperar la <b>ONT</b>, <i>Optical Network Terminal</i>, terminal de red óptica, el equipo donde termina la fibra en la casa).</p><p>La <b>cotización</b> (<i>quote</i>) es la forma formal, la de las empresas. Una empresa con cinco sucursales que pide fibra con IP fija en todas (una dirección <b>IP</b>, <i>Internet Protocol</i>, que no cambia) no compra con un clic: pide una propuesta, la compara con la de otros operadores y la aprueba alguien con firma. La cotización tiene <b>vigencia</b> (<i>validity</i>), porque los precios cambian; puede llevar descuentos que necesitan la <b>aprobación</b> de un gerente, y pasa por estados propios: en preparación, aprobada internamente, aceptada por el cliente, rechazada o vencida. Cuando el cliente la acepta, la cotización se convierte en pedido sin volver a escribir nada.</p><p>Las dos tienen su API en <b>TM Forum</b>, la asociación de la industria que el capítulo 2 presentó: la <b>TMF663</b> (<i>Shopping Cart</i>) para el carrito y la <b>TMF648</b> (<i>Quote Management</i>) para la cotización. Una <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) es la puerta por la que un programa le pide algo a otro, con reglas fijas.</p><p>Hay una regla que vale para las dos: <b>el pedido guarda el precio acordado, no el precio del catálogo.</b> Si mercadeo cambia el precio de «Hogar 500» mañana, el pedido de Carmen sigue diciendo US$45, porque eso fue lo que ella aceptó. El catálogo es la fuente de verdad de los precios que se venden hoy; el pedido es la fuente de verdad de lo que se le vendió a cada uno.</p></div></section>
+<section><h2>Validaciones antes de aceptar: factibilidad, crédito y documentos</h2><div class="prose"><p>Antes de que el pedido de Carmen exista como compromiso, el sistema tiene que contestar tres preguntas. Si alguna da «no», es mucho mejor saberlo ahora que cuando el técnico ya está en la puerta.</p><p><b>¿Se puede instalar ahí?</b> Es la <b>factibilidad</b> (<i>feasibility</i>). La pregunta la hace el <b>BSS</b> (<i>Business Support Systems</i>, los sistemas del negocio del operador), pero la respuesta es del OSS, que es el único que sabe si en la manzana 14 hay una caja <b>NAP</b> (<i>Network Access Point</i>, punto de acceso a la red) con un puerto libre y si el puerto de la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica) del que cuelga aguanta un plan de 500 megas. En la web de Fibra Ejemplo la pregunta se hace dos veces: cuando Carmen escribe su dirección, para mostrarle solo los planes que se pueden dar ahí, y justo antes de confirmar, porque entre las dos un vecino pudo haber tomado el último puerto. Del lado del negocio, la pregunta viaja por la <b>TMF679</b> (<i>Product Offering Qualification</i>, calificación de la oferta de producto): «¿puedo venderle Hogar 500 + Voz a esta dirección?». El BSS la traduce en una pregunta de servicio para el OSS, por la <b>TMF645</b> (<i>Service Qualification</i>, calificación del servicio). Cómo responde el OSS, y cómo aparta el puerto mientras tanto, lo explica el curso <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS: los sistemas que operan la red</a>.</p><p><b>¿Le podemos prestar?</b> En postpago, el operador entrega un mes de servicio antes de cobrarlo y deja en la casa un equipo que vale US$60. Por eso consulta el <b>crédito</b> (<i>credit check</i>): el historial del cliente con el propio operador (¿tiene deudas de un servicio anterior?) y, donde la ley lo permite, un <b>buró de crédito</b> (<i>credit bureau</i>). La respuesta no es solo sí o no. Puede ser «sí», «sí, pero con un depósito en garantía», «sí, pero sin equipos adicionales» o «no en postpago, pero sí en prepago», que el capítulo 8 explica.</p><p><b>¿Es quien dice ser?</b> La <b>validación de identidad y documentos</b> (<i>identity verification</i>) comprueba que el documento exista, que el nombre coincida y, cada vez más, que la persona que llena el formulario sea la dueña del documento, con una foto o un código al celular. Es la primera defensa contra el <b>fraude de suscripción</b> (<i>subscription fraud</i>), contratar con datos ajenos y desaparecer con el equipo; el curso <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Antifraude</a> lo trata a fondo.</p><p>El capítulo 3 explicó cómo funcionan la evaluación de crédito y la validación de identidad dentro del <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente). Lo que importa aquí es <b>cuándo</b> se llaman y <b>qué pasa con la respuesta</b>. Tres reglas ordenan eso:</p><ol class="steps"><li><span><b>Lo barato primero.</b> La factibilidad cuesta milisegundos y no molesta a nadie; consultar el buró cuesta dinero y deja una huella en el historial del cliente. Por eso la factibilidad va al principio y el crédito, cuando el cliente ya eligió.</span></li><li><span><b>Una respuesta negativa tiene que decir qué hacer.</b> «Sin cobertura» debería venir con «te avisamos cuando lleguemos a tu calle»; «crédito rechazado», con la alternativa en prepago o con depósito.</span></li><li><span><b>El catálogo se vuelve a revisar al confirmar.</b> Las reglas de elegibilidad y compatibilidad del capítulo 4 (por ejemplo, «la IP fija solo junto con un plan de Internet» o «una sola promoción de bienvenida por cliente») se aplican otra vez sobre el pedido final, porque el carrito pudo cambiar.</span></li></ol><p>En el caso de Carmen, las tres respuestas fueron «sí» en menos de diez segundos. El crédito miró que el documento ficticio de Carmen no tenía deudas con Fibra Ejemplo, y la factibilidad devolvió el puerto 6 de la <code>NAP-ACA-14</code>, apartado a su nombre.</p></div></section>
+<section><h2>El pedido y sus estados</h2><div class="prose"><p>A las 20:04, cuando Carmen aprieta «Contratar», el carrito se convierte en pedido. El <b>gestor de pedidos</b> (<i>order management</i>, gestión de pedidos) del BSS lo recibe, le pone número, lo guarda y le contesta a la web en menos de un segundo. El trabajo de verdad empieza después, y se ve mejor mensaje por mensaje.</p></div><figure class="fig fig-flujo" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1000 640" style="min-width:760px" role="img" aria-label="Flujo del pedido de Carmen. Venta: la web pregunta al gestor de pedidos si se puede vender Hogar 500 más Voz en la dirección, el gestor consulta la factibilidad al OSS, que contesta que sí y aparta el puerto 6 de la NAP-ACA-14; Carmen aprieta Contratar el martes a las 20:04 y la web manda el pedido. Aceptación: el gestor contesta con el número PC-48213 y le manda un correo a Carmen; manda la orden de servicio al OSS, que la acepta como OS-77120. Ejecución: el OSS avisa instalación agendada y técnico en camino, y el gestor manda un SMS a Carmen en cada caso. Cierre: el jueves a las 11:05 el OSS avisa servicio activo, el gestor activa los productos en el CRM y la facturación, que cobra desde ese momento, y le manda a Carmen el correo de bienvenida con su primera factura el 8 de diciembre.">
+  <defs>
+    <marker id="b51-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b51-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b51-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+
+  
+  <rect x="113" y="14" width="124" height="54" rx="10" class="caja"/><text x="175" y="37" text-anchor="middle" class="t t-b">Carmen</text><text x="175" y="56" text-anchor="middle" class="t t-s t-m">la clienta</text>
+  <rect x="268" y="14" width="124" height="54" rx="10" class="caja"/><text x="330" y="37" text-anchor="middle" class="t t-b">Web</text><text x="330" y="56" text-anchor="middle" class="t t-s t-m">canal de venta</text>
+  <rect x="423" y="14" width="124" height="54" rx="10" class="d-sis"/><text x="485" y="37" text-anchor="middle" class="t t-b">Gestor de pedidos</text><text x="485" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <rect x="578" y="14" width="124" height="54" rx="10" class="d-sis"/><text x="640" y="37" text-anchor="middle" class="t t-b">CRM y facturación</text><text x="640" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <rect x="733" y="14" width="124" height="54" rx="10" class="d-oper"/><text x="795" y="37" text-anchor="middle" class="t t-b">OSS</text><text x="795" y="56" text-anchor="middle" class="t t-s">fuera del BSS</text>
+  <line x1="175" y1="68" x2="175" y2="598" class="vida"/>
+  <line x1="330" y1="68" x2="330" y2="598" class="vida"/>
+  <line x1="485" y1="68" x2="485" y2="598" class="vida"/>
+  <line x1="640" y1="68" x2="640" y2="598" class="vida"/>
+  <line x1="795" y1="68" x2="795" y2="598" class="vida"/>
+
+  
+  <g class="t t-s t-mono t-m">
+    <text x="12" y="114">mar 20:00</text>
+    <text x="12" y="204">mar 20:04</text>
+    <text x="12" y="270">mar 20:05</text>
+    <text x="12" y="454">jue 9:50</text>
+    <text x="12" y="519">jue 11:05</text>
+  </g>
+
+  
+  <line x1="330" y1="110" x2="482.4" y2="110" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b51-s)"/>
+  <text x="338.6" y="102" class="t t-s">① ¿se puede vender aquí? · TMF679</text>
+  <line x1="485" y1="140" x2="792.4" y2="140" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b51-o)"/>
+  <text x="493.6" y="132" class="t t-s">② ¿hay servicio en DIR-ACA-14-214? · TMF645</text>
+  <line x1="795" y1="166" x2="487.6" y2="166" class="ln ln-d" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b51-o)"/>
+  <text x="553.9" y="160" class="t t-s">sí: puerto 6 de NAP-ACA-14 apartado</text>
+  <line x1="175" y1="200" x2="327.4" y2="200" class="ln" style="stroke-width:1.8" marker-end="url(#b51-m)"/>
+  <text x="183.6" y="192" class="t t-s">aprieta «Contratar»</text>
+  <line x1="330" y1="226" x2="482.4" y2="226" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b51-s)"/>
+  <text x="338.6" y="218" class="t t-s">③ POST /productOrder</text>
+
+  
+  <line x1="485" y1="266" x2="332.6" y2="266" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b51-s)"/>
+  <text x="343.8" y="259" class="t t-s">④ 201 · <tspan class="t-mono t-b">PC-48213</tspan></text>
+  <line x1="485" y1="290" x2="177.6" y2="290" class="ln" style="stroke-width:1.8" marker-end="url(#b51-m)"/>
+  <text x="185.3" y="284" class="t t-s t-m">correo: «Recibimos tu pedido»</text>
+  <line x1="485" y1="324" x2="792.4" y2="324" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b51-o)"/>
+  <text x="493.6" y="316" class="t t-s">⑤ orden de servicio · TMF641</text>
+  <line x1="795" y1="350" x2="487.6" y2="350" class="ln ln-d" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b51-o)"/>
+  <text x="553.9" y="344" class="t t-s">201 · <tspan class="t-mono t-b">OS-77120</tspan> acknowledged</text>
+
+  
+  <line x1="795" y1="396" x2="487.6" y2="396" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b51-o)"/>
+  <text x="553.9" y="390" class="t t-s">⑥ evento: instalación agendada</text>
+  <line x1="485" y1="418" x2="177.6" y2="418" class="ln" style="stroke-width:1.8" marker-end="url(#b51-m)"/>
+  <text x="185.3" y="412" class="t t-s t-m">SMS: «jueves de 9 a 12»</text>
+  <line x1="795" y1="452" x2="487.6" y2="452" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b51-o)"/>
+  <text x="553.9" y="446" class="t t-s">⑦ evento: técnico en camino</text>
+  <line x1="485" y1="474" x2="177.6" y2="474" class="ln" style="stroke-width:1.8" marker-end="url(#b51-m)"/>
+  <text x="185.3" y="468" class="t t-s t-m">SMS: «llega Jorge»</text>
+
+  
+  <line x1="795" y1="516" x2="487.6" y2="516" class="ln" style="stroke:var(--d-oper);stroke-width:2.4" marker-end="url(#b51-o)"/>
+  <text x="553.9" y="510" class="t t-s">⑧ evento: servicio activo · <tspan class="t-mono">completed</tspan></text>
+  <line x1="485" y1="546" x2="637.4" y2="546" class="ln" style="stroke:var(--d-sis);stroke-width:2.4" marker-end="url(#b51-s)"/>
+  <text x="493.6" y="540" class="t t-s">⑨ productos activos: cobro desde jue 11:05</text>
+  <line x1="485" y1="580" x2="177.6" y2="580" class="ln" style="stroke-width:1.8" marker-end="url(#b51-m)"/>
+  <text x="185.3" y="574" class="t t-s">⑩ bienvenida · primera factura el 8 de diciembre</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M880 92v146" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="892" y="150" class="k-sis">VENTA</text><text x="892" y="166" class="t-m">segundos, mientras</text><text x="892" y="180" class="t-m">Carmen elige</text>
+    <path d="M880 252v110" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="892" y="300" class="k-sis">ACEPTACIÓN</text><text x="892" y="316" class="t-m">un minuto</text>
+    <path d="M880 380v106" class="ln" style="stroke:var(--d-oper);stroke-width:3"/><text x="892" y="428" class="k-oper">EJECUCIÓN</text><text x="892" y="444" class="t-m">un día y medio</text><text x="892" y="458" class="t-m">(lo hace el OSS)</text>
+    <path d="M880 502v90" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="892" y="544" class="k-sis">CIERRE</text><text x="892" y="560" class="t-m">segundos</text>
+  </g>
+  <text x="519.4" y="626" text-anchor="middle" class="t t-s t-m">Flechas tierra: mensajes del BSS · azules: del OSS · grises: avisos a Carmen · punteadas: respuestas.</text>
+</svg></div><figcaption><b>El pedido de Carmen, mensaje por mensaje.</b> Cinco participantes, de izquierda a derecha: Carmen, que compra y recibe los avisos; la web; el gestor de pedidos del BSS; el CRM con la facturación, y el OSS (fuera del BSS, en azul). El tiempo corre hacia abajo, en cuatro fases que se ven a la derecha. En la venta (① a ③), la web pregunta si se puede vender el plan en esa dirección, el BSS lo consulta con el OSS y la web manda el pedido confirmado. En la aceptación (④ y ⑤), el gestor contesta con el número <code>PC-48213</code> y manda la orden de servicio al OSS, que la acepta como <code>OS-77120</code>. En la ejecución (⑥ y ⑦), los avisos del OSS se vuelven mensajes para Carmen: instalación agendada y técnico en camino. En el cierre (⑧ a ⑩), el OSS avisa «servicio activo», el gestor da el pedido por completado y la facturación empieza a cobrar desde ese momento. A la izquierda de cada fase, la hora: martes a las 20:04 al principio y jueves a las 11:05 al final.</figcaption></figure><div class="prose"><p>Así se ve, resumido, el pedido que la web le manda al gestor de pedidos por la <b>TMF622</b> (<i>Product Ordering</i>, pedidos de producto), la API de TM Forum para esto. Está escrito en <b>JSON</b> (<i>JavaScript Object Notation</i>, notación de objetos de JavaScript), un formato de texto con campos con nombre, y viaja por <b>HTTP</b> (<i>Hypertext Transfer Protocol</i>, protocolo de transferencia de hipertexto), el mismo de la web. No hace falta leerlo entero: fíjate en que sí lleva precios, cliente y cuenta, al revés de la orden que verá el OSS.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST /tmf-api/productOrderingManagement/v4/productOrder</span>
+<span class="ln">{</span>
+<span class="ln">  "channel": [ { "name": "web" } ],</span>
+<span class="ln">  "relatedParty": [ { "id": "48214", "role": "customer" } ],</span>
+<span class="ln">  "billingAccount": { "id": "CF-48214" },</span>
+<span class="ln">  "productOrderItem": [</span>
+<span class="ln">    {</span>
+<span class="ln">      "id": "1",</span>
+<span class="ln">      "action": "add",</span>
+<span class="ln">      "productOffering": { "name": "Hogar 500" },</span>
+<span class="ln">      "itemTerm": [ { "name": "permanencia", "duration": { "amount": 12, "units": "month" } } ],</span>
+<span class="ln">      "itemPrice": [ {</span>
+<span class="ln">        "priceType": "recurring", "recurringChargePeriod": "month",</span>
+<span class="ln">        "price": { "taxIncludedAmount": { "unit": "USD", "value": 45 } },</span>
+<span class="ln">        "priceAlteration": [ {</span>
+<span class="ln">          "name": "Promoción web de diciembre", "priceType": "recurring",</span>
+<span class="ln">          "applicationDuration": 3,</span>
+<span class="ln">          "price": { "percentage": 25 }</span>
+<span class="ln">        } ]</span>
+<span class="ln">      } ],</span>
+<span class="ln">      "product": { "place": [ { "role": "instalacion", "id": "DIR-ACA-14-214" } ] }</span>
+<span class="ln">    },</span>
+<span class="ln">    {</span>
+<span class="ln">      "id": "2",</span>
+<span class="ln">      "action": "add",</span>
+<span class="ln">      "productOffering": { "name": "+ Voz" },</span>
+<span class="ln">      "productOrderItemRelationship": [ { "id": "1", "relationshipType": "reliesOn" } ]</span>
+<span class="ln">    }</span>
+<span class="ln">  ]</span>
+<span class="ln">}</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 30 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres detalles valen la pena. Cada línea lleva una <b>acción</b> (<i>action</i>): <code>add</code> (agregar), <code>modify</code> (modificar), <code>delete</code> (quitar) o <code>noChange</code> (sin cambio); la sección siguiente muestra que de esa acción depende casi todo. La voz declara que <b>depende</b> de la línea 1, porque no hay teléfono sin acceso. Y la permanencia viaja como un <b>plazo</b> (<i>term</i>) del ítem, no como un comentario: así otro sistema puede calcular, dentro de cinco meses, cuánto falta.</p><p>Desde que nace hasta que termina, el pedido tiene un <b>estado</b> (<i>state</i>). El temario de este curso los nombra en español como borrador, enviado, en curso, completado y cancelado; la TMF622 los afina en una lista fija para que todos los sistemas usen las mismas palabras:</p><div class="tbl"><table><thead><tr><th>Estado de la TMF622</th><th>En palabras</th><th>Qué quiere decir</th></tr></thead><tbody><tr><td><code>draft</code></td><td>borrador</td><td>El carrito ya tiene datos del cliente, pero nadie confirmó (aparece en la versión 5 de la API)</td></tr><tr><td><code>acknowledged</code></td><td>enviado</td><td>Recibido y con número; todavía no empezó a ejecutarse</td></tr><tr><td><code>rejected</code></td><td>rechazado</td><td>No pasó una validación; no se hizo nada</td></tr><tr><td><code>inProgress</code></td><td>en curso</td><td>Se está ejecutando: la orden ya está en el OSS</td></tr><tr><td><code>pending</code></td><td>pendiente</td><td>Espera algo del cliente, como confirmar la cita o subir un documento</td></tr><tr><td><code>held</code></td><td>retenido</td><td>Detenido por un problema que alguien tiene que resolver</td></tr><tr><td><code>completed</code></td><td>completado</td><td>Todo lo pedido quedó hecho</td></tr><tr><td><code>partial</code></td><td>parcial</td><td>Unas líneas sí y otras no: Internet activo, voz pendiente</td></tr><tr><td><code>failed</code></td><td>fallido</td><td>No se pudo hacer nada</td></tr><tr><td><code>assessingCancellation</code>, <code>pendingCancellation</code>, <code>cancelled</code></td><td>cancelado</td><td>Los tres pasos de una cancelación: evaluar si se puede, deshacer y quedar cancelado</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1000 500" style="min-width:780px" role="img" aria-label="Estados de un pedido comercial según la TMF622. Camino feliz: borrador (draft), enviado (acknowledged), en curso (inProgress) y completado (completed). Desde enviado, si falla una validación, rechazado (rejected). Desde en curso se baja a pendiente (pending) cuando se espera al cliente y a retenido (held) cuando hay un problema, y se vuelve a en curso. Salidas finales: completado, parcial (partial) y fallido (failed). Abajo, la cancelación en tres pasos: evaluar (assessingCancellation), deshacer (pendingCancellation) y cancelado (cancelled). Al pie, el estado del producto de Carmen: creado, pendiente de activar y activo.">
+  <defs>
+    <marker id="b52-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="b52-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+
+  
+  <rect x="30" y="50" width="140" height="54" rx="10" class="caja"/><text x="100" y="73" text-anchor="middle" class="t t-b">borrador</text><text x="100" y="92" text-anchor="middle" class="t t-s t-mono t-m">draft</text>
+  <rect x="230" y="50" width="140" height="54" rx="10" class="d-sis"/><text x="300" y="73" text-anchor="middle" class="t t-b">enviado</text><text x="300" y="92" text-anchor="middle" class="t t-s t-mono">acknowledged</text>
+  <rect x="470" y="50" width="140" height="54" rx="10" class="d-sis"/><text x="540" y="73" text-anchor="middle" class="t t-b">en curso</text><text x="540" y="92" text-anchor="middle" class="t t-s t-mono">inProgress</text>
+
+  <rect x="820" y="20" width="150" height="54" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/><text x="895" y="43" text-anchor="middle" class="t t-b">completado</text><text x="895" y="62" text-anchor="middle" class="t t-s t-mono">completed</text>
+  <rect x="820" y="100" width="150" height="54" rx="10" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.6"/><text x="895" y="123" text-anchor="middle" class="t t-b">parcial</text><text x="895" y="142" text-anchor="middle" class="t t-s t-mono">partial</text>
+  <rect x="820" y="180" width="150" height="54" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/><text x="895" y="203" text-anchor="middle" class="t t-b">fallido</text><text x="895" y="222" text-anchor="middle" class="t t-s t-mono">failed</text>
+
+  
+  <rect x="230" y="190" width="140" height="54" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/><text x="300" y="213" text-anchor="middle" class="t t-b">rechazado</text><text x="300" y="232" text-anchor="middle" class="t t-s t-mono">rejected</text>
+  <rect x="410" y="190" width="130" height="54" rx="10" class="caja"/><text x="475" y="213" text-anchor="middle" class="t t-b">pendiente</text><text x="475" y="232" text-anchor="middle" class="t t-s t-mono t-m">pending</text>
+  <rect x="580" y="190" width="130" height="54" rx="10" class="caja"/><text x="645" y="213" text-anchor="middle" class="t t-b">retenido</text><text x="645" y="232" text-anchor="middle" class="t t-s t-mono t-m">held</text>
+
+  
+  <line x1="170" y1="77" x2="227" y2="77" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b52-s)"/>
+  <text x="199" y="44" text-anchor="middle" class="t t-s">confirma</text>
+  <line x1="370" y1="77" x2="467" y2="77" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b52-s)"/>
+  <text x="420" y="44" text-anchor="middle" class="t t-s">orden al OSS</text>
+  <path d="M610 70 C 700 60, 740 47, 817 47" class="ln" style="stroke:var(--good);stroke-width:2.2" marker-end="url(#b52-m)"/>
+  <text x="700" y="40" text-anchor="middle" class="t t-s">todo hecho</text>
+  <path d="M610 86 C 700 96, 740 127, 817 127" class="ln" style="stroke-width:1.8" marker-end="url(#b52-m)"/>
+  <text x="730" y="96" text-anchor="middle" class="t t-s">algo sí, algo no</text>
+  <path d="M600 104 C 720 150, 760 207, 817 207" class="ln" style="stroke-width:1.8" marker-end="url(#b52-m)"/>
+  <text x="760" y="176" text-anchor="middle" class="t t-s">nada</text>
+
+  
+  <line x1="300" y1="104" x2="300" y2="187" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#b52-m)"/>
+  <text x="310" y="150" class="t t-s">falla una</text><text x="310" y="164" class="t t-s">validación</text>
+
+  
+  <path d="M505 104 L 470 187" class="ln" style="stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <path d="M490 190 L 523 107" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <path d="M575 104 L 625 187" class="ln" style="stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <path d="M645 190 L 592 107" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <text x="475" y="268" text-anchor="middle" class="t t-s">espera al cliente</text>
+  <text x="645" y="268" text-anchor="middle" class="t t-s">hay un problema</text>
+  <text x="560" y="288" text-anchor="middle" class="t t-s t-m">(punteado: se resuelve y vuelve a en curso)</text>
+
+  
+  <path d="M100 104 V 330 H 170" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.6"/>
+  <text x="120" y="318" class="t t-s">cancelar</text>
+  <line x1="170" y1="330" x2="227" y2="330" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <rect x="230" y="306" width="190" height="50" rx="10" class="caja"/><text x="325" y="327" text-anchor="middle" class="t t-b">evaluar</text><text x="325" y="345" text-anchor="middle" class="t t-s t-mono t-m">assessingCancellation</text>
+  <line x1="420" y1="331" x2="467" y2="331" class="ln" style="stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <rect x="470" y="306" width="190" height="50" rx="10" class="caja"/><text x="565" y="327" text-anchor="middle" class="t t-b">deshacer</text><text x="565" y="345" text-anchor="middle" class="t t-s t-mono t-m">pendingCancellation</text>
+  <line x1="660" y1="331" x2="707" y2="331" class="ln" style="stroke-width:1.6" marker-end="url(#b52-m)"/>
+  <rect x="710" y="306" width="150" height="50" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6"/><text x="785" y="327" text-anchor="middle" class="t t-b">cancelado</text><text x="785" y="345" text-anchor="middle" class="t t-s t-mono">cancelled</text>
+  <text x="230" y="378" class="t t-s t-m">Se puede pedir desde cualquier estado antes del final; si ya pasó el punto de no retorno, la evaluación la rechaza.</text>
+
+  
+  <line x1="20" y1="404" x2="980" y2="404" class="ln" style="stroke:var(--line)"/>
+  <text x="30" y="430" class="t t-xs t-b t-m">EL PRODUCTO DE CARMEN (TMF637)</text>
+  <rect x="230" y="442" width="140" height="40" rx="8" class="caja"/><text x="300" y="460" text-anchor="middle" class="t t-s t-b">creado</text><text x="300" y="475" text-anchor="middle" class="t t-s t-mono t-m">created</text>
+  <rect x="455" y="442" width="170" height="40" rx="8" class="caja"/><text x="540" y="460" text-anchor="middle" class="t t-s t-b">pendiente de activar</text><text x="540" y="475" text-anchor="middle" class="t t-s t-mono t-m">pendingActive</text>
+  <rect x="820" y="442" width="150" height="40" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/><text x="895" y="460" text-anchor="middle" class="t t-s t-b">activo · se cobra</text><text x="895" y="475" text-anchor="middle" class="t t-s t-mono">active</text>
+  <line x1="370" y1="462" x2="452" y2="462" class="ln" style="stroke-width:1.4" marker-end="url(#b52-m)"/>
+  <line x1="625" y1="462" x2="817" y2="462" class="ln" style="stroke-width:1.4" marker-end="url(#b52-m)"/>
+  <text x="720" y="455" text-anchor="middle" class="t t-s">jue 11:05</text>
+</svg></div><figcaption><b>Los estados de un pedido comercial.</b> Cada caja es un estado de la TMF622 con su nombre en español, y cada flecha, un cambio posible con lo que lo provoca. El camino feliz va por arriba, de izquierda a derecha: borrador, enviado, en curso, completado. Del enviado sale el rechazo, si una validación falla. Del en curso se baja a pendiente cuando se espera al cliente y a retenido cuando hay un problema, y desde los dos se vuelve a en curso. Al final hay tres salidas: completado en verde, parcial en naranja y fallido en rojo. Abajo, la rama de la cancelación, que puede salir de cualquier estado anterior al final. Al pie, en gris, el estado que toma el producto de Carmen en cada momento: creado, pendiente de activar y activo.</figcaption></figure><div class="prose"><p>Hay un segundo juego de estados que no hay que confundir con el del pedido: el del <b>producto</b> que el pedido crea. Cuando el pedido de Carmen se acepta, el BSS anota en su <b>inventario de productos</b> (<i>product inventory</i>, la API <b>TMF637</b>) que Carmen tiene un «Hogar 500» y un «+ Voz», en estado <code>pendingActive</code> (pendiente de activar). Cuando el pedido se completa, los dos pasan a <code>active</code> (activo), y esa fecha, el jueves a las 11:05, es la que la facturación toma como <b>inicio del cobro</b>. El pedido es el trámite; el producto es lo que queda cuando el trámite termina, y vive años.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee el contrato de un pedido de producto</h3></div><p>TM Forum publica en GitHub sus APIs abiertas, gratis y sin registro. Vas a descargar la especificación de la TMF622 y leer qué estados puede tener un pedido, qué acciones admite cada línea y qué estados toma el producto que el pedido crea. Solo descargas un archivo de texto a tu carpeta actual; no te conectas a ningún sistema de un operador.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf622.json https://raw.githubusercontent.com/tmforum-apis/TMF622_ProductOrder/main/TMF622-ProductOrder-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d = Get-Content tmf622.json -Raw | ConvertFrom-Json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.ProductOrderStateType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.OrderItemActionType.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$d.definitions.ProductStatusType.enum</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf622.json https://raw.githubusercontent.com/tmforum-apis/TMF622_ProductOrder/main/TMF622-ProductOrder-v4.0.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 14 '"ProductOrderStateType": {' tmf622.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 8 '"OrderItemActionType": {' tmf622.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>grep -A 12 '"ProductStatusType": {' tmf622.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la lista de estados del pedido, ubica los de la tabla de esta sección. Fíjate que <code>draft</code> no aparece: en esta versión 4 un pedido nace ya enviado; el borrador llegó con la versión 5.</span></li><li><span>En las acciones, busca las cuatro: <code>add</code>, <code>modify</code>, <code>delete</code> y <code>noChange</code>.</span></li><li><span>En los estados del producto, busca <code>pendingActive</code>, <code>active</code>, <code>suspended</code> y <code>terminated</code>, y piensa qué tipo de pedido lleva a cada uno. Borra el archivo cuando termines.</span></li></ol><p><b>Qué observar:</b> la especificación separa dos vidas distintas. El pedido vive días y termina en <code>completed</code>, <code>failed</code> o <code>cancelled</code>; el producto nace con el pedido y vive años, pasando por <code>active</code>, <code>suspended</code> y, al final, <code>terminated</code>. Si tu terminal muestra otros valores, puede que TM Forum haya movido el archivo; el repositorio <a href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">TMF622_ProductOrder</a> guarda todas sus versiones.</p></div><div class="prose"><p>Ahora haz avanzar el pedido de Carmen tú mismo, y después provoca los problemas que más se repiten.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pedido en vivo</h3></div><p class="hint">Elige un escenario y avanza el pedido paso a paso. En cada paso se enciende su estado y ves dos pantallas: lo que ve el vendedor (o la web) y lo que recibe Carmen. Prueba primero «Todo sale bien» y después provoca un rechazo de factibilidad, una ONT que la OLT no encuentra el día de la instalación o un crédito que no alcanza.</p><style>
+[id="05-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-1"] .b5a-st rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5;transition:fill .25s}
+[id="05-lab-1"] .b5a-st text{fill:var(--muted);font-size:12px;font-weight:600}
+[id="05-lab-1"] .b5a-st text.c{font:11px var(--f-mono)}
+[id="05-lab-1"] .b5a-st.vis rect{fill:var(--d-sis-s);stroke:var(--d-sis)}
+[id="05-lab-1"] .b5a-st.on rect{fill:var(--d-sis);stroke:var(--d-sis);stroke-width:3}
+[id="05-lab-1"] .b5a-st.on text{fill:var(--card)}
+[id="05-lab-1"] .b5a-st.on.mal rect{fill:var(--warm);stroke:var(--warm)}
+[id="05-lab-1"] .b5a-st.on.bien rect{fill:var(--good);stroke:var(--good)}
+[id="05-lab-1"] .b5a-ln{stroke:var(--line);stroke-width:2}
+[id="05-lab-1"] .b5a-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+[id="05-lab-1"] .b5a-pan>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);display:grid;gap:6px;align-content:start}
+[id="05-lab-1"] .b5a-pan b{font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="05-lab-1"] .b5a-pan p{margin:0;font-size:.92rem}
+[id="05-lab-1"] .b5a-pan .vend{border-left:4px solid var(--d-sis)}
+[id="05-lab-1"] .b5a-pan .cli{border-left:4px solid var(--d-casa)}
+[id="05-lab-1"] .b5a-cod{font-family:var(--f-mono);font-size:.82rem;color:var(--warm)}
+@media (prefers-reduced-motion: reduce){[id="05-lab-1"] .b5a-st rect{transition:none}}
+</style>
+<div class="opciones">
+  <label>Escenario
+    <select id="b5a-esc">
+      <option value="ok">Todo sale bien</option>
+      <option value="fact">Rechazo de factibilidad al confirmar</option>
+      <option value="ont">La ONT no aparece en la OLT</option>
+      <option value="cred">El crédito no alcanza</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="b5a-ant">◀ Paso anterior</button>
+  <button type="button" id="b5a-sig" class="primary">Siguiente paso ▶</button>
+  <button type="button" id="b5a-rei">Reiniciar</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b5a-svg" viewBox="0 0 720 172" role="img" aria-label="Estados del pedido comercial; se ilumina el estado actual y quedan marcados los que el pedido ya recorrió"></svg></div>
+<div class="b5a-pan">
+  <div class="vend"><b>Pantalla del vendedor o de la web</b><p id="b5a-v"></p></div>
+  <div class="cli"><b>Lo que recibe Carmen</b><p id="b5a-c"></p></div>
+</div>
+<div class="readout texto" id="b5a-out" aria-live="polite"></div></div></section>
+<section><h2>Tipos de pedido: alta, cambio, adicional, mudanza, suspensión y baja</h2><div class="prose"><p>El alta de Carmen es solo el primero de los pedidos de su vida como clienta. Cada vez que algo cambia en lo que tiene contratado, nace un pedido nuevo, y casi todos se pueden describir con la acción de cada línea:</p><ul><li><b>Alta</b> (<i>new</i>): todo es <code>add</code>. Es el pedido más largo, porque necesita factibilidad, crédito, contrato, visita técnica y activación.</li><li><b>Cambio de plan</b> (<i>change of plan</i>): <code>modify</code> sobre el producto, con una característica nueva. El caso de ejemplo de toda la biblioteca es el de <b>Elena Paredes</b>, vecina de Carmen en la casa 14 de la calle Los Sauces y primera clienta del barrio, que pasa de «Hogar 200» a «Hogar 500» el viernes 15 de noviembre a las 20:30 (pedido <code>PC-51455</code>), a mitad de su ciclo, que empieza el día 1. No hace falta visita: el BSS avisa al OSS, y el OSS le manda al <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha) un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización) para pasar de <code>PLAN-200</code> a <code>PLAN-500</code>. Un CoA cambia una sesión abierta sin cortarla, como cuenta el curso <a href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">BNG</a>; el de Elena falla y se resuelve cortando la sesión, que vuelve con el plan nuevo, como muestra <a href="https://aaramirez.github.io/automatizacion-del-bng/temario.html" target="_blank" rel="noopener">Automatizar el BNG</a>. Lo que sí cambia es la factura, que tiene que <b>prorratear</b> los dos precios (capítulo 7).</li><li><b>Servicio adicional</b> (<i>add-on</i>): <code>add</code> de un producto nuevo y <code>noChange</code> sobre el que ya existe. Si Carmen sumara una IP fija por US$10, su Internet no cambiaría; aparecería una línea nueva que el OSS cumple asignando una dirección.</li><li><b>Mudanza</b> (<i>move</i>): para el BSS es un <code>modify</code> del mismo producto, al que le cambia la dirección; para el OSS son dos órdenes, un alta en la dirección nueva y una baja en la vieja. Un año después, Carmen se muda al barrio Los Pinos, que atiende la <code>OLT-SUR-1</code>, y se lleva su número. Hay factibilidad en la dirección nueva, visita técnica y, a veces, un cargo por traslado, pero no hay crédito nuevo ni contrato nuevo, y su permanencia ya se cumplió.</li><li><b>Suspensión voluntaria</b> (<i>voluntary suspension</i>): <code>modify</code> que lleva el producto a <code>suspended</code>. Un cliente que se va unos meses fuera del país pide no pagar mientras tanto, y el operador conserva sus recursos para que vuelva sin instalar de nuevo. Muchos operadores la permiten por un tiempo máximo al año y con un cargo reducido; no hay que confundirla con la suspensión por falta de pago, que decide la cobranza (capítulo 10).</li><li><b>Baja</b> (<i>cease</i>): <code>delete</code>. Parece la más simple y es la que más cosas deja pendientes: calcular si hay penalidad por permanencia, emitir la factura final prorrateada, pedir la devolución de la ONT y avisarle al OSS que libere todo.</li></ul></div><figure class="fig fig-comparacion" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 1000 430" style="min-width:820px" role="img" aria-label="Tabla de los seis tipos de pedido. Alta: acción agregar; siempre factibilidad, crédito, visita y contrato nuevo; empieza el cobro. Cambio de plan: modificar; factibilidad y anexo a veces; sin crédito ni visita; prorratea los dos precios. Servicio adicional: agregar más sin cambio; factibilidad, crédito, visita y anexo a veces; cargo nuevo prorrateado. Mudanza: modificar la dirección; siempre factibilidad y visita; sin crédito ni contrato nuevo; a veces cargo por traslado. Suspensión voluntaria: modificar a suspendido; anexo a veces; cargo reducido o cero. Baja: quitar; visita a veces para retirar la ONT; siempre cierra el contrato con la penalidad; factura final prorrateada.">
+  <g class="t t-xs t-b t-m">
+    <text x="20" y="34">TIPO DE PEDIDO</text>
+    <text x="215" y="34">ACCIÓN TMF622</text>
+    <text x="400" y="34" text-anchor="middle">FACTIBILIDAD</text>
+    <text x="490" y="34" text-anchor="middle">CRÉDITO</text>
+    <text x="575" y="34" text-anchor="middle">VISITA</text>
+    <text x="665" y="34" text-anchor="middle">CONTRATO</text>
+    <text x="730" y="34">LA FACTURA</text>
+  </g>
+  <line x1="15" y1="46" x2="985" y2="46" class="ln" style="stroke:var(--line)"/>
+
+  
+  <g class="t">
+    <text x="20" y="80" class="t-b">Alta</text><text x="215" y="80" class="t-mono t-s">add</text>
+    <text x="730" y="80" class="t-s">empieza el cobro</text>
+    <text x="20" y="135" class="t-b">Cambio de plan</text><text x="215" y="135" class="t-mono t-s">modify</text>
+    <text x="730" y="135" class="t-s">prorratea los dos precios</text>
+    <text x="20" y="190" class="t-b">Servicio adicional</text><text x="215" y="190" class="t-mono t-s">add + noChange</text>
+    <text x="730" y="190" class="t-s">un cargo nuevo, prorrateado</text>
+    <text x="20" y="245" class="t-b">Mudanza</text><text x="215" y="245" class="t-mono t-s">modify (dirección)</text>
+    <text x="730" y="245" class="t-s">cargo por traslado, si lo hay</text>
+    <text x="20" y="300" class="t-b">Suspensión voluntaria</text><text x="215" y="300" class="t-mono t-s">modify → suspended</text>
+    <text x="730" y="300" class="t-s">cargo reducido o en cero</text>
+    <text x="20" y="355" class="t-b">Baja</text><text x="215" y="355" class="t-mono t-s">delete</text>
+    <text x="730" y="355" class="t-s">factura final prorrateada,</text><text x="730" y="371" class="t-s">penalidad y ONT si corresponde</text>
+  </g>
+  <g class="ln" style="stroke:var(--grid)">
+    <line x1="15" y1="103" x2="985" y2="103"/><line x1="15" y1="158" x2="985" y2="158"/><line x1="15" y1="213" x2="985" y2="213"/>
+    <line x1="15" y1="268" x2="985" y2="268"/><line x1="15" y1="323" x2="985" y2="323"/>
+  </g>
+
+  
+  <g style="fill:var(--d-sis)">
+    <circle cx="400" cy="75" r="7"/><circle cx="490" cy="75" r="7"/><circle cx="575" cy="75" r="7"/><circle cx="665" cy="75" r="7"/>
+    <circle cx="400" cy="240" r="7"/><circle cx="575" cy="240" r="7"/>
+    <circle cx="665" cy="350" r="7"/>
+  </g>
+  <g style="fill:var(--card);stroke:var(--d-sis);stroke-width:2">
+    <circle cx="400" cy="130" r="6.5"/><circle cx="665" cy="130" r="6.5"/>
+    <circle cx="400" cy="185" r="6.5"/><circle cx="490" cy="185" r="6.5"/><circle cx="575" cy="185" r="6.5"/><circle cx="665" cy="185" r="6.5"/>
+    <circle cx="665" cy="295" r="6.5"/>
+    <circle cx="575" cy="350" r="6.5"/>
+  </g>
+  <g class="t t-m" text-anchor="middle">
+    <text x="490" y="135">—</text><text x="575" y="135">—</text>
+    <text x="490" y="245">—</text><text x="665" y="245">—</text>
+    <text x="400" y="300">—</text><text x="490" y="300">—</text><text x="575" y="300">—</text>
+    <text x="400" y="355">—</text><text x="490" y="355">—</text>
+  </g>
+
+  
+  <circle cx="30" cy="408" r="7" style="fill:var(--d-sis)"/><text x="44" y="412" class="t t-s">siempre</text>
+  <circle cx="120" cy="408" r="6.5" style="fill:var(--card);stroke:var(--d-sis);stroke-width:2"/><text x="134" y="412" class="t t-s">a veces (depende del producto o del caso)</text>
+  <text x="430" y="412" class="t t-m">—</text><text x="448" y="412" class="t t-s">no hace falta</text>
+</svg></div><figcaption><b>Qué lleva cada tipo de pedido.</b> Una tabla: las filas son los seis tipos de pedido y las columnas, lo que cada uno necesita. La acción de la TMF622 (agregar, modificar o quitar), si pide factibilidad, si pide crédito, si necesita visita técnica, si toca el contrato y qué le pasa a la factura. Un punto lleno quiere decir «sí, siempre»; uno vacío, «a veces», y un guion, «no hace falta». Se ve de un vistazo que el alta es la fila más llena, que el cambio de plan casi no toca nada fuera de la factura y que la mudanza se parece a un alta del lado de la red y a un cambio del lado del contrato.</figcaption></figure><div class="prose"><p>Elige un tipo de pedido y mira qué pasos aparecen y cuáles desaparecen.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tipos de pedido</h3></div><p class="hint">Elige alta, cambio de plan, servicio adicional, mudanza, suspensión voluntaria o baja. Verás la lista completa de pasos posibles: los que este pedido necesita se encienden con una explicación y los que no, se apagan. Debajo, las líneas que el pedido manda, con su acción, y lo que cambia en la factura.</p><style>
+[id="05-lab-2"] .b5b-pasos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="05-lab-2"] .b5b-pasos li{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:start;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--paper);transition:opacity .25s}
+[id="05-lab-2"] .b5b-pasos li .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 .8rem var(--f-mono);border:2px solid var(--line);color:var(--muted)}
+[id="05-lab-2"] .b5b-pasos li b{font:600 .9rem var(--f-display)}
+[id="05-lab-2"] .b5b-pasos li span.x{font-size:.88rem;color:var(--muted)}
+[id="05-lab-2"] .b5b-pasos li.on{border-color:var(--d-sis);background:var(--card)}
+[id="05-lab-2"] .b5b-pasos li.on .n{background:var(--d-sis);border-color:var(--d-sis);color:var(--card)}
+[id="05-lab-2"] .b5b-pasos li.on.red .n{background:var(--d-oper);border-color:var(--d-oper)}
+[id="05-lab-2"] .b5b-pasos li.off{opacity:.42}
+[id="05-lab-2"] .b5b-pasos li.off b{text-decoration:line-through}
+[id="05-lab-2"] .b5b-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+[id="05-lab-2"] .b5b-tbl td,[id="05-lab-2"] .b5b-tbl th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+[id="05-lab-2"] .b5b-tbl code{font-family:var(--f-mono);font-size:.82rem;color:var(--d-sis);font-weight:700}
+@media (prefers-reduced-motion: reduce){[id="05-lab-2"] .b5b-pasos li{transition:none}}
+</style>
+<div class="btns" role="group" aria-label="Tipo de pedido" id="b5b-tipos">
+  <button type="button" data-t="alta" aria-pressed="true">Alta</button>
+  <button type="button" data-t="cambio" aria-pressed="false">Cambio de plan</button>
+  <button type="button" data-t="adic" aria-pressed="false">Servicio adicional</button>
+  <button type="button" data-t="mud" aria-pressed="false">Mudanza</button>
+  <button type="button" data-t="susp" aria-pressed="false">Suspensión voluntaria</button>
+  <button type="button" data-t="baja" aria-pressed="false">Baja</button>
+</div>
+<p class="hint" id="b5b-quien"></p>
+<ol class="b5b-pasos" id="b5b-lista"></ol>
+<div style="overflow-x:auto"><table class="b5b-tbl" id="b5b-tbl"></table></div>
+<div class="readout texto" id="b5b-out" aria-live="polite"></div></div></section>
+<section><h2>Descomponer: del producto vendido a los servicios que pide</h2><div class="prose"><p>Con el pedido aceptado, el gestor de pedidos tiene que repartir el trabajo. Esa operación se llama <b>descomponer</b> (<i>decompose</i>): partir cada línea del pedido en las piezas que le tocan a cada sistema. Para el pedido de Carmen, el reparto es este:</p><ul><li><b>Al OSS</b>, una <b>orden de servicio</b> (<i>service order</i>), por la <b>TMF641</b> (<i>Service Ordering</i>), con los servicios que la red tiene que entregar: un Internet de 500/250 y una línea de voz. Sin precios, sin promoción, sin permanencia, sin cliente con nombre y apellido: solo qué servicio, en qué dirección y con qué características. El OSS la acepta y le pone su propio número, <code>OS-77120</code>, pero guarda el <code>PC-48213</code> como referencia externa, para que cualquiera pueda ir de un sistema al otro.</li><li><b>A la facturación</b>, los <b>cargos</b> (<i>charges</i>) que nacerán cuando el producto se active: US$45 y US$7 al mes, el descuento del 25 % con fecha de fin, la instalación bonificada y la cuenta <code>CF-48214</code> a la que se cargan, en el ciclo del día 8.</li><li><b>Al inventario de productos</b>, los dos productos de Carmen, en <code>pendingActive</code>, con la permanencia de 12 meses y la ONT en comodato registrada como parte de lo contratado.</li><li><b>Al CRM</b>, la interacción: «compró por la web el martes a las 20:04», visible para cualquier agente.</li></ul></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 560" style="min-width:780px" role="img" aria-label="Descomposición del pedido PC-48213. A la izquierda, sus líneas: Hogar 500 a US$45 por mes, más Voz a US$7, la promoción web de 25 por ciento por tres meses, la instalación de US$40 bonificada, la ONT en comodato y la permanencia de 12 meses. A la derecha, cuatro destinos. El OSS recibe solo dos servicios en la orden OS-77120: Internet 500/250 y la línea de voz. La facturación recibe los cargos mensuales, el descuento con su fecha de fin y la instalación bonificada. El inventario de productos guarda Hogar 500 y Voz pendientes de activar, con la permanencia y la ONT en comodato. El CRM guarda la interacción de la compra. Al pie: el precio, la promoción y la permanencia nunca cruzan al OSS; el puerto, la VLAN y la serie de la ONT nunca vuelven al BSS.">
+  
+  <rect x="20" y="20" width="310" height="440" rx="12" class="d-sis"/>
+  <text x="40" y="48" class="t t-b">Pedido PC-48213</text>
+  <text x="40" y="66" class="t t-s">cliente 48214 · cuenta CF-48214 · web</text>
+  <g class="t">
+    <rect x="36" y="86" width="278" height="46" rx="8" class="caja"/><text x="50" y="106" class="t-b">Hogar 500</text><text x="50" y="123" class="t-s t-m">add · US$45 al mes</text>
+    <rect x="36" y="144" width="278" height="46" rx="8" class="caja"/><text x="50" y="164" class="t-b">+ Voz</text><text x="50" y="181" class="t-s t-m">add · US$7 al mes · depende de la línea 1</text>
+    <rect x="36" y="202" width="278" height="46" rx="8" class="caja"/><text x="50" y="222" class="t-b">Promoción web</text><text x="50" y="239" class="t-s t-m">−25 % durante 3 meses</text>
+    <rect x="36" y="260" width="278" height="46" rx="8" class="caja"/><text x="50" y="280" class="t-b">Instalación</text><text x="50" y="297" class="t-s t-m">US$40, bonificada al 100 %</text>
+    <rect x="36" y="318" width="278" height="46" rx="8" class="caja"/><text x="50" y="338" class="t-b">ONT en comodato</text><text x="50" y="355" class="t-s t-m">US$0 · US$60 si no se devuelve</text>
+    <rect x="36" y="376" width="278" height="46" rx="8" class="caja"/><text x="50" y="396" class="t-b">Permanencia</text><text x="50" y="413" class="t-s t-m">12 meses</text>
+  </g>
+
+  
+  <rect x="620" y="20" width="360" height="110" rx="12" class="d-oper"/>
+  <text x="640" y="46" class="t t-b">OSS · orden OS-77120</text><text x="640" y="64" class="t t-s">TMF641 · solo servicios</text>
+  <text x="640" y="88" class="t t-s">• Internet 500/250 en DIR-ACA-14-214</text>
+  <text x="640" y="108" class="t t-s">• línea de voz (02) 555-0148</text>
+
+  <rect x="620" y="150" width="360" height="120" rx="12" class="d-sis"/>
+  <text x="640" y="176" class="t t-b">Facturación · cuenta CF-48214</text>
+  <text x="640" y="198" class="t t-s">• cargos US$45 + US$7 al mes, ciclo del 8</text>
+  <text x="640" y="218" class="t t-s">• descuento de 25 % con fecha de fin</text>
+  <text x="640" y="238" class="t t-s">• instalación US$40 y bonificación −US$40</text>
+  <text x="640" y="258" class="t t-s t-m">nacen cuando el producto se activa</text>
+
+  <rect x="620" y="290" width="360" height="100" rx="12" class="d-sis"/>
+  <text x="640" y="316" class="t t-b">Inventario de productos · TMF637</text>
+  <text x="640" y="338" class="t t-s">• Hogar 500 y + Voz, pendientes de activar</text>
+  <text x="640" y="358" class="t t-s">• plazo de 12 meses · ONT en comodato</text>
+  <text x="640" y="378" class="t t-s t-m">dura años, después del pedido</text>
+
+  <rect x="620" y="410" width="360" height="50" rx="12" class="d-sis"/>
+  <text x="640" y="432" class="t t-b">CRM</text><text x="640" y="450" class="t t-s">interacción: compra por la web, mar 20:04</text>
+
+  
+  <g class="ln" style="stroke-width:1.6">
+    <path d="M314 109 C 470 109, 470 75, 617 75" style="stroke:var(--d-oper)"/>
+    <path d="M314 167 C 470 167, 470 100, 617 100" style="stroke:var(--d-oper)"/>
+    <path d="M314 112 C 470 112, 470 200, 617 200" style="stroke:var(--d-sis)"/>
+    <path d="M314 170 C 470 170, 470 210, 617 210" style="stroke:var(--d-sis)"/>
+    <path d="M314 225 C 470 225, 470 220, 617 220" style="stroke:var(--d-sis)"/>
+    <path d="M314 283 C 470 283, 470 235, 617 235" style="stroke:var(--d-sis)"/>
+    <path d="M314 115 C 450 115, 480 325, 617 325" style="stroke:var(--d-sis);stroke-dasharray:4 4"/>
+    <path d="M314 173 C 450 173, 480 335, 617 335" style="stroke:var(--d-sis);stroke-dasharray:4 4"/>
+    <path d="M314 341 C 470 341, 470 350, 617 350" style="stroke:var(--d-sis)"/>
+    <path d="M314 399 C 470 399, 470 360, 617 360" style="stroke:var(--d-sis)"/>
+    <path d="M330 440 C 470 440, 470 435, 617 435" style="stroke:var(--d-sis)"/>
+  </g>
+
+  
+  <rect x="20" y="482" width="470" height="62" rx="10" class="caja" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+  <text x="36" y="506" class="t t-s t-b k-warm">Nunca cruza al OSS</text>
+  <text x="36" y="526" class="t t-s">el precio, la promoción, la permanencia, el cliente</text>
+  <rect x="510" y="482" width="470" height="62" rx="10" class="caja" style="stroke:var(--d-oper);stroke-dasharray:5 4"/>
+  <text x="526" y="506" class="t t-s t-b k-oper">Nunca vuelve al BSS</text>
+  <text x="526" y="526" class="t t-s">el puerto, la VLAN, la serie de la ONT (los guarda el OSS)</text>
+</svg></div><figcaption><b>Descomponer el pedido PC-48213.</b> A la izquierda, el pedido con sus líneas, tal como lo armó Carmen: Hogar 500, + Voz, la promoción, la instalación, la ONT en comodato y la permanencia. A la derecha, cuatro destinos: el OSS (en azul) recibe solo dos servicios, Internet 500/250 y la línea de voz, en la orden OS-77120; la facturación recibe los cargos y el descuento con su fecha de fin; el inventario de productos guarda los dos productos con su plazo, y el CRM, la interacción. Las líneas muestran adónde va cada pieza. Lo que nunca cruza al OSS está marcado: el precio, la promoción y la permanencia. Lo que nunca vuelve al BSS, también: el puerto, la VLAN (<i>Virtual LAN</i>, la etiqueta que separa el tráfico de cada servicio) y la serie de la ONT.</figcaption></figure><div class="prose"><p>La regla que ordena el reparto es la misma de todo el curso: <b>el BSS habla de productos y el OSS, de servicios.</b> El BSS no sabe ni debe saber en qué puerto quedó Carmen. Si mañana Fibra Ejemplo cambia de marca de OLT, el pedido que manda la web no cambia en nada; cambia la receta con la que el OSS convierte «Internet 500/250» en configuraciones. El curso OSS sigue ese viaje técnico paso a paso, desde la orden <code>OS-77120</code> hasta el técnico en la casa 214, y el capítulo 38 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/38-el-orquestador.html" target="_blank" rel="noopener">«El orquestador»</a>, lo resume.</p><p>Hay una excepción aparente: la ONT. Carmen no la compra, pero el BSS necesita saber que se la prestaron, porque si se da de baja sin devolverla hay que cobrarle US$60. Lo que el BSS guarda es la obligación («una ONT en comodato»); qué ONT es exactamente, la <code>EJMP0002D214</code>, lo sabe el inventario del OSS, que se lo puede contar al BSS cuando haga falta.</p><p>La vuelta también importa. Mientras el OSS trabaja, le manda al BSS <b>eventos</b> (<i>events</i>), mensajes cortos que dicen «esto cambió»: la orden pasó a en curso, se agendó la instalación, salió el técnico, el servicio está activo. El gestor de pedidos escucha esos eventos y hace tres cosas con cada uno: actualiza el estado del pedido, le avisa a Carmen y, con el último, activa los productos para que empiece el cobro. Si ese último evento se pierde, Carmen navega gratis; si llega sin que la red esté lista, Carmen paga sin navegar. La sección siguiente cuenta cómo se encuentran.</p></div></section>
+<section><h2>Pedidos trabados: rechazos, bandejas manuales y reprocesos</h2><div class="prose"><p>La mayoría de los pedidos pasa de punta a punta sin que nadie los toque. Al porcentaje que lo logra se le llama <b>flujo directo</b> (<i>flow-through</i>), y subirlo es una de las metas de cualquier operador. Los demás se traban de tres maneras.</p><p><b>Rechazos.</b> El pedido no pasa una validación y queda <code>rejected</code> sin haber hecho nada: dirección sin cobertura, documento que no coincide, una promoción que ese cliente ya usó. Un rechazo es barato si se explica bien y caro si no: un vendedor que solo ve «Error 422» vuelve a intentar lo mismo cinco veces, y el cliente se va.</p><p><b>Bandejas manuales.</b> Algunos pedidos no se pueden decidir solos y caen a una <b>bandeja</b> (<i>queue</i>, cola) donde una persona los revisa. Del lado del BSS, las causas típicas son un crédito que quedó en zona gris, un documento ilegible, un descuento que pide aprobación o una dirección que no está en el catálogo de direcciones. Del lado del OSS, la orden de servicio se puede detener (el puerto apartado resultó ocupado en la calle, la ONT no aparece en la OLT) y el pedido comercial pasa a <code>held</code> mientras tanto. En los dos casos la regla es la misma: cada pedido que cae debe llegar con el paso en que se detuvo, el motivo con un código de una lista fija y las acciones posibles.</p><p><b>Reprocesos.</b> Un pedido trabado se puede reintentar, corregir o cancelar. El reintento tiene una trampa: si la web mandó el pedido, se cortó la conexión antes de la respuesta y la web lo vuelve a mandar, el gestor no debe crear dos pedidos ni dos órdenes. Para eso cada envío lleva una referencia única, y un pedido que llega dos veces con la misma referencia devuelve el que ya existe. Lo mismo vale para la orden que el BSS manda al OSS con el <code>PC-48213</code>.</p><p>Hay una cuarta forma, la más peligrosa porque no se ve: el <b>pedido huérfano</b>, que quedó en un estado en un sistema y en otro estado en el otro. El OSS completó la orden, pero el evento nunca llegó y el pedido sigue «en curso» en el BSS: el cliente navega y no se le cobra. O al revés: el pedido se marcó completado a mano para «destrabarlo», pero la red nunca se activó. Ninguno de los dos casos genera una alarma. Se encuentran <b>cruzando listas</b>: los pedidos en curso con más de N días contra el estado de sus órdenes en el OSS, y los productos activos contra los servicios activos en la red. Es la técnica del aseguramiento de ingresos, que el capítulo 11 desarrolla.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región medía cada mes cuántos pedidos de alta seguían abiertos con más de diez días. El número crecía, y la primera reacción fue pedir más técnicos. Cuando alguien abrió la lista, apareció otra cosa: más de la mitad de esos pedidos ya tenían el servicio funcionando. El OSS había completado la orden, pero el evento de cierre fallaba cuando el pedido tenía una línea de voz, por un campo que la integración no sabía leer. Esos clientes navegaban sin factura desde hacía semanas, y algunos ya habían llamado para preguntar por qué no les llegaba. La corrección tuvo tres partes: arreglar el campo, cobrar desde la fecha real de activación (con un aviso y un descuento a los afectados) y agregar un cruce diario entre pedidos abiertos y órdenes completadas.</p></div></section>
+<section><h2>Contrato, permanencia y seguimiento para el cliente</h2><div class="prose"><p>Cuando Carmen aceptó, firmó un <b>contrato</b> (<i>agreement</i>): las condiciones del servicio, el precio, la promoción con su fecha de fin, la permanencia y lo que pasa con la ONT. En la web, «firmar» es marcar una casilla y apretar un botón, y el sistema guarda la versión exacta del contrato que Carmen vio, la fecha y la hora, porque si un día hay un reclamo, esa es la prueba de lo que se acordó.</p><p>La <b>permanencia</b> (<i>minimum term</i>) es el plazo mínimo que el cliente se compromete a quedarse a cambio de un beneficio. En Fibra Ejemplo son 12 meses, y el beneficio es la instalación gratis por la web. Si el cliente se va antes, paga la parte de la instalación que no alcanzó a «devolver»: US$40 × meses que faltan ÷ 12 (al quinto mes, US$40 × 7 ÷ 12 = US$23,33). Carmen se da de baja después del año: su penalidad es cero. El pedido de baja es el que hace esa cuenta, y la hace con el plazo que quedó guardado en el pedido de alta; si el plazo hubiera quedado como un comentario de texto, alguien la haría a mano, y a veces mal.</p><p>En el mismo lugar vive la <b>fecha de fin de la promoción</b>: si se pierde, el 25 % de Carmen sigue para siempre y nadie reclama, una de las fugas de ingresos más comunes del capítulo 11.</p><p>El <b>seguimiento</b> es lo que el cliente ve mientras el pedido avanza. Cada evento del OSS se convierte en un aviso con nombre de negocio. Así le llegaron a Carmen:</p><div class="tbl"><table><thead><tr><th>Cuándo</th><th>Evento</th><th>Lo que recibe Carmen</th></tr></thead><tbody><tr><td>Martes 20:05</td><td>Pedido aceptado</td><td>Correo con el número <code>PC-48213</code>, el resumen del contrato y la promoción</td></tr><tr><td>Martes 20:05</td><td>Instalación agendada</td><td><b>SMS</b> (<i>Short Message Service</i>, mensaje de texto): «Te visitamos el jueves entre las 9 y las 12»</td></tr><tr><td>Jueves 9:50</td><td>Técnico en camino</td><td>SMS con el nombre de Jorge y la hora estimada de llegada</td></tr><tr><td>Jueves 11:05</td><td>Servicio activo</td><td>Correo de bienvenida, con la fecha de su primera factura, el 8 de diciembre</td></tr></tbody></table></div><p>El miércoles, Carmen llamó para confirmar la visita. El agente de atención que la atendió abrió su ficha en el CRM, vio esa misma línea de tiempo y le contestó en diez segundos. Con solo «en proceso» en la pantalla, la llamada habría durado diez minutos y terminado en un reclamo. Los canales por donde llegan esas llamadas los explica el curso <a href="https://aaramirez.github.io/call-center/temario.html" target="_blank" rel="noopener">Cómo funciona un call center</a>.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en ventas, elige la dirección del buscador en lugar de escribirla y revisa la factibilidad antes de prometer una fecha. Si trabajas en atención, pide ver el estado del pedido y sus avisos, no solo «en proceso», y fíjate si el pedido está retenido: es la próxima llamada. Si trabajas en finanzas, el dato que más importa del pedido es la fecha en que el producto pasa a activo, porque desde ahí se cobra; y la lista de pedidos abiertos con el servicio ya funcionando es dinero que se está perdiendo.</p></div><div class="prose"><p>Lo que te llevas de este capítulo: <b>un pedido completo y validado en la venta ahorra visitas fallidas y reclamos semanas después.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre el pedido <code>PC-48213</code> y la orden <code>OS-77120</code>?</summary><p>El pedido comercial es del BSS: lo que Carmen compró, con precio, promoción, permanencia, cliente y cuenta. La orden de servicio es lo que el BSS le pide al OSS: los servicios que la red tiene que entregar (Internet 500/250 y voz), sin precios ni condiciones comerciales.</p></details><details><summary>¿Por qué la factibilidad se pregunta dos veces en la web?</summary><p>Una al escribir la dirección, para mostrar solo los planes posibles, y otra justo antes de confirmar, porque entre las dos otra venta pudo tomar el último puerto libre.</p></details><details><summary>El pedido de Carmen tiene Internet activo y la voz sin terminar. ¿En qué estado queda?</summary><p>En <code>partial</code> (parcial) si termina así, o sigue en curso mientras la voz se resuelve. Lo importante es que el producto de Internet puede pasar a activo y empezar a cobrarse aunque la voz no.</p></details><details><summary>Para el BSS, ¿qué acción lleva una mudanza y qué ve el OSS?</summary><p>Para el BSS es un <code>modify</code> del mismo producto, al que le cambia la dirección. Para el OSS son dos órdenes: un alta en la dirección nueva y una baja en la vieja.</p></details><details><summary>Un cliente con permanencia de 12 meses se va al quinto mes. ¿Cuánto paga por la instalación regalada?</summary><p>US$40 × 7 / 12 = US$23,33, porque le faltaban 7 meses.</p></details><details><summary>¿Qué es un pedido huérfano y cómo se encuentra?</summary><p>Un pedido que quedó en un estado en el BSS y en otro en el OSS (por ejemplo, en curso en el BSS y completado en el OSS). No genera alarmas: se encuentra cruzando las listas de los dos sistemas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un buró de crédito, qué datos guarda de las personas y qué ley lo regula en tu país?<small>Pista: busca «central de riesgo crediticio» y el nombre de tu país.</small></li><li>¿Qué hace válida una firma electrónica simple frente a una firma electrónica avanzada o cualificada?<small>Pista: busca «firma electrónica avanzada» y la ley de tu país.</small></li><li>¿Qué dice la ley de tu país sobre el derecho a arrepentirse de una compra a distancia, y se aplica a un contrato de Internet?<small>Pista: busca «derecho de retracto» o «derecho de desistimiento».</small></li><li>¿Qué significan los códigos HTTP 201, 400, 409 y 422, y cuál conviene devolver cuando un pedido llega dos veces?<small>Pista: busca «códigos de estado HTTP» en la documentación de MDN.</small></li><li>¿Qué es OpenAPI (antes Swagger) y por qué TM Forum publica sus APIs en ese formato?<small>Pista: busca «OpenAPI Specification».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">TMF622 Product Ordering: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF679_ProductOfferingQualification" target="_blank" rel="noopener">TMF679 Product Offering Qualification: especificación en GitHub (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">BSS: del producto a la factura, capítulo 34 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/43-cambio-de-plan.html" target="_blank" rel="noopener">Cambio de plan, capítulo 43 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS: los sistemas que operan la red, el curso que sigue la orden por la red <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ST=[['draft','borrador',20,20],['acknowledged','enviado',160,20],['inProgress','en curso',300,20],['completed','completado',580,20],
+            ['rejected','rechazado',160,90],['pending','pendiente',300,90],['held','retenido',440,90],['cancelled','cancelado',580,90]];
+  const OK=[
+    {h:'mar 20:00',s:'draft',sis:'Web, catálogo y OSS (TMF679 → TMF645)',v:'Dirección DIR-ACA-14-214: hay factibilidad. Planes posibles: Hogar 200, 500 y 1000. Puerto 6 de NAP-ACA-14 apartado por 30 minutos.',c:'Ve los tres planes y elige «Hogar 500 + Voz». El carrito dice: US$52 al mes, US$39 los 3 primeros meses, instalación gratis.',e:'El carrito es todavía un borrador: no compromete a nadie. La factibilidad se preguntó al escribir la dirección, y el OSS apartó un puerto por un rato.'},
+    {h:'mar 20:03',s:'draft',sis:'CRM (crédito y documento)',v:'Documento: válido. Crédito: aprobado sin depósito. Sin deudas anteriores con Fibra Ejemplo.',c:'Llena sus datos y lee el contrato: permanencia de 12 meses y ONT en comodato.',e:'Las validaciones que cuestan dinero (el buró) van después de que el cliente eligió. Las dos dieron «sí».'},
+    {h:'mar 20:04',s:'acknowledged',sis:'Gestor de pedidos (TMF622)',v:'Pedido PC-48213 recibido. Factibilidad confirmada otra vez. Contrato aceptado y guardado con fecha y hora.',c:'Correo: «Recibimos tu pedido PC-48213», con el resumen del contrato y la promoción.',e:'Carmen apretó «Contratar». El gestor volvió a preguntar la factibilidad (el puerto pudo ocuparse) y contestó en menos de un segundo con el número del pedido.'},
+    {h:'mar 20:05',s:'inProgress',sis:'Gestor de pedidos → OSS (TMF641)',v:'En curso. Orden de servicio OS-77120 aceptada por el OSS. Instalación: jueves de 9 a 12.',c:'SMS: «Te visitamos el jueves entre las 9 y las 12».',e:'El pedido se descompuso: al OSS solo viajaron los dos servicios. Desde ahora, el BSS escucha los eventos del OSS.'},
+    {h:'jue 9:50',s:'inProgress',sis:'OSS → gestor de pedidos (evento)',v:'Hito: técnico en camino (Jorge). La orden sigue en curso.',c:'SMS: «Jorge va en camino, llega en unos 30 minutos».',e:'El estado no cambió, pero el hito sí. Los hitos son lo que le importa al cliente; los estados, a los sistemas.'},
+    {h:'jue 11:05',s:'completed',sis:'Gestor de pedidos → inventario de productos y facturación',v:'Completado. Productos Hogar 500 y + Voz: activos. Cobro desde jue 11:05, cuenta CF-48214, ciclo del 8.',c:'Correo de bienvenida: «Ya navegas a 500 megas. Tu primera factura llega el 8 de diciembre».',e:'El evento «servicio activo» cerró la orden del OSS. El gestor cerró el pedido, activó los productos y la facturación empezó a contar desde la hora real de activación.'}
+  ];
+  const ESC={
+    ok:OK,
+    fact:[OK[0],OK[1],
+      {h:'mar 20:04',s:'rejected',sis:'Gestor de pedidos y OSS',v:'Rechazado. Motivo SIN-FACTIBILIDAD: el apartado del puerto no alcanzó a confirmarse y otra venta tomó el último puerto libre de NAP-ACA-14. No se creó la orden ni se cobró nada. Acción sugerida: lista de espera.',c:'«No pudimos confirmar tu pedido: en este momento no quedan conexiones libres en tu cuadra. No se te cobró nada. ¿Te avisamos cuando haya lugar?»',e:'La segunda consulta de factibilidad atajó el problema antes de comprometer una visita. Un rechazo es barato si dice el motivo y qué hacer; un «Error 422» haría que el vendedor reintente cinco veces.'},
+      {h:'mar 20:06',s:'rejected',sis:'CRM (prospecto)',v:'Carmen queda como prospecto en lista de espera de la manzana 14. Cuando el OSS agregue capacidad, el CRM la avisa y el vendedor la llama.',c:'Correo: «Te avisaremos apenas haya lugar en tu cuadra».',e:'El rechazo no perdió a la clienta: la convirtió en un prospecto con dirección conocida. Esa lista le dice al área de red dónde conviene ampliar.'}],
+    ont:[OK[0],OK[1],OK[2],OK[3],OK[4],
+      {h:'jue 10:50',s:'held',sis:'OSS (bandeja de excepciones, fallout) → gestor de pedidos',v:'Retenido. La OLT no encuentra la ONT con la serie cargada: el técnico tecleó dos dígitos invertidos. La orden está en la bandeja de excepciones (fallout) del OSS.',c:'Nada: ve a Jorge trabajando. Si llamara, el agente vería «retenido: falta confirmar el equipo» y no «en proceso».',e:'Un problema técnico se ve en el BSS como un pedido retenido. No se cobra nada mientras tanto, porque el producto sigue pendiente de activar.'},
+      {h:'jue 11:00',s:'inProgress',sis:'OSS',v:'En curso otra vez. Jorge escaneó el código de barras de la ONT y la orden siguió sola.',c:'Nada todavía.',e:'La causa se registra con su código. Si se repite mucho, la solución no es más gente en la bandeja sino leer el código de barras con la cámara.'},
+      {h:'jue 11:30',s:'completed',sis:'Gestor de pedidos → inventario de productos y facturación',v:'Completado. Productos activos. Cobro desde jue 11:30: la media hora retenida no se cobra.',c:'Correo de bienvenida, con media hora de atraso.',e:'El cobro empieza cuando el producto se activa, no cuando se firmó ni cuando llegó el técnico.'}],
+    cred:[OK[0],
+      {h:'mar 20:03',s:'draft',sis:'CRM (crédito y documento)',v:'Documento: válido. Crédito: zona gris. La regla ofrece dos caminos: postpago con depósito de US$60 o «Prepago 200».',c:'«Para completar tu pedido elige: un depósito en garantía de US$60, que se devuelve con los pagos al día, o nuestro plan prepago».',e:'Un «no» seco pierde la venta. Una respuesta con alternativas la mantiene: el riesgo del operador baja con el depósito o con el prepago (capítulo 8).'},
+      {h:'mar 20:05',s:'acknowledged',sis:'Gestor de pedidos (TMF622)',v:'Pedido PC-48213 recibido con una línea más: depósito en garantía de US$60.',c:'Correo con el pedido y el enlace para pagar el depósito.',e:'El depósito es parte del pedido, no un acuerdo de palabra: el día de la baja hay que devolverlo o aplicarlo a la deuda.'},
+      {h:'mar 20:05',s:'pending',sis:'Gestor de pedidos',v:'Pendiente: espera el pago del depósito. No se manda la orden al OSS ni se agenda la visita.',c:'Recordatorio: «Paga el depósito para agendar tu instalación».',e:'Pendiente quiere decir «espera algo del cliente». El reloj del tiempo de instalación se detiene mientras tanto.'},
+      {h:'mar 20:20',s:'inProgress',sis:'Pagos → gestor de pedidos → OSS',v:'Depósito pagado. En curso: orden OS-77120 aceptada, instalación el jueves de 9 a 12.',c:'SMS con la cita.',e:'El evento del pago destrabó el pedido. Desde aquí sigue igual que el camino feliz.'},
+      OK[5]]
+  };
+  let esc='ok',i=0;
+  function dibuja(){
+    const pasos=ESC[esc],p=pasos[i];
+    const vis=new Set(pasos.slice(0,i+1).map(x=>x.s));
+    let h='<line x1="140" y1="45" x2="160" y2="45" class="b5a-ln"/><line x1="280" y1="45" x2="300" y2="45" class="b5a-ln"/><line x1="420" y1="45" x2="580" y2="45" class="b5a-ln"/>'+
+      '<line x1="220" y1="65" x2="220" y2="90" class="b5a-ln"/><line x1="350" y1="65" x2="350" y2="90" class="b5a-ln"/><line x1="400" y1="65" x2="490" y2="90" class="b5a-ln"/>';
+    ST.forEach(([c,n,x,y])=>{
+      const cls='b5a-st'+(c===p.s?' on'+(c==='completed'?' bien':(c==='rejected'||c==='cancelled')?' mal':''):vis.has(c)?' vis':'');
+      h+='<g class="'+cls+'"><rect x="'+x+'" y="'+y+'" width="120" height="48" rx="9"/><text x="'+(x+60)+'" y="'+(y+21)+'" text-anchor="middle">'+n+'</text><text class="c" x="'+(x+60)+'" y="'+(y+38)+'" text-anchor="middle">'+c+'</text></g>';
+    });
+    h+='<text x="20" y="164" style="fill:var(--muted);font-size:12px">Paso '+(i+1)+' de '+pasos.length+' · '+p.h+' · actúa: '+p.sis+'</text>';
+    $('#b5a-svg').innerHTML=h;
+    $('#b5a-v').innerHTML=p.v.replace(/(PC-48213|OS-77120|SIN-FACTIBILIDAD|CF-48214|DIR-ACA-14-214|NAP-ACA-14)/g,'<span class="b5a-cod">$1</span>');
+    $('#b5a-c').textContent=p.c;
+    const fin=i===pasos.length-1;
+    $('#b5a-out').innerHTML='<span class="big">'+p.h+' · estado: '+p.s+'</span><span>'+p.e+'</span>'+(fin?'<span class="'+(p.s==='completed'?'ok':'warn')+'">Fin del escenario. '+(p.s==='completed'?'El pedido terminó completado.':'El pedido terminó sin orden en la red.')+' Prueba otro escenario.</span>':'');
+    $('#b5a-ant').disabled=i===0;$('#b5a-sig').disabled=fin;
+  }
+  $('#b5a-sig').addEventListener('click',()=>{if(i<ESC[esc].length-1){i++;dibuja();}});
+  $('#b5a-ant').addEventListener('click',()=>{if(i>0){i--;dibuja();}});
+  $('#b5a-rei').addEventListener('click',()=>{i=0;dibuja();});
+  $('#b5a-esc').addEventListener('change',e=>{esc=e.target.value;i=0;dibuja();});
+  dibuja();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const P=[
+    ['Identificar al cliente y su cuenta','',0],
+    ['Factibilidad en la dirección','',0],
+    ['Crédito y documentos','',0],
+    ['Contrato o anexo aceptado','',0],
+    ['Orden de servicio al OSS','',1],
+    ['Visita técnica','',1],
+    ['Cambio en la red sin visita','',1],
+    ['Recuperar la ONT','',1],
+    ['Calcular la penalidad por permanencia','',0],
+    ['Ajuste en la facturación','',0]
+  ];
+  // por tipo: quién, y por paso: [encendido, explicación]
+  const T={
+    alta:{q:'Carmen, casa 214 de Las Acacias: «Hogar 500 + Voz» por la web.',
+      p:[[1,'Cliente nuevo: el CRM crea el cliente 48214 y la cuenta CF-48214.'],[1,'Hay que saber si hay puerto libre en la NAP-ACA-14.'],[1,'Es la primera vez que se le presta un mes de servicio y un equipo.'],[1,'Contrato nuevo con permanencia de 12 meses.'],[1,'OS-77120 con dos servicios, acción add.'],[1,'Hay que tender la acometida e instalar la ONT.'],[0,'No alcanza con la red: hace falta ir a la casa.'],[0,'Todavía no hay nada que recuperar.'],[0,'La permanencia recién empieza.'],[1,'Nacen los cargos: US$45 + US$7 al mes, −25 % por 3 meses, instalación bonificada.']],
+      it:[['Hogar 500','add'],['+ Voz','add'],['Promoción web','add'],['Instalación','add']],
+      f:'Empieza el cobro desde la activación (jueves 11:05). La primera factura, el 8 de diciembre, prorratea los días del 5 al 7 (capítulo 7).'},
+    cambio:{q:'Elena Paredes, casa 14 de Los Sauces: de «Hogar 200» a «Hogar 500», el viernes 15 de noviembre a las 20:30.',
+      p:[[1,'Clienta existente: cliente 48211, cuenta CF-48211, ciclo del 1.'],[0,'Su puerto ya aguanta 500 megas; si pidiera 1.000, a veces sí habría que preguntar.'],[0,'Ya es clienta y sube de plan: no hay riesgo nuevo que evaluar.'],[0,'En Fibra Ejemplo, subir de plan no renueva la permanencia; hay operadores que sí lo hacen.'],[1,'Orden OS-80455 con acción modify: velocidad 500/250.'],[0,'No cambia nada físico.'],[1,'El OSS manda al BNG un CoA para pasar de PLAN-200 a PLAN-500. El de Elena falla, como en el curso Automatizar el BNG, y se resuelve cortando la sesión, que vuelve con el plan nuevo.'],[0,'Se queda con su ONT.'],[0,'No se va: no hay penalidad.'],[1,'Prorrateo: devuelve los días de Hogar 200 y cobra los de Hogar 500 desde el 15.']],
+      it:[['Hogar 200 → Hogar 500','modify']],
+      f:'La factura del 1 de diciembre devuelve 16 de 30 días de Hogar 200 (−US$16,00) y cobra 16 de Hogar 500 (US$24,00): un ajuste de US$8,00, más diciembre por adelantado, US$45,00. Total: US$53,00 (capítulo 7).'},
+    adic:{q:'Si Carmen sumara una IP fija (US$10 al mes) a su Hogar 500.',
+      p:[[1,'Clienta existente, misma cuenta.'],[1,'Hay que saber si quedan direcciones IP fijas libres en su zona.'],[0,'Un cargo de US$10 no suele pedir crédito nuevo; un equipo caro, sí.'],[1,'Un anexo al contrato con el precio de la IP fija.'],[1,'Orden con un servicio nuevo (add); el Internet queda igual (noChange).'],[0,'Una IP fija no necesita visita; un decodificador de TV, a veces sí.'],[1,'El OSS asigna la dirección y el BNG se la da en la próxima sesión.'],[0,'Nada que recuperar.'],[0,'No se va.'],[1,'Un cargo nuevo de US$10 al mes, prorrateado desde el día en que se activa.']],
+      it:[['Hogar 500','noChange'],['IP fija','add']],
+      f:'Aparece una línea nueva, prorrateada el primer mes. El resto de la factura no cambia.'},
+    mud:{q:'Carmen, un año después: de Las Acacias (OLT-NORTE-1) a Los Pinos (OLT-SUR-1), con su mismo número.',
+      p:[[1,'Misma clienta y misma cuenta: solo cambia la dirección del servicio.'],[1,'Hay que saber si hay puerto en Los Pinos antes de prometer la fecha.'],[0,'No hay crédito nuevo: es la misma clienta.'],[0,'No hay contrato nuevo; su permanencia ya se cumplió.'],[1,'Para el BSS, modify con dirección nueva; el OSS lo convierte en un alta en Los Pinos y una baja en Las Acacias.'],[1,'Hay que instalar en la casa nueva.'],[1,'La parte de Las Acacias se apaga y se libera sin ir a la casa vieja.'],[1,'La ONT vieja se recupera o se lleva a la casa nueva.'],[0,'Ya cumplió los 12 meses: penalidad cero.'],[1,'Cargo por traslado, si el operador lo cobra; el precio del plan no cambia.']],
+      it:[['Hogar 500 (dirección nueva)','modify'],['+ Voz (mismo número)','modify']],
+      f:'El plan sigue igual. Si hay cargo por traslado, es un cargo único en la próxima factura.'},
+    susp:{q:'Un cliente que se va tres meses fuera del país y pide no pagar mientras tanto.',
+      p:[[1,'Cliente existente.'],[0,'No cambia de dirección.'],[0,'No hay riesgo nuevo.'],[1,'A veces se firma un anexo con las fechas y el cargo reducido.'],[1,'Orden con modify: el servicio pasa a suspendido, pero conserva sus recursos.'],[0,'Nada físico.'],[1,'La red bloquea la navegación sin liberar el puerto ni la ONT.'],[0,'La ONT se queda en la casa.'],[0,'No es una baja.'],[1,'Cargo reducido o en cero durante la suspensión, con fecha de fin.']],
+      it:[['Producto','modify → suspended']],
+      f:'Mientras dura, el cargo baja o desaparece. No es la suspensión por falta de pago: esa la decide la cobranza (capítulo 10).'},
+    baja:{q:'Carmen, tiempo después de la mudanza, se da de baja.',
+      p:[[1,'Hay que confirmar quién pide la baja: solo el titular puede.'],[0,'No hay nada que instalar.'],[0,'No hay nada que prestar.'],[1,'Se cierra el contrato: se revisa la permanencia y el comodato.'],[1,'Orden con delete: el OSS desactiva y libera todo.'],[0,'A veces hace falta ir a buscar la ONT; si Carmen la devuelve en una tienda, no.'],[1,'La red apaga el servicio en la fecha que diga el BSS.'],[1,'La ONT tiene que volver; si no vuelve, US$60.'],[1,'Carmen cumplió los 12 meses: penalidad cero. Al quinto mes habría pagado US$23,33.'],[1,'Factura final prorrateada hasta el día de la baja, y devolución de lo cobrado por adelantado.']],
+      it:[['Hogar 500','delete'],['+ Voz','delete']],
+      f:'Factura final prorrateada. Se suma US$60 solo si la ONT no vuelve, y la penalidad solo si faltaban meses de permanencia.'}
+  };
+  let t='alta';
+  function dibuja(){
+    const d=T[t];
+    $('#b5b-quien').textContent=d.q;
+    let h='',n=0;
+    P.forEach((p,k)=>{const [on,x]=d.p[k];if(on)n++;
+      h+='<li class="'+(on?'on':'off')+(p[2]?' red':'')+'"><span class="n">'+(k+1)+'</span><b>'+p[0]+(p[2]?' · OSS':'')+'</b><span class="x">'+x+'</span></li>';});
+    $('#b5b-lista').innerHTML=h;
+    $('#b5b-tbl').innerHTML='<tr><th>Línea del pedido</th><th>Acción (TMF622)</th></tr>'+d.it.map(r=>'<tr><td>'+r[0]+'</td><td><code>'+r[1]+'</code></td></tr>').join('');
+    const visita=d.p[5][0], red=d.p[4][0];
+    $('#b5b-out').innerHTML='<span class="big">'+n+' de 10 pasos'+(visita?' · con visita técnica':' · sin visita')+'</span><span>En la factura: '+d.f+'</span>'+
+      (red?'<span>El OSS recibe una orden de servicio; el precio y las condiciones se quedan en el BSS.</span>':'');
+  }
+  document.querySelectorAll('#b5b-tipos button').forEach(b=>b.addEventListener('click',()=>{
+    t=b.dataset.t;document.querySelectorAll('#b5b-tipos button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));dibuja();}));
+  dibuja();
+})();
+</script>
+</body>
+</html>

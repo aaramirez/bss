@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Migrar el BSS · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="migrar-el-bss">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 13</span><h1>Migrar el BSS sin dejar de facturar</h1><p class="lede">Cambiar el sistema que factura es como cambiar el motor de un avión en pleno vuelo: cien mil clientes siguen recibiendo su factura y pagando mientras tanto. Este capítulo sigue una migración de punta a punta: por qué se hace, cómo se elige la estrategia, cómo se mueven los datos, cómo se compara factura por factura y qué pasa el fin de semana del cambio.</p></header>
+<section><div class="prose"><p>Imagina que Fibra Ejemplo decide cambiar su sistema de facturación y cobranza. Es la plataforma que compró cuando tenía cinco mil clientes y que lo acompañó hasta los cien mil. Ya no da más: cada promoción nueva necesita un desarrollo del proveedor, los reportes se arman a mano y el ciclo del 8 tarda toda la madrugada en correr.</p><p>El proyecto tiene una sola condición, y es durísima: <b>nadie tiene que notarlo</b>. El 8 de cada mes, Carmen tiene que recibir su factura con el mismo total que habría recibido con el sistema viejo, y el 1, Elena y Marcos, las suyas. Los pagos que entran por los agentes el fin de semana del cambio tienen que aplicarse. Los clientes suspendidos que pagan tienen que reconectarse. Y si algo sale mal, tiene que haber forma de volver atrás.</p><p>Este capítulo sigue esa migración imaginaria de punta a punta. Es el último del curso, y no es casualidad: para migrar un <b>BSS</b> (<i>Business Support Systems</i>, los sistemas del negocio) hay que entender todas las piezas anteriores, porque todas se mueven a la vez.</p></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="El camino de una migración en ocho etapas, de izquierda a derecha: decidir, limpiar los datos, construir y mapear, ensayar la migración, correr en paralelo, el fin de semana del cambio, el hipercuidado y apagar el sistema viejo. Debajo de cada etapa, su duración típica en un operador mediano y el capítulo del curso que pone a prueba. Arriba, dos barras: el sistema viejo factura hasta el cambio y sigue encendido hasta el apagado; el nuevo factura en la sombra durante el paralelo y de verdad desde el cambio. Están resaltadas las etapas de datos, paralelo, cambio e hipercuidado, que trata este capítulo.">
+  <defs>
+    <marker id="b131-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  
+  <text x="20" y="34" class="t t-s t-b">Sistema viejo</text>
+  <rect x="130" y="20" width="600" height="20" rx="4" class="caja" style="fill:var(--grid)"/>
+  <text x="140" y="35" class="t t-s">factura de verdad</text>
+  <rect x="730" y="20" width="110" height="20" rx="4" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="738" y="35" class="t t-s t-m">en espera</text>
+  <text x="20" y="70" class="t t-s t-b">Sistema nuevo</text>
+  <rect x="490" y="56" width="128" height="20" rx="4" class="d-sis" style="stroke-dasharray:4 3"/>
+  <text x="498" y="71" class="t t-s">en la sombra</text>
+  <rect x="618" y="56" width="322" height="20" rx="4" class="d-sis" style="stroke-width:2"/>
+  <text x="630" y="71" class="t t-s t-b k-sis">factura de verdad</text>
+  <line x1="618" y1="12" x2="618" y2="96" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 3"/>
+  <text x="624" y="96" class="t t-xs t-b" style="fill:var(--warm)">EL CAMBIO</text>
+
+  
+  <line x1="20" y1="150" x2="940" y2="150" class="ln" style="stroke-width:2" marker-end="url(#b131-fl)"/>
+  <g class="t t-s" text-anchor="middle">
+    <rect x="20" y="118" width="104" height="64" rx="9" class="caja"/><text x="72" y="146" class="t-b">Decidir</text><text x="72" y="164">estrategia</text>
+    <rect x="134" y="118" width="104" height="64" rx="9" class="d-sis" style="stroke-width:2"/><text x="186" y="146" class="t-b">Limpiar</text><text x="186" y="164">los datos</text>
+    <rect x="248" y="118" width="104" height="64" rx="9" class="d-sis" style="stroke-width:2"/><text x="300" y="146" class="t-b">Construir</text><text x="300" y="164">y mapear</text>
+    <rect x="362" y="118" width="104" height="64" rx="9" class="d-sis" style="stroke-width:2"/><text x="414" y="146" class="t-b">Ensayar</text><text x="414" y="164">la migración</text>
+    <rect x="476" y="118" width="128" height="64" rx="9" class="d-sis" style="stroke-width:2"/><text x="540" y="146" class="t-b">Paralelo</text><text x="540" y="164">factura por factura</text>
+    <rect x="614" y="118" width="104" height="64" rx="9" class="d-sis" style="stroke-width:3;stroke:var(--warm)"/><text x="666" y="146" class="t-b">Fin de semana</text><text x="666" y="164">del cambio</text>
+    <rect x="728" y="118" width="104" height="64" rx="9" class="d-sis" style="stroke-width:2"/><text x="780" y="146" class="t-b">Hipercuidado</text><text x="780" y="164">2 o 3 ciclos</text>
+    <rect x="842" y="118" width="98" height="64" rx="9" class="caja"/><text x="891" y="146" class="t-b">Apagar</text><text x="891" y="164">el viejo</text>
+  </g>
+
+  
+  <text x="20" y="214" class="t t-xs t-b t-m">DURACIÓN TÍPICA (OPERADOR MEDIANO)</text>
+  <g class="t t-s" text-anchor="middle">
+    <text x="72" y="238">1 a 3 meses</text><text x="186" y="238">meses, antes</text><text x="300" y="238">6 a 12 meses</text><text x="414" y="238">3 o más</text><text x="540" y="238">1 o 2 ciclos</text><text x="666" y="238">48 horas</text><text x="780" y="238">2 a 3 meses</text><text x="891" y="238">al final</text>
+  </g>
+  <text x="20" y="282" class="t t-xs t-b t-m">QUÉ SE PONE A PRUEBA</text>
+  <g class="t t-s" text-anchor="middle">
+    <text x="72" y="306">arquitectura</text><text x="72" y="322" class="t-m">cap. 12</text>
+    <text x="186" y="306">el CRM</text><text x="186" y="322" class="t-m">cap. 3</text>
+    <text x="300" y="306">el catálogo</text><text x="300" y="322" class="t-m">cap. 4</text>
+    <text x="414" y="306">saldos y deuda</text><text x="414" y="322" class="t-m">cap. 9 y 10</text>
+    <text x="540" y="306">la facturación</text><text x="540" y="322" class="t-m">cap. 6 a 8</text>
+    <text x="666" y="306">pagos y pedidos</text><text x="666" y="322" class="t-m">cap. 5 y 9</text>
+    <text x="780" y="306">cobranza y fugas</text><text x="780" y="322" class="t-m">cap. 10 y 11</text>
+    <text x="891" y="306">el archivo</text><text x="891" y="322" class="t-m">legal</text>
+  </g>
+  <rect x="134" y="350" width="22" height="14" rx="3" class="d-sis" style="stroke-width:2"/>
+  <text x="164" y="362" class="t t-s t-m">Etapas que trata este capítulo. Recuadro naranja: el cambio, que dura poco y depende de todo lo anterior.</text>
+  <text x="480" y="400" text-anchor="middle" class="t t-s t-m">Las duraciones son orientativas: cambian mucho con el tamaño del operador y la calidad de sus datos.</text>
+</svg></div><figcaption><b>El camino de una migración.</b> Una línea de tiempo de izquierda a derecha con ocho etapas: decidir, limpiar los datos, construir y mapear, ensayar la migración, correr en paralelo, el fin de semana del cambio, el hipercuidado y apagar el sistema viejo. Debajo de cada etapa, cuánto suele durar en un operador mediano y qué capítulo de este curso se pone a prueba. Arriba, dos barras: el sistema viejo, que factura hasta el día del cambio y sigue encendido un tiempo más por si hay que volver; y el nuevo, que primero factura «en la sombra» y después de verdad. Las etapas que trata este capítulo están resaltadas.</figcaption></figure></section>
+<section><h2>Por qué se migra y por qué tantos proyectos fracasan</h2><div class="prose"><p>Nadie migra un BSS por gusto. Es caro, largo y arriesgado, y el mejor resultado posible es que los clientes no se den cuenta. Las razones que empujan a hacerlo son pocas y se repiten:</p><ul><li><b>El proveedor deja de dar soporte</b> (<i>end of support</i>, fin del soporte): la versión instalada ya no recibe correcciones ni parches de seguridad, y la nueva es, en la práctica, otro producto.</li><li><b>El negocio pide lo que el sistema no puede</b>: promociones más finas, paquetes convergentes, prepago y postpago en la misma cuenta, ventas a empresas. El capítulo 4 lo llamó <b>tiempo de lanzamiento</b> (<i>time to market</i>): si un plan nuevo tarda seis meses, el sistema está frenando al negocio.</li><li><b>El costo</b>: licencias que suben, servidores viejos, un equipo entero dedicado a mantener integraciones frágiles.</li><li><b>El crecimiento</b>: el ciclo ya no termina en la noche, la plataforma no escala o el operador compró a otro y ahora tiene dos BSS que hacer uno.</li></ul><p>El problema es que las migraciones de BSS tienen fama de salir mal, y la fama es merecida: muchas se atrasan, cuestan bastante más de lo previsto o terminan con semanas de facturas erradas. Las causas también se repiten:</p><ul><li><b>Los datos están peor de lo que todos creían.</b> Clientes duplicados, direcciones incompletas, cuentas sin titular, saldos que nadie sabe explicar. Se descubre tarde, cuando hay que cargarlos.</li><li><b>El alcance crece.</b> Cada área aprovecha el proyecto para pedir su mejora, y el sistema nuevo termina con tantas personalizaciones que se parece al viejo, pero más caro.</li><li><b>Se copia el sistema viejo en vez del negocio.</b> Se reproducen reglas que nadie entiende («siempre fue así»), incluidos los errores, en lugar de preguntar qué debería pasar.</li><li><b>Se prueba poco y tarde.</b> La primera vez que se ve una factura completa del sistema nuevo es semanas antes del cambio.</li><li><b>No hay paralelo ni vuelta atrás.</b> Se apaga el viejo un viernes y se cruza los dedos.</li><li><b>Se olvida a las personas.</b> Los agentes de atención, los analistas de cobranza y los cajeros aprenden el sistema nuevo el lunes del cambio, con los clientes en la línea.</li></ul><p>Casi todo lo que sigue en este capítulo es una forma de atacar una de estas causas.</p></div></section>
+<section><h2>Estrategias: todo de una vez, por segmentos o en convivencia</h2><div class="prose"><p>La primera decisión grande es <b>cómo</b> pasan los clientes del sistema viejo al nuevo. Hay tres estrategias, y cada una cambia el plazo, el costo y lo que pasa si algo sale mal. Valen para cualquier sistema, y el curso Arquitectura de sistemas de un telco las trata en general en su capítulo <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/19-migrar-sin-dejar-de-operar.html" target="_blank" rel="noopener">«Cambiar un sistema sin apagar el operador»</a>; aquí interesa lo que cambia cuando el sistema es el que factura.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en mudar una biblioteca a un edificio nuevo. Puedes cerrar un fin de semana, llevar todos los libros de una vez y abrir el lunes en el edificio nuevo. Puedes mudarla por pisos: este mes los de historia, el próximo los de ciencia, con una parte en cada edificio mientras dura. O puedes abrir el edificio nuevo para los libros que van llegando, dejar los viejos donde están y mudarlos de a poco, a medida que alguien los pide.</p></div><div class="prose"><p><b>Todo de una vez</b> (<i>big bang</i>). Un fin de semana se migran todos los clientes, el lunes todo el operador trabaja en el sistema nuevo y el viejo queda apagado. Es la estrategia más corta y la más barata, porque nunca hay que mantener dos sistemas al mismo tiempo ni integrarlos entre sí. Su riesgo es el peor caso: si algo sale mal, sale mal para los cien mil clientes a la vez. Funciona bien en operadores chicos, con datos limpios y un ensayo completo que salió bien.</p><p><b>Por segmentos u olas</b> (<i>phased migration</i>). Los clientes se pasan por grupos. En facturación hay un segmento natural: <b>el ciclo</b>. Fibra Ejemplo tiene cuatro ciclos de unos 25.000 clientes cada uno (días 1, 8, 15 y 22), así que puede migrar primero el ciclo del 22, mirar cómo salen sus facturas, corregir y seguir con el del 15, y así. Si algo falla, falla para un cuarto de los clientes, y lo que se aprende en la primera ola mejora las siguientes. El precio es que durante unos meses conviven los dos sistemas: los reportes de finanzas tienen que juntar los dos, la cobranza mira dos pantallas y las integraciones con la red, la pasarela y el <b>ERP</b> (<i>Enterprise Resource Planning</i>, el sistema de contabilidad y finanzas) tienen que saber a qué sistema preguntar por cada cliente.</p><p><b>Convivencia</b> (<i>coexistence</i>). Los clientes nuevos y los que cambian de plan entran directamente al sistema nuevo; los demás se quedan en el viejo y migran de a poco, a veces ofreciéndoles un plan nuevo para que el cambio tenga sentido para ellos. En el software a este patrón se le dice de la <b>higuera estranguladora</b> (<i>strangler fig</i>): el sistema nuevo crece alrededor del viejo hasta que el viejo ya no hace nada y se apaga. La pieza que lo hace posible, una fachada que desvía cada flujo al sistema que corresponde, está explicada en ese capítulo 19 de Arquitectura, con su propio laboratorio. Es la estrategia de menor riesgo por cliente, pero la más larga y la más cara: los dos sistemas conviven durante uno o dos años, y los últimos clientes, los de planes viejos que nadie quiere tocar, suelen ser los más difíciles de mover.</p></div><figure class="fig fig-comparacion" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:760px" role="img" aria-label="Tres estrategias de migración comparadas mes a mes. En cada fila, la proporción de clientes que factura el sistema viejo en gris y el nuevo en color tierra, a lo largo de 18 meses desde el primer cliente migrado. Todo de una vez: un solo salto al cien por ciento el primer fin de semana; peor caso, los 100.000 clientes. Por olas: cuatro escalones de un cuarto, uno por ciclo de facturación (22, 15, 8 y 1), con un mes entre cada uno; peor caso, unos 25.000 clientes. Convivencia: una rampa larga de un año y medio, porque los clientes nuevos entran al sistema nuevo y los viejos migran de a poco; peor caso, unos pocos miles.">
+  
+  <g class="t t-s t-m" text-anchor="middle">
+    <text x="190" y="372">0</text><text x="290" y="372">3</text><text x="390" y="372">6</text><text x="490" y="372">9</text><text x="590" y="372">12</text><text x="690" y="372">15</text><text x="790" y="372">18</text>
+  </g>
+  <text x="490" y="394" text-anchor="middle" class="t t-s t-m">meses desde el primer cliente migrado</text>
+  <text x="850" y="28" class="t t-xs t-b t-m">PEOR CASO</text>
+
+  
+  <text x="20" y="74" class="t t-b">Todo de una vez</text>
+  <text x="20" y="92" class="t t-s t-m">big bang</text>
+  <rect x="190" y="46" width="600" height="70" class="caja" style="fill:var(--grid)"/>
+  <rect x="192" y="46" width="598" height="70" class="d-sis" style="stroke-width:0"/>
+  <line x1="190" y1="40" x2="190" y2="122" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="200" y="86" class="t t-s k-sis t-b">100 % en un fin de semana</text>
+  <text x="850" y="76" class="t t-b">100.000</text><text x="850" y="94" class="t t-s t-m">clientes</text>
+
+  
+  <text x="20" y="184" class="t t-b">Por olas</text>
+  <text x="20" y="202" class="t t-s t-m">un ciclo por mes</text>
+  <rect x="190" y="156" width="600" height="70" class="caja" style="fill:var(--grid)"/>
+  <path d="M190 226 V208.5 H223 V191 H256 V173.5 H289 V156 H790 V226 Z" class="d-sis" style="stroke-width:0"/>
+  <g class="t t-xs t-b t-m">
+    <text x="194" y="246">22</text><text x="227" y="246">15</text><text x="260" y="246">8</text><text x="293" y="246">1</text>
+  </g>
+  <text x="330" y="196" class="t t-s k-sis t-b">cuatro escalones de unos 25.000 clientes</text>
+  <text x="850" y="186" class="t t-b">25.000</text><text x="850" y="204" class="t t-s t-m">un ciclo</text>
+
+  
+  <text x="20" y="294" class="t t-b">Convivencia</text>
+  <text x="20" y="312" class="t t-s t-m">higuera estranguladora</text>
+  <rect x="190" y="266" width="600" height="70" class="caja" style="fill:var(--grid)"/>
+  <path d="M190 336 L290 326 L390 314 L490 300 L590 288 L690 272 L790 266 V336 Z" class="d-sis" style="stroke-width:0"/>
+  <text x="200" y="292" class="t t-s">clientes nuevos y cambios de plan entran al nuevo;</text>
+  <text x="200" y="308" class="t t-s">los demás migran de a poco</text>
+  <text x="850" y="296" class="t t-b">unos miles</text><text x="850" y="314" class="t t-s t-m">los del mes</text>
+
+  
+  <rect x="190" y="12" width="14" height="14" rx="2" class="caja" style="fill:var(--grid)"/><text x="210" y="24" class="t t-s">factura el sistema viejo</text>
+  <rect x="380" y="12" width="14" height="14" rx="2" class="d-sis"/><text x="400" y="24" class="t t-s">factura el sistema nuevo</text>
+</svg></div><figcaption><b>Tres estrategias, mes a mes.</b> Tres filas, una por estrategia, con el mismo eje de tiempo en meses. En cada fila, una barra apilada muestra cuántos clientes factura cada sistema: en gris el viejo, en color tierra el nuevo. Todo de una vez: un solo salto, de gris a tierra, en un fin de semana. Por olas: cuatro escalones, uno por ciclo (22, 15, 8 y 1), con un mes entre cada uno. Convivencia: una rampa larga, porque los clientes nuevos entran al sistema nuevo y los viejos migran de a poco durante un año y medio. A la derecha de cada fila, el peor caso: cuántos clientes se ven afectados si la carga falla.</figcaption></figure><div class="prose"><p>No hay una estrategia correcta en abstracto. Depende del tamaño del operador, de qué tan limpios estén sus datos y de cuánto riesgo está dispuesto a aceptar. Pruébalo.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige la estrategia</h3></div><p class="hint">Mueve el tamaño del operador, la calidad de sus datos y el riesgo que acepta la dirección, y elige una de las tres estrategias. Mira el plazo, el costo relativo y el peor caso de cada una, y la recomendación que sale de la combinación.</p><style>
+[id="13-lab-1"] .b13a-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0}
+[id="13-lab-1"] .b13a-fila>span{font:600 .82rem var(--f-display);color:var(--muted);min-width:9em}
+[id="13-lab-1"] .b13a-svg{min-width:480px;max-width:720px;margin:0 auto;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="13-lab-1"] .b13a-svg .bar{fill:var(--grid)}
+[id="13-lab-1"] .b13a-svg .bar.sel{fill:var(--d-sis)}
+[id="13-lab-1"] .b13a-svg .tx{fill:var(--muted);font-size:12px}
+[id="13-lab-1"] .b13a-svg .tt{fill:var(--ink);font-size:13px;font-weight:700}
+[id="13-lab-1"] .b13a-svg .tv{fill:var(--ink);font:600 12px var(--f-mono)}
+[id="13-lab-1"] .b13a-svg .eje{stroke:var(--line);stroke-width:1}
+[id="13-lab-1"] .b13a-svg .rec{fill:var(--good);font-size:11px;font-weight:700}
+</style>
+<div class="ctls">
+  <label class="ctl">Clientes del operador <output id="b13a-nv">100.000</output><input type="range" id="b13a-n" min="0" max="6" step="1" value="3" aria-label="Número de clientes del operador"></label>
+</div>
+<div class="b13a-fila"><span>Calidad de los datos</span>
+  <div class="btns" role="group" aria-label="Calidad de los datos">
+    <button type="button" data-q="buena" aria-pressed="false">Buena</button>
+    <button type="button" data-q="regular" aria-pressed="true">Regular</button>
+    <button type="button" data-q="mala" aria-pressed="false">Mala</button>
+  </div>
+</div>
+<div class="b13a-fila"><span>Riesgo que acepta</span>
+  <div class="btns" role="group" aria-label="Riesgo que acepta la dirección">
+    <button type="button" data-r="bajo" aria-pressed="true">Bajo</button>
+    <button type="button" data-r="medio" aria-pressed="false">Medio</button>
+    <button type="button" data-r="alto" aria-pressed="false">Alto</button>
+  </div>
+</div>
+<div class="b13a-fila"><span>Estrategia</span>
+  <div class="btns" role="group" aria-label="Estrategia de migración">
+    <button type="button" data-e="bb" aria-pressed="false">Todo de una vez</button>
+    <button type="button" data-e="olas" aria-pressed="true">Por olas</button>
+    <button type="button" data-e="conv" aria-pressed="false">Convivencia</button>
+  </div>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg class="b13a-svg" id="b13a-svg" viewBox="0 0 640 300" role="img" aria-label="Plazo, costo relativo y peor caso de las tres estrategias"></svg></div>
+<div class="readout texto" id="b13a-out" aria-live="polite"></div>
+<p class="hint">Es un modelo de juguete con números de ejemplo: sirve para ver las tendencias, no para presupuestar un proyecto real.</p></div></section>
+<section><h2>Migrar datos: limpiar, mapear y conciliar</h2><div class="prose"><p>La parte más larga de una migración no es instalar el sistema nuevo: es mover los datos. Un BSS de cien mil clientes tiene, además de los clientes, sus cuentas, sus productos contratados, las promociones en curso con su fecha de fin, las permanencias con los meses que faltan, los saldos abiertos, los pagos sin aplicar, los acuerdos de pago, el historial de facturas y los medios de pago. Todo eso tiene que llegar al sistema nuevo <b>completo, correcto y cuadrado</b>.</p><p>El trabajo se ordena en un proceso que la industria llama <b>ETL</b> (<i>Extract, Transform, Load</i>, extraer, transformar y cargar), con un paso previo y uno posterior que son los que más importan. El método general, con la tabla que une cada identificador viejo con el nuevo, está en el mismo capítulo 19 de Arquitectura; aquí van los pasos con lo que tienen de propio en la facturación.</p><p><b>Perfilar</b> (<i>data profiling</i>). Antes de mover nada, se mira qué hay. ¿Cuántos clientes no tienen documento? ¿Cuántas cuentas no tienen titular? ¿Cuántos valores distintos tiene el campo «estado»? Suelen aparecer sorpresas: estados que nadie recuerda qué significan, fechas del año 1900, clientes con saldo negativo. El perfilado se hace meses antes del cambio, porque cada sorpresa es trabajo.</p><p><b>Limpiar</b> (<i>data cleansing</i>). Lo que se puede corregir se corrige <b>en el sistema viejo</b>, antes de migrar: fusionar los clientes duplicados (el capítulo 3 mostró cómo), completar direcciones, cerrar cuentas sin servicios. Limpiar en el origen tiene una ventaja: lo limpio se ve en las facturas del viejo, y el paralelo compara datos iguales.</p><p><b>Mapear</b> (<i>data mapping</i>). Es el diccionario entre los dos sistemas, campo por campo y valor por valor. El viejo guarda el estado del cliente como una letra (<code>A</code>, <code>S</code>, <code>B</code>); el nuevo, como palabras (<code>active</code>, <code>suspended</code>, <code>terminated</code>). El viejo guarda la promoción como «25 % hasta el mes 3»; el nuevo, como un descuento con fecha de fin. El mapeo se escribe en una tabla que firman las áreas de negocio, no solo sistemas, porque detrás de cada fila hay una decisión: ¿qué pasa con el cliente que está a mitad de su promoción? Tiene que llegar al sistema nuevo con los meses que le quedan, ni uno más ni uno menos; si no, el operador regala descuentos o rompe una promesa. Lo mismo con la permanencia: el cliente que lleva cinco de sus doce meses tiene que llegar con siete por cumplir.</p><p><b>Cargar</b> (<i>load</i>). Los datos transformados entran al sistema nuevo, normalmente por sus propias <b>APIs</b> (<i>Application Programming Interfaces</i>, interfaces de programación) o por cargadores masivos. Lo que no pasa las validaciones del nuevo (un documento con formato inválido, un producto que ya no existe en el catálogo) no se fuerza: va a una <b>cuarentena</b> (<i>quarantine</i>) con el motivo, para corregirlo y volver a cargar.</p><p><b>Conciliar</b> (<i>reconciliation</i>). Es el paso que distingue una migración seria de una apuesta. Después de cargar, se comparan los dos sistemas con <b>totales de control</b> (<i>control totals</i>): ¿cuántos clientes activos, suspendidos y dados de baja hay en cada uno?, ¿cuánto suma la deuda total?, ¿y la deuda por tramo de antigüedad (30, 60 y 90 días, como en el capítulo 10)?, ¿cuántas promociones en curso?, ¿cuántos medios de pago? Si un número no cuadra, se busca la diferencia cliente por cliente hasta explicarla. Una diferencia sin explicar es un cliente al que le va a llegar una factura equivocada.</p></div><figure class="fig fig-flujo" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="El viaje de los datos del sistema viejo al nuevo. Uno: se extraen los datos del sistema viejo. Dos: se perfilan en el área de preparación. Tres: lo que está mal se corrige en el origen, con una flecha que vuelve al sistema viejo. Cuatro: se transforman con la tabla de mapeo, por ejemplo el estado A pasa a active. Cinco: se cargan en el sistema nuevo. Seis: lo que el sistema nuevo rechaza va a una cuarentena y vuelve corregido. Siete: la conciliación compara los totales de control de los dos sistemas: clientes por estado, deuda total, deuda por tramo y promociones en curso.">
+  <defs>
+    <marker id="b133-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b133-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="b133-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+  </defs>
+
+  
+  <rect x="20" y="110" width="150" height="90" rx="10" class="caja" style="fill:var(--grid)"/>
+  <text x="95" y="146" text-anchor="middle" class="t t-b">Sistema viejo</text>
+  <text x="95" y="166" text-anchor="middle" class="t t-s t-m">congelado al final</text>
+  <text x="95" y="182" text-anchor="middle" class="t t-s t-m">nunca se borra</text>
+  <rect x="790" y="110" width="150" height="90" rx="10" class="d-sis" style="stroke-width:2"/>
+  <text x="865" y="146" text-anchor="middle" class="t t-b">Sistema nuevo</text>
+  <text x="865" y="166" text-anchor="middle" class="t t-s">recibe por sus APIs</text>
+  <text x="865" y="182" text-anchor="middle" class="t t-s">o su cargador masivo</text>
+
+  
+  <rect x="290" y="92" width="350" height="126" rx="10" class="caja" style="stroke:var(--d-sis);stroke-width:1.6;stroke-dasharray:6 4"/>
+  <text x="300" y="236" class="t t-xs t-b k-sis">ÁREA DE PREPARACIÓN</text>
+  <rect x="306" y="124" width="140" height="80" rx="8" class="caja"/>
+  <text x="376" y="150" text-anchor="middle" class="t t-s t-b">② Perfilar</text>
+  <text x="376" y="170" text-anchor="middle" class="t t-s t-m">¿qué hay?</text>
+  <text x="376" y="186" text-anchor="middle" class="t t-s t-m">¿qué falta?</text>
+  <rect x="484" y="124" width="140" height="80" rx="8" class="caja"/>
+  <text x="554" y="150" text-anchor="middle" class="t t-s t-b">④ Transformar</text>
+  <text x="554" y="170" text-anchor="middle" class="t t-s t-mono">A → active</text>
+  <text x="554" y="186" text-anchor="middle" class="t t-s t-mono">S → suspended</text>
+  <line x1="446" y1="164" x2="480" y2="164" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b133-fl)"/>
+
+  
+  <rect x="484" y="20" width="140" height="40" rx="8" class="d-sis"/>
+  <text x="554" y="45" text-anchor="middle" class="t t-s t-b">tabla de mapeo</text>
+  <line x1="554" y1="60" x2="554" y2="120" class="ln ln-d" marker-end="url(#b133-fl)" style="stroke:var(--d-sis)"/>
+  <text x="634" y="36" class="t t-xs t-m">FIRMADA POR</text>
+  <text x="634" y="50" class="t t-xs t-m">EL NEGOCIO</text>
+
+  
+  <line x1="170" y1="155" x2="300" y2="155" class="ln" style="stroke:var(--d-sis);stroke-width:2.4" marker-end="url(#b133-fl)"/>
+  <text x="182" y="146" class="t t-s">① extraer</text>
+  <line x1="640" y1="155" x2="786" y2="155" class="ln" style="stroke:var(--d-sis);stroke-width:2.4" marker-end="url(#b133-fl)"/>
+  <text x="652" y="146" class="t t-s">⑤ cargar</text>
+
+  
+  <path d="M376 124 C376 60 95 60 95 106" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b133-fw)"/>
+  <text x="140" y="56" class="t t-s" style="fill:var(--warm)">③ corregir en el origen, no en el camino</text>
+
+  
+  <rect x="640" y="240" width="140" height="56" rx="8" class="caja" style="stroke:var(--warm);stroke-width:1.6"/>
+  <text x="710" y="264" text-anchor="middle" class="t t-s t-b">⑥ Cuarentena</text>
+  <text x="710" y="282" text-anchor="middle" class="t t-s t-m">con el motivo</text>
+  <path d="M800 200 C800 240 790 268 784 268" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b133-fw)"/>
+  <text x="806" y="232" class="t t-s" style="fill:var(--warm)">rechazado</text>
+  <path d="M640 268 C600 268 600 236 600 222" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b133-fw)"/>
+  <text x="520" y="262" class="t t-s" style="fill:var(--warm)">corregido</text>
+
+  
+  <rect x="20" y="316" width="920" height="84" rx="10" class="caja" style="stroke:var(--good);stroke-width:2"/>
+  <text x="36" y="340" class="t t-s t-b">⑦ Conciliar con totales de control</text>
+  <text x="36" y="362" class="t t-s">clientes por estado · deuda total · deuda por tramo de 30, 60 y 90 días · promociones en curso · medios de pago</text>
+  <text x="36" y="384" class="t t-s t-m">¿Cuadran los dos lados? Sí: luz verde. No: buscar la diferencia cliente por cliente hasta explicarla.</text>
+  <line x1="95" y1="200" x2="95" y2="312" class="ln ln-d" style="stroke:var(--good);stroke-width:2" marker-end="url(#b133-fg)"/>
+  <line x1="865" y1="200" x2="865" y2="312" class="ln ln-d" style="stroke:var(--good);stroke-width:2" marker-end="url(#b133-fg)"/>
+</svg></div><figcaption><b>El viaje de los datos, del sistema viejo al nuevo.</b> De izquierda a derecha: el sistema viejo, la extracción, el área de preparación donde se transforman los datos con la tabla de mapeo, la carga y el sistema nuevo. ① Se extraen los datos y ② se perfilan; ③ lo que está mal se corrige en el origen, en el sistema viejo, con una flecha que vuelve. ④ Se transforman con el mapeo y ⑤ se cargan; ⑥ lo que el sistema nuevo rechaza va a la cuarentena y vuelve corregido. ⑦ Al final, la conciliación compara los totales de control de los dos lados: si cuadran, luz verde; si no, se busca la diferencia.</figcaption></figure><div class="prose"><p>Los medios de pago merecen una línea aparte. Como vimos en el capítulo 12, el BSS no guarda el número de la tarjeta de Carmen, sino un token de la pasarela. Si la pasarela no cambia, el token se migra como un dato más. Si cambia también la pasarela, el token viejo no sirve en la nueva, y hay que pedirles a las dos pasarelas que trasladen las tarjetas entre ellas, con sus propios controles de seguridad, o pedirles a los clientes que vuelvan a registrar su tarjeta. Por eso conviene no cambiar la pasarela en el mismo proyecto.</p><p>Y una regla que se rompe con frecuencia: los datos reales de los clientes no se copian a los ambientes de prueba tal como están. Se <b>enmascaran</b> (<i>data masking</i>), reemplazando nombres, documentos y teléfonos por valores ficticios, salvo en el ambiente controlado donde se ensaya la migración final.</p><p>Una migración se ensaya varias veces antes de la de verdad. Cada <b>ensayo</b> (<i>mock migration</i>, migración de prueba) carga todos los datos en un ambiente de prueba, mide cuánto tarda, concilia y deja una lista de errores para corregir. Lo habitual es hacer tres o más ensayos, hasta que uno sale limpio y en el tiempo que da el fin de semana del cambio.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Concilia una carga con totales de control</h3></div><p>Vas a correr un programa corto de Python que compara la extracción del sistema viejo con lo que quedó cargado en el nuevo, primero con totales y después cliente por cliente. Los datos son ficticios y van dentro del programa. El sistema nuevo numera sus clientes desde el 61001 y guarda en <code>id_viejo</code> el número del viejo: es la <b>tabla de equivalencias</b> (<i>crosswalk</i>) que permite comparar uno con otro. Necesitas Python 3, que puedes bajar de <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. Guarda este texto en un archivo llamado <code>conciliar.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import csv, io</span>
+<span class="ln"></span>
+<span class="ln">viejo = """cliente,estado,saldo</span>
+<span class="ln">48214,A,0.00</span>
+<span class="ln">48211,A,0.00</span>
+<span class="ln">48037,S,45.00</span>
+<span class="ln">48052,A,45.00</span>
+<span class="ln">49018,A,33.75</span>
+<span class="ln">49027,B,0.00</span>
+<span class="ln">49035,A,12.40</span>
+<span class="ln">"""</span>
+<span class="ln">nuevo = """cliente,id_viejo,estado,saldo</span>
+<span class="ln">61001,48214,active,0.00</span>
+<span class="ln">61002,48211,active,0.00</span>
+<span class="ln">61003,48037,suspended,45.00</span>
+<span class="ln">61004,48052,active,45.00</span>
+<span class="ln">61005,49018,active,33.75</span>
+<span class="ln">61006,49035,active,1240</span>
+<span class="ln">"""</span>
+<span class="ln">MAPEO = {"A": "active", "S": "suspended", "B": "terminated"}</span>
+<span class="ln"></span>
+<span class="ln">def leer(texto, clave):</span>
+<span class="ln">    return {f[clave]: f for f in csv.DictReader(io.StringIO(texto))}</span>
+<span class="ln"></span>
+<span class="ln">v, n = leer(viejo, "cliente"), leer(nuevo, "id_viejo")</span>
+<span class="ln"></span>
+<span class="ln">print("TOTALES DE CONTROL")</span>
+<span class="ln">for estado in MAPEO.values():</span>
+<span class="ln">    cv = sum(1 for f in v.values() if MAPEO[f["estado"]] == estado)</span>
+<span class="ln">    cn = sum(1 for f in n.values() if f["estado"] == estado)</span>
+<span class="ln">    print(f"  {estado:&lt;11} viejo {cv}  nuevo {cn}  {'ok' if cv == cn else 'NO CUADRA'}")</span>
+<span class="ln">sv = sum(float(f["saldo"]) for f in v.values())</span>
+<span class="ln">sn = sum(float(f["saldo"]) for f in n.values())</span>
+<span class="ln">print(f"  deuda total viejo {sv:.2f}  nuevo {sn:.2f}  diferencia {sn - sv:.2f}")</span>
+<span class="ln"></span>
+<span class="ln">print("CLIENTE POR CLIENTE")</span>
+<span class="ln">for c, f in v.items():</span>
+<span class="ln">    if c not in n:</span>
+<span class="ln">        print(f"  {c}: no se cargó (estado {f['estado']})")</span>
+<span class="ln">    elif MAPEO[f["estado"]] != n[c]["estado"]:</span>
+<span class="ln">        print(f"  {c}: estado {f['estado']} se cargó como {n[c]['estado']}")</span>
+<span class="ln">    elif abs(float(f["saldo"]) - float(n[c]["saldo"])) &gt; 0.005:</span>
+<span class="ln">        print(f"  {c} (nuevo {n[c]['cliente']}): saldo {f['saldo']} se cargó como {n[c]['saldo']}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 43 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python conciliar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 conciliar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira primero solo los totales: ¿qué estados cuadran y cuáles no?, ¿cuánto vale la diferencia de deuda?</span></li><li><span>Después mira la lista cliente por cliente y explica cada diferencia.</span></li><li><span>Corrige el saldo del cliente <code>61006</code> en el texto de <code>nuevo</code> (escribe <code>12.40</code>) y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> los totales avisan que algo anda mal antes de mirar cliente por cliente: hay un cliente dado de baja de menos y la deuda del sistema nuevo es US$1.227,60 más alta. La lista lo explica. El <code>49027</code> no se cargó: si la regla de la migración era «las bajas no se migran», es una diferencia esperada y se anota; si no, es un error. El <code>49035</code> tenía US$12,40 y quedó con US$1.240: el separador decimal se perdió en la transformación, el error clásico de mover números entre sistemas con distinta configuración regional. Con siete clientes lo ves a ojo; con cien mil, solo los totales de control te avisan que hay que buscar.</p></div></section>
+<section><h2>Facturación en paralelo y comparación factura por factura</h2><div class="prose"><p>Los ensayos prueban que los datos llegan. El <b>paralelo</b> (<i>parallel run</i>, también <i>shadow billing</i>, facturación en la sombra) prueba algo más difícil: que el sistema nuevo <b>factura igual que el viejo</b>. Durante uno o más ciclos, los dos sistemas corren el mismo ciclo con los mismos datos. Las facturas del viejo se emiten de verdad; las del nuevo se generan, pero no salen a ningún cliente. Después se comparan, factura por factura y línea por línea.</p><p>Para que la comparación sirva, las dos corridas tienen que recibir <b>exactamente lo mismo</b>: los mismos clientes, los mismos registros de uso de la mediación, los mismos pagos y los mismos ajustes, tomados hasta la misma hora. Si al nuevo le faltan los registros de llamadas de la última hora, cada diferencia de voz va a parecer un error del sistema, cuando es un error de la prueba.</p><p>Cada diferencia se clasifica en una de tres clases:</p><ul><li><b>Error</b> del sistema nuevo: un cargo duplicado, una promoción que no se migró, un consumo que no llegó. Se corrige y se vuelve a correr el paralelo.</li><li><b>Mejora</b>: el sistema nuevo tiene razón y el viejo estaba mal. Es más común de lo que parece: el descuento que debió vencer hace meses y el viejo sigue aplicando (la fuga del capítulo 11), o un precio que bajó en el catálogo y el viejo no tomó. Una mejora también es un cambio para el cliente, así que se decide qué hacer con ella antes del cambio: avisar, compensar o devolver lo cobrado de más.</li><li><b>Redondeo</b>: diferencias de un centavo en el impuesto que la factura desglosa, porque el sistema viejo lo calcula línea por línea y el nuevo sobre el total, la decisión de redondeo del capítulo 7. Como los precios de Fibra Ejemplo incluyen el impuesto, el total que paga el cliente no cambia; cambia el impuesto que se declara. Se acepta dentro de una <b>tolerancia</b> (<i>tolerance</i>) fijada antes, por ejemplo dos centavos por factura, y se documenta.</li></ul><p>El objetivo no es cero diferencias, sino <b>cero diferencias sin explicar</b>. Un criterio habitual para dar luz verde es que, en uno o dos ciclos completos, todas las facturas sean idénticas o tengan una diferencia clasificada como mejora o redondeo, y que no quede ningún error abierto. Fíjate en un detalle del laboratorio: dos facturas pueden tener exactamente la misma diferencia y merecer veredictos opuestos.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Paralelo</h3></div><p class="hint">Mira las facturas del mismo mes calculadas por el sistema viejo y por el nuevo, con los clientes identificados por su número del sistema viejo. Abre el detalle de cada una que no coincide, compara sus líneas y clasifica la diferencia como error, mejora o redondeo. Al final, decide si el sistema nuevo está listo para facturar de verdad.</p><style>
+[id="13-lab-2"] .b13b-tabla td,[id="13-lab-2"] .b13b-tabla th{padding:6px 8px;white-space:nowrap}
+[id="13-lab-2"] .b13b-tabla td.num,[id="13-lab-2"] .b13b-tabla th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+[id="13-lab-2"] .b13b-tabla tr.sel td{background:var(--accent-soft)}
+[id="13-lab-2"] .b13b-tabla .dif{color:var(--warm);font-weight:600}
+[id="13-lab-2"] .b13b-tabla .igual{color:var(--good)}
+[id="13-lab-2"] .b13b-tabla button{padding:4px 9px;font-size:.8rem}
+[id="13-lab-2"] .b13b-chip{display:inline-block;font:600 .78rem var(--f-display);padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+[id="13-lab-2"] .b13b-chip.ok{border-color:var(--good);color:var(--good)}
+[id="13-lab-2"] .b13b-chip.mal{border-color:var(--warm);color:var(--warm)}
+[id="13-lab-2"] .b13b-det{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;background:var(--paper)}
+[id="13-lab-2"] .b13b-det h4{margin:0;font:700 .95rem var(--f-display)}
+[id="13-lab-2"] .b13b-det table td{padding:4px 8px}
+[id="13-lab-2"] .b13b-det table td.num{text-align:right;font-family:var(--f-mono)}
+[id="13-lab-2"] .b13b-det tr.cambia td{color:var(--warm);font-weight:600}
+</style>
+<div class="tbl"><table class="b13b-tabla">
+  <thead><tr><th>Cliente</th><th>Plan</th><th class="num">Viejo</th><th class="num">Nuevo</th><th class="num">Diferencia</th><th>Tu veredicto</th></tr></thead>
+  <tbody id="b13b-filas"></tbody>
+</table></div>
+<div class="b13b-det" id="b13b-det" aria-live="polite"></div>
+<div class="readout texto" id="b13b-out" aria-live="polite"></div>
+<p class="hint">Clientes con su número del sistema viejo. Montos en dólares; los precios ya incluyen el impuesto de ejemplo del 15 %, y la factura lo desglosa: el sistema viejo lo calcula línea por línea; el nuevo, sobre el total, la regla que se eligió para el futuro. Tolerancia de redondeo: dos centavos por factura.</p></div></section>
+<section><h2>El fin de semana del cambio y el plan de vuelta atrás</h2><div class="prose"><p>Llega el día. El paso del viejo al nuevo se llama <b>cambio</b> o paso a producción (<i>cutover</i>), y en facturación se elige con calendario: justo después de que corre un ciclo, para tener el mayor margen posible antes del siguiente. En Fibra Ejemplo, con ciclos los días 1, 8, 15 y 22, la mejor ventana es el fin de semana que sigue al ciclo del 22: entre el lunes del cambio y el ciclo del 1 quedan unos seis días para corregir lo que aparezca.</p><p>El fin de semana se escribe hora por hora en un <b>plan del cambio</b> (<i>cutover plan</i>), con un responsable para cada paso y criterios claros para seguir o parar. Una versión resumida:</p><div class="tbl"><table><thead><tr><th>Cuándo</th><th>Qué pasa</th></tr></thead><tbody><tr><td>Viernes 22, madrugada</td><td>Corre el ciclo del 22 en el sistema viejo, el último que factura.</td></tr><tr><td>Viernes 18:00</td><td><b>Congelamiento</b> (<i>freeze</i>): el viejo deja de aceptar cambios. Los pedidos nuevos se guardan en una cola; los pagos se siguen recibiendo y se guardan para aplicar después.</td></tr><tr><td>Viernes 20:00</td><td>Extracción final: los datos del viejo, con todo lo que cambió desde el último ensayo.</td></tr><tr><td>Sábado, madrugada a mediodía</td><td>Transformación y carga en el nuevo.</td></tr><tr><td>Sábado 16:00</td><td>Conciliación con totales de control. <b>Primer punto de decisión</b>: si no cuadra, se para.</td></tr><tr><td>Sábado noche a domingo mañana</td><td><b>Pruebas de humo</b> (<i>smoke tests</i>): pruebas cortas de lo esencial con clientes de prueba: crear un pedido, aplicar un pago, suspender y reconectar, emitir una factura de muestra del ciclo del 1.</td></tr><tr><td>Domingo 12:00</td><td><b>Punto de no retorno</b> (<i>point of no return</i>): la última decisión de seguir o volver.</td></tr><tr><td>Domingo tarde</td><td>Se aplican los pagos del fin de semana y se procesan los pedidos en cola. Se abren los canales digitales.</td></tr><tr><td>Lunes 8:00</td><td>Abren las tiendas y el centro de atención con el sistema nuevo.</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:780px" role="img" aria-label="El fin de semana del cambio, del viernes a la mañana al lunes a las 8:00, en dos carriles. El sistema viejo factura el ciclo del 22 en la madrugada del viernes, se congela el viernes a las 18:00 y queda en espera, intacto. El sistema nuevo recibe la extracción el viernes a las 20:00, la carga el sábado hasta el mediodía, la conciliación el sábado a las 16:00, las pruebas de humo hasta el domingo a las 10:00 y abre los canales el domingo por la tarde. Dos rombos de decisión: la conciliación del sábado a las 16:00 y el punto de no retorno del domingo a las 12:00; antes de cada uno, una flecha punteada de vuelta atrás vuelve al sistema viejo. Después del punto de no retorno solo se corrige hacia adelante. Debajo, los pagos de los agentes se guardan en cola desde el viernes a las 18:00 y se aplican el domingo a las 14:00.">
+  <defs>
+    <marker id="b134-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="b134-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+  
+  <g class="t t-xs t-b t-m">
+    <text x="60" y="24">VIERNES</text><text x="339" y="24">SÁBADO</text><text x="618" y="24">DOMINGO</text><text x="897" y="24">LUNES</text>
+  </g>
+  <g class="ln" style="stroke:var(--line)">
+    <line x1="338" y1="32" x2="338" y2="350"/><line x1="617" y1="32" x2="617" y2="350"/><line x1="896" y1="32" x2="896" y2="350"/>
+  </g>
+
+  
+  <text x="20" y="62" class="t t-s t-b">Viejo</text>
+  <rect x="60" y="72" width="139" height="40" rx="6" class="caja" style="fill:var(--grid)"/>
+  <text x="68" y="90" class="t t-s">factura el ciclo</text><text x="68" y="105" class="t t-s">del 22 (madrugada)</text>
+  <rect x="199" y="72" width="721" height="40" rx="6" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="210" y="97" class="t t-s">congelado a las 18:00 · en espera, intacto, listo para reabrir</text>
+
+  
+  <text x="20" y="196" class="t t-s t-b">Nuevo</text>
+  <g class="t t-s">
+    <rect x="223" y="206" width="69" height="40" rx="6" class="d-sis"/><text x="230" y="224">extracción</text><text x="230" y="239" class="t-m">vie 20:00</text>
+    <rect x="292" y="206" width="117" height="40" rx="6" class="d-sis"/><text x="300" y="224">carga</text><text x="300" y="239" class="t-m">sáb 02:00 a 12:00</text>
+    <rect x="478" y="206" width="186" height="40" rx="6" class="d-sis"/><text x="486" y="224">pruebas de humo</text><text x="486" y="239" class="t-m">sáb 18:00 a dom 10:00</text>
+    <rect x="711" y="206" width="209" height="40" rx="6" class="d-sis" style="stroke-width:2.4"/><text x="719" y="224" class="t-b">factura de verdad</text><text x="719" y="239">canales abiertos; lunes 8:00, todos</text>
+  </g>
+
+  
+  <path d="M455 136 l18 18 -18 18 -18 -18z" class="caja" style="stroke:var(--good);stroke-width:2"/>
+  <text x="455" y="158" text-anchor="middle" class="t t-xs t-b">1</text>
+  <text x="380" y="140" text-anchor="end" class="t t-s">sáb 16:00: ¿cuadra</text>
+  <text x="380" y="156" text-anchor="end" class="t t-s">la conciliación?</text>
+  <path d="M687 136 l18 18 -18 18 -18 -18z" class="caja" style="stroke:var(--warm);stroke-width:2.4"/>
+  <text x="687" y="158" text-anchor="middle" class="t t-xs t-b">2</text>
+  <text x="712" y="150" class="t t-s t-b" style="fill:var(--warm)">dom 12:00: punto</text>
+  <text x="712" y="166" class="t t-s t-b" style="fill:var(--warm)">de no retorno</text>
+  <line x1="455" y1="172" x2="455" y2="204" class="ln" style="stroke:var(--d-sis)"/>
+  <line x1="687" y1="172" x2="687" y2="204" class="ln" style="stroke:var(--d-sis)"/>
+  
+  <line x1="455" y1="136" x2="455" y2="116" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b134-fw)"/>
+  <line x1="687" y1="136" x2="687" y2="116" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#b134-fw)"/>
+  <text x="463" y="128" class="t t-xs t-b" style="fill:var(--warm)">VOLVER</text>
+  <text x="625" y="128" class="t t-xs t-b" style="fill:var(--warm)">VOLVER</text>
+  <line x1="740" y1="266" x2="900" y2="266" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b134-fl)"/>
+  <text x="740" y="284" class="t t-s t-m">desde aquí, solo corregir hacia adelante</text>
+
+  
+  <rect x="199" y="306" width="512" height="34" rx="6" class="caja" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+  <text x="208" y="327" class="t t-s">pagos de los agentes y pedidos nuevos: se reciben y se guardan en cola</text>
+  <rect x="711" y="306" width="60" height="34" rx="6" class="d-sis"/>
+  <text x="741" y="327" text-anchor="middle" class="t t-s">dom 14:00</text>
+  <text x="780" y="320" class="t t-s">se aplican y se</text>
+  <text x="780" y="335" class="t t-s">reconecta a quien pagó</text>
+  <text x="20" y="327" class="t t-s t-b">Clientes</text>
+
+  <text x="480" y="378" text-anchor="middle" class="t t-s t-m">Antes de cada rombo, volver es reabrir el viejo y reaplicar lo que quedó en cola.</text>
+  <text x="480" y="398" text-anchor="middle" class="t t-s t-m">Los suspendidos que pagan el fin de semana se reconectan con una lista de contingencia, sin esperar al domingo.</text>
+</svg></div><figcaption><b>El fin de semana del cambio, hora por hora.</b> Una línea de tiempo del viernes a la mañana al lunes a las 8:00, con dos carriles: arriba el sistema viejo, abajo el nuevo. El viejo factura el ciclo del 22, se congela el viernes a las 18:00 y queda en espera, intacto. El nuevo recibe la extracción, la carga y las pruebas. Dos rombos marcan los puntos de decisión: la conciliación del sábado a las 16:00 y el punto de no retorno del domingo a las 12:00. Antes de cada rombo, una flecha punteada de vuelta atrás lleva de nuevo al viejo. Después del punto de no retorno, la única salida es corregir hacia adelante. Debajo, una franja con los pagos de los agentes que se guardan en cola y se aplican el domingo.</figcaption></figure><div class="prose"><p>El <b>plan de vuelta atrás</b> (<i>rollback plan</i>) es lo que hace posible dormir esa semana. Su idea central es simple: el sistema viejo <b>no se toca</b>. Se congela, pero no se borra ni se modifica, y todas sus integraciones quedan listas para reactivarse. Si en cualquier punto de decisión algo no cuadra, se reabre el viejo, se reaplican los pagos y pedidos que entraron durante el fin de semana, y el lunes el operador trabaja como si nada. La migración se reprograma.</p><p>Después del punto de no retorno ya no se vuelve: el sistema nuevo empezó a recibir pagos, pedidos y cambios que el viejo no tiene, y volver significaría perderlos. Desde ahí, cualquier problema se resuelve <b>corrigiendo hacia adelante</b> (<i>fix forward</i>). Por eso el punto de no retorno se pone lo más tarde posible, después de las pruebas de humo, y se decide con datos, no con cansancio.</p><p>Hay un detalle que separa los planes buenos de los malos: <b>los clientes no se detienen el fin de semana</b>. Un cliente suspendido que paga en un agente el sábado a la tarde no puede esperar al lunes para tener Internet. El plan tiene que decir quién lo reconecta, con qué lista y por qué medio, mientras los dos sistemas están congelados. Lo mismo con un cliente que llama para dar de baja su servicio o reportar una falla: el centro de atención necesita un procedimiento de contingencia escrito, no improvisado.</p></div></section>
+<section><h2>Indicadores de éxito: reclamos, facturas corregidas y recaudación</h2><div class="prose"><p>El lunes no termina la migración. Empieza el <b>hipercuidado</b> (<i>hypercare</i>): un período, normalmente de dos o tres ciclos completos de facturación, en que el equipo del proyecto sigue a tiempo completo, se revisan los indicadores todos los días y cada incidente se atiende con prioridad. En Fibra Ejemplo, el hipercuidado dura hasta que cada uno de los cuatro ciclos haya corrido al menos dos veces en el sistema nuevo.</p><p>Los indicadores se eligen <b>antes</b> del cambio, con su valor de referencia del sistema viejo, para poder decir «estamos igual o mejor» con números y no con impresiones:</p><div class="tbl"><table><thead><tr><th>Indicador</th><th>Qué mide</th><th>Qué se espera</th></tr></thead><tbody><tr><td>Reclamos de facturación por cada mil facturas</td><td>Si los clientes entienden y aceptan sus facturas</td><td>No subir respecto del viejo; una subida pequeña el primer ciclo se tolera si baja en el segundo</td></tr><tr><td>Facturas corregidas (notas de crédito)</td><td>Cuántas facturas salieron mal y hubo que corregir</td><td>Cerca de cero por errores del sistema nuevo</td></tr><tr><td>Recaudación a tiempo</td><td>Qué porcentaje de lo facturado se cobra antes del vencimiento</td><td>Igual que antes; si cae, puede ser una factura confusa o un débito automático que no se migró bien</td></tr><tr><td>Pagos sin aplicar</td><td>Pagos recibidos que no encontraron su factura (capítulo 9)</td><td>Que la bandeja no crezca</td></tr><tr><td>Llamadas al centro de atención</td><td>El primer termómetro de que algo raro pasó</td><td>Una subida en los días de emisión, que vuelve a lo normal</td></tr><tr><td>Duración del ciclo</td><td>Cuántas horas tarda en correr un ciclo</td><td>Igual o menos; era una de las razones del cambio</td></tr><tr><td>Pedidos trabados</td><td>Pedidos que no avanzan entre el BSS y el <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que operan la red; capítulo 5)</td><td>Sin aumento después del cambio</td></tr></tbody></table></div><p>La recaudación merece atención especial porque tarda en mostrarse: si un grupo de clientes con débito automático perdió su medio de pago en la migración, el problema no aparece el día del cambio sino quince días después, cuando vencen sus facturas y nadie les cobra. Por eso se mira por cohorte: los clientes con débito automático, los que pagan en agentes, los que pagan por la app.</p><p>Recién cuando el hipercuidado termina con los indicadores en su sitio, el sistema viejo se apaga para siempre. Antes se exporta y se archiva lo que hay que guardar por ley, como el historial de facturas de los años en que la autoridad tributaria puede pedirlo, en un formato que se pueda consultar sin el sistema viejo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región migró su facturación con la estrategia por ciclos. El primer paralelo mostró miles de diferencias, y el equipo estuvo a punto de declarar que el sistema nuevo no servía. Al clasificarlas, la gran mayoría eran de una sola causa: el viejo calculaba el impuesto incluido línea por línea y el nuevo sobre el total, con diferencias de un centavo en el impuesto desglosado. Se tomó la decisión de qué regla usar, se fijó la tolerancia y la lista se redujo a unas decenas, entre ellas un grupo de clientes con un descuento de bienvenida que el sistema viejo nunca había dejado de aplicar. El operador decidió respetarlo hasta fin de año y avisarles antes de retirarlo, en vez de que el cambio de sistema se notara como una subida de precio. La primera ola salió con menos reclamos que un ciclo normal.</p></div><div class="ml"><b>En la práctica</b><p>Si te toca participar en una migración desde cualquier área, tu aporte más valioso es conocer los casos raros: el cliente con un acuerdo especial, la promoción que se vendió solo en una tienda, el ajuste que se hace a mano todos los meses. Esos casos no están en ningún documento y son los que rompen el paralelo. Escríbelos y llévalos a la mesa del mapeo. Y si estás en atención o cobranza, pide ver facturas del sistema nuevo antes del cambio: vas a ser quien las explique.</p></div><div class="prose"><p>La migración de Fibra Ejemplo termina como debe terminar: el 8 del mes siguiente al cambio, Carmen recibe su factura, la mira diez segundos y la paga. No sabe que salió de otro sistema. Lo que te llevas de este capítulo: <b>una migración se gana en los datos y en el paralelo, no en el día del cambio.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué ventaja tiene migrar por ciclos de facturación en un operador como Fibra Ejemplo?</summary><p>Si algo falla, afecta solo a los clientes de un ciclo (unos 25.000 de 100.000), y lo que se aprende en la primera ola mejora las siguientes. El costo es mantener los dos sistemas conviviendo unos meses.</p></details><details><summary>¿Por qué conviene limpiar los datos en el sistema viejo y no durante la transformación?</summary><p>Porque lo corregido se ve en las facturas del viejo, el paralelo compara datos iguales y la limpieza no depende de una regla escondida en el proceso de migración.</p></details><details><summary>Una clienta está en el segundo de los tres meses de su promoción el día del cambio. ¿Qué debe pasar con ella?</summary><p>Tiene que llegar al sistema nuevo con el descuento y la fecha de fin correctos: le queda un mes de promoción, ni uno más ni uno menos.</p></details><details><summary>¿Qué es un total de control y para qué sirve?</summary><p>Un número que resume un conjunto de datos (cuántos clientes por estado, cuánto suma la deuda) y se calcula en los dos sistemas. Si no cuadra, avisa que hay diferencias antes de revisar cliente por cliente.</p></details><details><summary>En el paralelo, el sistema nuevo cobra US$10 más que el viejo a un cliente. ¿Es un error?</summary><p>Depende. Si el nuevo perdió una promoción vigente, es un error. Si el viejo seguía aplicando un descuento vencido, es una mejora. La diferencia sola no decide: hay que mirar las líneas.</p></details><details><summary>¿Qué cambia después del punto de no retorno?</summary><p>El sistema nuevo ya recibió pagos, pedidos y cambios que el viejo no tiene. Volver significaría perderlos, así que los problemas se corrigen hacia adelante.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la configuración regional (<i>locale</i>) de un sistema y por qué cambia cómo se escriben los decimales y las fechas?<small>Pista: busca «locale separador decimal coma punto».</small></li><li>¿Qué diferencia hay entre un ETL y un ELT, y por qué las plataformas de datos en la nube prefieren el segundo?<small>Pista: busca «ETL vs ELT».</small></li><li>¿Qué es la captura de datos de cambios (<i>Change Data Capture</i>, CDC) y cómo permite extraer solo lo que cambió desde la última extracción?<small>Pista: busca «change data capture».</small></li><li>¿Cuántos años exige la autoridad tributaria de tu país que se guarden las facturas emitidas?<small>Pista: busca en el sitio de la autoridad tributaria «plazo de conservación de comprobantes».</small></li><li>¿Qué es una prueba de carga y cómo se estima si un sistema podrá correr un ciclo de 25.000 facturas en una noche?<small>Pista: busca «prueba de carga rendimiento batch».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">BSS: del producto a la factura, capítulo 34 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://martinfowler.com/bliki/StranglerFigApplication.html" target="_blank" rel="noopener">Strangler Fig Application, de Martin Fowler (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de sistemas de un telco (curso) <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">Sistemas ERP (curso) <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.getElementById('13-lab-1')||document;
+  const NS=[5000,20000,50000,100000,300000,1000000,3000000];
+  const ES=['bb','olas','conv'], NOM={bb:'Todo de una vez',olas:'Por olas',conv:'Convivencia'};
+  let q='regular', r='bajo', e='olas';
+  const f=(x,d)=>x.toLocaleString('es',{maximumFractionDigits:d||0});
+  function grupo(sel,attr,cb){
+    raiz.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{
+      raiz.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+      cb(b.getAttribute(attr));calc();
+    }));
+  }
+  grupo('[data-q]','data-q',v=>q=v);
+  grupo('[data-r]','data-r',v=>r=v);
+  grupo('[data-e]','data-e',v=>e=v);
+  $('#b13a-n').addEventListener('input',calc);
+  function modelo(N){
+    const fq={buena:1,regular:1.25,mala:1.6}[q];
+    const prep=(5+3*Math.log10(N/5000))*fq;
+    const olas=N<=20000?2:N<=100000?4:N<=300000?6:8;
+    const p0=Math.min(0.6,({buena:0.08,regular:0.18,mala:0.35})[q]+0.04*Math.log10(N/5000));
+    return {
+      prep, nOlas:olas,
+      bb:{plazo:prep+2, costo:1, peor:N, p:p0},
+      olas:{plazo:prep+olas+2, costo:1+0.08*olas, peor:N/olas, p:p0*0.6},
+      conv:{plazo:prep+18, costo:1.7, peor:Math.max(300,N*0.03), p:p0*0.4}
+    };
+  }
+  function recomendar(N){
+    if(N<=20000&&q!=='mala'&&r!=='bajo')return 'bb';
+    if(r==='alto'&&q==='buena'&&N<=100000)return 'bb';
+    if(r==='bajo'&&N>=300000)return 'conv';
+    if(q==='mala'&&N>=1000000)return 'conv';
+    return 'olas';
+  }
+  function calc(){
+    const N=NS[+$('#b13a-n').value]; $('#b13a-nv').textContent=f(N);
+    const M=modelo(N), rec=recomendar(N);
+    const met=[['Plazo total','plazo',v=>f(v,0)+' meses'],['Costo relativo','costo',v=>f(v,2)+'×'],['Peor caso','peor',v=>f(Math.round(v))+' clientes']];
+    let h='';
+    met.forEach((m,k)=>{
+      const y0=26+k*92, max=Math.max(...ES.map(s=>M[s][m[1]]));
+      h+='<text x="12" y="'+(y0+4)+'" class="tt">'+m[0]+'</text>';
+      ES.forEach((s,i)=>{
+        const y=y0+12+i*22, w=Math.max(4,M[s][m[1]]/max*300);
+        h+='<text x="150" y="'+(y+13)+'" text-anchor="end" class="tx">'+NOM[s]+'</text>';
+        h+='<rect x="158" y="'+y+'" width="'+w.toFixed(1)+'" height="16" rx="3" class="bar'+(s===e?' sel':'')+'"/>';
+        h+='<text x="'+(164+w).toFixed(1)+'" y="'+(y+13)+'" class="tv">'+m[2](M[s][m[1]])+'</text>';
+        if(s===rec&&k===0)h+='<text x="628" y="'+(y+13)+'" text-anchor="end" class="rec">RECOMENDADA</text>';
+      });
+    });
+    $('#b13a-svg').innerHTML=h;
+    const S=M[e], L=[];
+    L.push('<span class="big">'+NOM[e]+': unos '+f(S.plazo)+' meses, de los cuales '+f(M.prep)+' son de preparación (datos, construcción y ensayos)</span>');
+    if(e==='bb')L.push('<span>Un solo fin de semana mueve a los '+f(N)+' clientes. Es lo más barato: nunca hay dos sistemas facturando a la vez.</span>');
+    if(e==='olas')L.push('<span>'+M.nOlas+' olas'+(M.nOlas===4?', una por ciclo (22, 15, 8 y 1)':'')+', de unos '+f(Math.round(N/M.nOlas))+' clientes cada una. Mientras duran, los reportes, la cobranza y las integraciones tienen que mirar los dos sistemas.</span>');
+    if(e==='conv')L.push('<span>Los clientes nuevos entran al sistema nuevo y los viejos migran de a poco durante año y medio. Es lo más caro: dos sistemas con sus licencias, su equipo y sus integraciones.</span>');
+    const afect=S.p*S.peor;
+    L.push('<span class="'+(S.peor>=50000?'warn':'')+'">Si la carga sale mal, afecta a '+f(Math.round(S.peor))+' clientes. Probabilidad de un problema serio en algún cambio: '+f(S.p*100)+' %, unos '+f(Math.round(afect))+' clientes afectados en promedio.</span>');
+    const por={bb:'el operador es chico o sus datos están limpios y la dirección acepta el riesgo de un solo salto',olas:'reparte el riesgo en grupos manejables y lo aprendido en la primera ola mejora las siguientes',conv:'el operador es grande o sus datos están mal y no puede arriesgar a muchos clientes a la vez'}[rec];
+    L.push('<span class="'+(rec===e?'ok':'')+'">Recomendada para esta combinación: '+NOM[rec].toLowerCase()+', porque '+por+'.'+(rec===e?' Coincide con tu elección.':'')+'</span>');
+    $('#b13a-out').innerHTML=L.join('');
+  }
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const m=x=>x.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  // cada factura: líneas [descripción, viejo, nuevo] (null = no aparece) y su clase correcta
+  const F=[
+    {c:'48214',quien:'Carmen Díaz',plan:'Hogar 500 + Voz',v:53.85,n:53.85,iv:7.02,inn:7.02,L:[['Hogar 500',45,45],[' + Voz',7,7],['Llamadas a celulares (37 min)',1.85,1.85]]},
+    {c:'48211',quien:'Elena Paredes',plan:'Hogar 500',v:45,n:45,iv:5.87,inn:5.87,L:[['Hogar 500',45,45]]},
+    {c:'48037',quien:'Marcos Ibáñez',plan:'Hogar 500',v:45,n:45,iv:5.87,inn:5.87,L:[['Hogar 500',45,45]]},
+    {c:'49112',plan:'Hogar 500',v:33.75,n:45,iv:4.40,inn:5.87,ok:'error',L:[['Hogar 500',45,45],['Promoción web 25 % (mes 2 de 3)',-11.25,null]],
+      ex:'Error del sistema nuevo. El cliente está en el segundo mes de su promoción web y le queda uno más, pero la promoción no se migró. Si se emite así, se rompe una promesa: hay que revisar el mapeo de las promociones en curso.'},
+    {c:'49140',plan:'Hogar 500',v:33.75,n:45,iv:4.40,inn:5.87,ok:'mejora',L:[['Hogar 500',45,45],['Descuento de bienvenida 25 % (vencía en marzo)',-11.25,null]],
+      ex:'Mejora: el descuento de bienvenida debía terminar en marzo y el sistema viejo lo siguió aplicando, la fuga del capítulo 11. Tiene la misma diferencia que el cliente 49112 y el veredicto opuesto. Antes del cambio se decide cómo avisarle al cliente.'},
+    {c:'49157',plan:'Hogar 500 + Voz',v:52.47,n:52.47,iv:6.85,inn:6.84,ok:'redondeo',L:[['Hogar 500',45,45],[' + Voz',7,7],['Llamadas a celulares (7 min)',0.35,0.35],['Larga distancia nacional (4 min)',0.12,0.12]],
+      ex:'Redondeo. El total es el mismo: el cliente paga 52,47 en los dos. Cambia el impuesto que la factura desglosa y que se declara. El viejo redondea el de cada línea (5,87 + 0,91 + 0,05 + 0,02 = 6,85); el nuevo lo calcula sobre el total (52,47 − 52,47 ÷ 1,15 = 6,844, que redondea a 6,84). Un centavo, dentro de la tolerancia.'},
+    {c:'49163',plan:'Hogar 500 + Voz',v:52.28,n:52.28,iv:6.81,inn:6.82,ok:'redondeo',L:[['Hogar 500',45,45],[' + Voz',7,7],['Llamadas a celulares (5 min)',0.25,0.25],['Larga distancia nacional (1 min)',0.03,0.03]],
+      ex:'Redondeo, ahora hacia el otro lado: sobre el total de 52,28 el impuesto es 6,819, que redondea a 6,82; línea por línea suma 6,81. El total que paga el cliente no cambia.'},
+    {c:'49178',plan:'Hogar 200 + Voz',v:39.90,n:37,iv:5.20,inn:4.83,ok:'error',L:[['Hogar 200',30,30],[' + Voz',7,7],['Llamadas a celulares (52 min)',2.60,null],['Larga distancia nacional (10 min)',0.30,null]],
+      ex:'Error. Faltan las llamadas: los registros de la mediación no llegaron al sistema nuevo, o llegaron después del cierre de la prueba. Antes de culpar al sistema, revisa que las dos corridas hayan recibido los mismos registros de uso.'},
+    {c:'49186',plan:'Hogar 1000 + IP fija',v:75,n:85,iv:9.78,inn:11.09,ok:'error',L:[['Hogar 1000',65,65],['IP fija',10,10],['IP fija',null,10]],
+      ex:'Error. La IP fija aparece dos veces: el servicio adicional se cargó una vez desde el producto contratado y otra desde un ajuste manual viejo. Hay que corregir el mapeo y buscar a todos los clientes con el mismo caso.'},
+    {c:'49194',plan:'Hogar 1000',v:70,n:65,iv:9.13,inn:8.48,ok:'mejora',L:[['Hogar 1000',70,65]],
+      ex:'Mejora. El catálogo bajó «Hogar 1000» de US$70 a US$65 y la tabla de precios propia del sistema viejo siguió cobrando US$70: el problema de las dos fuentes de verdad del capítulo 12. El nuevo lee el catálogo. Queda una pregunta para finanzas: cuánto se le cobró de más a este cliente y desde cuándo.'},
+    {c:'48052',quien:'Ana Torres',plan:'Hogar 500',v:45,n:45,iv:5.87,inn:5.87,L:[['Hogar 500',45,45]]}
+  ];
+  const NOMC={error:'Error',mejora:'Mejora',redondeo:'Redondeo'};
+  const resp={}; let sel=null;
+  const dif=f=>Math.round((f.n-f.v)*100)/100;
+  const difi=f=>Math.round((f.inn-f.iv)*100)/100;
+  const sg=d=>(d>0?'+':'−')+m(Math.abs(d));
+  function filas(){
+    let h='';
+    F.forEach((f,i)=>{
+      const d=dif(f), di=difi(f), igual=Math.abs(d)<0.001&&Math.abs(di)<0.001;
+      let ver='<span class="b13b-chip ok">Idéntica</span>';
+      if(!igual){
+        const r=resp[f.c];
+        ver=r?'<span class="b13b-chip '+(r===f.ok?'ok':'mal')+'">'+NOMC[r]+(r===f.ok?' ✓':' ✗')+'</span> ':'';
+        ver+='<button type="button" data-i="'+i+'">'+(r?'Ver':'Ver y clasificar')+'</button>';
+      }
+      h+='<tr'+(sel===i?' class="sel"':'')+'><td>'+f.c+(f.quien?'<br><small>'+f.quien+'</small>':'')+'</td><td>'+f.plan+'</td><td class="num">'+m(f.v)+'</td><td class="num">'+m(f.n)+'</td><td class="num '+(igual?'igual':'dif')+'">'+(Math.abs(d)<0.001?'0,00':sg(d))+(Math.abs(di)>0.001&&Math.abs(d)<0.001?'<br><small>impuesto '+sg(di)+'</small>':'')+'</td><td>'+ver+'</td></tr>';
+    });
+    $('#b13b-filas').innerHTML=h;
+    document.querySelectorAll('#b13b-filas button[data-i]').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;todo();$('#b13b-det').scrollIntoView({block:'nearest'});}));
+  }
+  function detalle(){
+    const box=$('#b13b-det');
+    if(sel===null){box.innerHTML='<p style="margin:0">Elige una factura con diferencia para ver sus líneas en los dos sistemas.</p>';return;}
+    const f=F[sel], r=resp[f.c];
+    let t='<h4>'+f.c+' · '+f.plan+'</h4><div class="tbl"><table><thead><tr><th>Línea</th><th class="num">Viejo</th><th class="num">Nuevo</th></tr></thead><tbody>';
+    f.L.forEach(l=>{const cam=(l[1]===null||l[2]===null||Math.abs(l[1]-l[2])>0.001);t+='<tr'+(cam?' class="cambia"':'')+'><td>'+l[0]+'</td><td class="num">'+(l[1]===null?'—':m(l[1]))+'</td><td class="num">'+(l[2]===null?'—':m(l[2]))+'</td></tr>';});
+    t+='<tr><td><b>Total</b></td><td class="num"><b>'+m(f.v)+'</b></td><td class="num"><b>'+m(f.n)+'</b></td></tr>';
+    t+='<tr'+(Math.abs(f.iv-f.inn)>0.001?' class="cambia"':'')+'><td>Impuesto incluido (desglose)</td><td class="num">'+m(f.iv)+'</td><td class="num">'+m(f.inn)+'</td></tr></tbody></table></div>';
+    t+='<div class="btns" role="group" aria-label="Clasificar la diferencia">';
+    ['error','mejora','redondeo'].forEach(k=>{t+='<button type="button" data-k="'+k+'" aria-pressed="'+(r===k)+'">'+NOMC[k]+'</button>';});
+    t+='</div>';
+    if(r)t+='<p style="margin:0">'+(r===f.ok?'<b style="color:var(--good)">Bien.</b> ':'<b style="color:var(--warm)">No es eso.</b> ')+(r===f.ok?f.ex:'Mira de nuevo qué línea cambia y quién tiene razón, el viejo o el nuevo.')+'</p>';
+    box.innerHTML=t;
+    box.querySelectorAll('button[data-k]').forEach(b=>b.addEventListener('click',()=>{resp[f.c]=b.dataset.k;todo();}));
+  }
+  function lectura(){
+    const conDif=F.filter(f=>f.ok), hechas=conDif.filter(f=>resp[f.c]), bien=hechas.filter(f=>resp[f.c]===f.ok);
+    const ident=F.length-conDif.length;
+    const L=['<span class="big">'+ident+' de '+F.length+' facturas idénticas · '+hechas.length+' de '+conDif.length+' diferencias clasificadas · '+bien.length+' bien</span>'];
+    if(bien.length===conDif.length){
+      const err=conDif.filter(f=>f.ok==='error').length;
+      L.push('<span class="warn">Veredicto: el sistema nuevo todavía no está listo. Hay '+err+' errores abiertos (una promoción que no se migró, llamadas que no llegaron y un cargo duplicado). Se corrigen y se repite el paralelo con el ciclo siguiente.</span>');
+      L.push('<span>Las 2 mejoras se aceptan con un plan de aviso a los clientes, y los 2 redondeos quedan dentro de la tolerancia. La meta no es cero diferencias: es cero diferencias sin explicar.</span>');
+    }else{
+      L.push('<span>Clasifica todas las diferencias para decidir si el sistema nuevo puede facturar de verdad.</span>');
+    }
+    $('#b13b-out').innerHTML=L.join('');
+  }
+  function todo(){filas();detalle();lectura();}
+  todo();
+})();
+</script>
+</body>
+</html>

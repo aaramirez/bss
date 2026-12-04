@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aseguramiento de ingresos · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="aseguramiento-de-ingresos">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 13</span><h1>Aseguramiento de ingresos y fraude: las fugas del negocio</h1><p class="lede">Una casa navega a 1.000 megas y no figura en ninguna factura. Nadie reclama, porque quien se beneficia no va a llamar. Este capítulo muestra dónde se escapa el dinero de un operador, cómo se encuentran las fugas cruzando la red con el negocio, quién responde por cada una y en qué se distingue un error de un fraude.</p></header>
+<section><div class="prose"><p>Son las tres de la mañana en Fibra Ejemplo. Una hora antes, el inventario del <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte a la operación), los sistemas que operan la red, leyó todas las <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), los equipos de la central que atienden a todas las casas de una zona, y anotó qué <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo de fibra de cada casa, está conectada en cada puerto. Ahora otro programa toma esa lista, la de los productos activos del <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte al negocio) y la de los cargos del último ciclo de facturación, y las cruza casa por casa. En Las Acacias, casi todo cuadra. Carmen Díaz, en la casa 214, aparece en las tres listas con el mismo plan: «Hogar 500 + Voz». Elena Paredes, también, con «Hogar 500», el plan al que subió en noviembre. Pero hay una ONT en la casa 103 que navega con el perfil de 1.000 megas y no tiene contrato ni factura. Y hay una casa, la 140, que paga todos los meses un servicio que la red ya no le entrega.</p><p>Ninguno de esos dos casos sale en un reporte de facturación, porque lo que no se factura no figura, y lo que se factura de más parece un ingreso normal. Solo aparecen cuando alguien cruza listas de sistemas distintos. Ese trabajo tiene nombre: <b>aseguramiento de ingresos</b> (<i>revenue assurance</i>), la disciplina que busca el dinero que el operador gana pero no cobra, y el que cobra sin haberlo ganado. Junto a ella vive la <b>gestión del fraude</b> (<i>fraud management</i>), que persigue a quien usa el servicio con la intención de no pagarlo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un cine. La boletería vende entradas, el portero las corta y la sala tiene butacas. Al final de la función, el gerente hace tres conteos: cuántas entradas vendió la boletería, cuántas cortó el portero y cuántas butacas estaban ocupadas. Si hay más butacas ocupadas que entradas cortadas, alguien entró sin pagar: por una puerta trasera abierta (un error) o porque el portero dejó pasar a sus amigos (un fraude). Si hay más entradas que butacas, alguien pagó y no pudo entrar, y volverá a reclamar. Ningún conteo por sí solo dice nada: el problema aparece en la diferencia entre dos.</p></div><div class="prose"><p>En el operador, la boletería es la facturación, el portero es el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) con el inventario de productos, que registran lo contratado, y las butacas son la red. El aseguramiento de ingresos es el gerente que cuenta las tres cosas cada noche.</p></div></section>
+<section><h2>Dónde se escapa el dinero</h2><div class="prose"><p>El capítulo 34 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">«BSS: del producto a la factura»</a>, ya presentó la diferencia: el fraude es intencional; la <b>fuga de ingresos</b> (<i>revenue leakage</i>), no. Una fuga es un error de proceso o de sistemas por el que un servicio entregado no se cobra, o se cobra mal.</p><p>El dinero de un operador recorre una cadena que la industria llama <b>de la orden al cobro</b> (<i>order to cash</i>): se vende, se pide, se activa en la red, se usa, se factura y se cobra. Cada eslabón lo maneja un sistema distinto, y cada unión entre dos sistemas es un punto por donde el dinero puede escaparse. Las fugas se agrupan en tres familias.</p><p><b>Activo sin facturar.</b> La red entrega un servicio que el negocio no cobra. Es la fuga más cara, porque se repite cada mes hasta que alguien la ve. Nace de muchas formas: un alta de prueba que el técnico dejó funcionando, una cuenta de facturación mal creada que el ciclo salta sin avisar, una baja que se cerró en el BSS pero nunca llegó a la red, un cambio de plan que se aplicó en el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que le pone a cada cliente la velocidad de su plan, pero no en la facturación.</p><p><b>Facturado sin cobrar.</b> La factura sale bien, pero el dinero no llega. Una parte es mora normal, que es tema de la cobranza del capítulo 10. Otra parte sí es fuga: un pago que no se aplica a ninguna cuenta, una política de suspensión que no se ejecuta (el cliente no paga y sigue navegando a toda velocidad), o la ONT que no se devuelve en la baja y que nadie cobra. En Fibra Ejemplo la ONT se entrega en comodato y cuesta US$60 si no vuelve: cada baja sin equipo devuelto y sin ese cargo son US$60 perdidos.</p><p><b>Descuentos y precios mal aplicados.</b> El cliente paga, pero menos de lo que dice el contrato: una promoción que nunca vence, un precio viejo que sigue en una tabla, un ajuste manual sin aprobación. Carmen compró «Hogar 500 + Voz» con la promoción web de diciembre: US$39 los tres primeros meses en lugar de US$52. Si la promoción quedó cargada sin fecha de fin, Carmen paga US$39 para siempre, no se queja y el operador pierde US$13 al mes.</p><p>Hay una cuarta familia que no es una pérdida para el operador sino para el cliente: el <b>facturado sin servicio</b>, el cliente que paga algo que la red no le entrega. Parece una buena noticia para la caja, pero tarde o temprano el cliente lo descubre, exige la devolución y se va, y en muchos países es una infracción ante el regulador. El aseguramiento de ingresos busca las diferencias en los dos sentidos.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1000 400" style="min-width:760px" role="img" aria-label="La cadena de la orden al cobro y sus fugas. Seis eslabones: venta en el CRM, pedido en la gestión de pedidos, activación en el OSS, uso en la mediación, factura en la facturación y cobro en los pagos. Entre cada par hay una fuga típica con el cruce que la detecta: descuento sin fecha de fin, detectado cruzando descuentos con el catálogo; activo sin pedido o baja sin desactivar, cruzando la red con los productos del BSS; más velocidad que la cobrada, cruzando la política del BNG con el plan; activo que no abre la factura o uso perdido, cruzando productos con cargos y registros de uso con registros tarificados; pago sin aplicar u ONT no devuelta, cruzando el banco con los pagos y las bajas con los equipos. Abajo, la fuga inversa: el cliente facturado sin servicio, que hay que devolver.">
+  <defs>
+    <marker id="b11-f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <text x="20" y="32" class="t t-xs t-b t-m">LA CADENA DE LA ORDEN AL COBRO</text>
+
+  <rect x="20" y="46" width="140" height="64" rx="10" class="d-sis"/>
+  <text x="90" y="72" text-anchor="middle" class="t t-b">Venta</text><text x="90" y="92" text-anchor="middle" class="t t-s">CRM</text>
+  <rect x="184" y="46" width="140" height="64" rx="10" class="d-sis"/>
+  <text x="254" y="72" text-anchor="middle" class="t t-b">Pedido</text><text x="254" y="92" text-anchor="middle" class="t t-s">gestión de pedidos</text>
+  <rect x="348" y="46" width="140" height="64" rx="10" class="d-oper"/>
+  <text x="418" y="72" text-anchor="middle" class="t t-b">Activación</text><text x="418" y="92" text-anchor="middle" class="t t-s">OSS y red</text>
+  <rect x="512" y="46" width="140" height="64" rx="10" class="d-sis"/>
+  <text x="582" y="72" text-anchor="middle" class="t t-b">Uso</text><text x="582" y="92" text-anchor="middle" class="t t-s">mediación</text>
+  <rect x="676" y="46" width="140" height="64" rx="10" class="d-sis"/>
+  <text x="746" y="72" text-anchor="middle" class="t t-b">Factura</text><text x="746" y="92" text-anchor="middle" class="t t-s">facturación</text>
+  <rect x="840" y="46" width="140" height="64" rx="10" class="d-sis"/>
+  <text x="910" y="72" text-anchor="middle" class="t t-b">Cobro</text><text x="910" y="92" text-anchor="middle" class="t t-s">pagos</text>
+
+  <g class="ln" style="stroke-width:2">
+    <line x1="160" y1="78" x2="182" y2="78" marker-end="url(#b11-f1)"/>
+    <line x1="324" y1="78" x2="346" y2="78" marker-end="url(#b11-f1)"/>
+    <line x1="488" y1="78" x2="510" y2="78" marker-end="url(#b11-f1)"/>
+    <line x1="652" y1="78" x2="674" y2="78" marker-end="url(#b11-f1)"/>
+    <line x1="816" y1="78" x2="838" y2="78" marker-end="url(#b11-f1)"/>
+  </g>
+
+  
+  <g class="ln ln-d">
+    <line x1="172" y1="84" x2="172" y2="126"/><line x1="336" y1="84" x2="336" y2="126"/><line x1="500" y1="84" x2="500" y2="126"/><line x1="664" y1="84" x2="664" y2="126"/><line x1="828" y1="84" x2="828" y2="126"/>
+  </g>
+  <g style="fill:var(--warm)">
+    <path d="M172 130c6 10 10 16 10 21a10 10 0 0 1-20 0c0-5 4-11 10-21z"/>
+    <path d="M336 130c6 10 10 16 10 21a10 10 0 0 1-20 0c0-5 4-11 10-21z"/>
+    <path d="M500 130c6 10 10 16 10 21a10 10 0 0 1-20 0c0-5 4-11 10-21z"/>
+    <path d="M664 130c6 10 10 16 10 21a10 10 0 0 1-20 0c0-5 4-11 10-21z"/>
+    <path d="M828 130c6 10 10 16 10 21a10 10 0 0 1-20 0c0-5 4-11 10-21z"/>
+  </g>
+
+  <g class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">
+    <text x="172" y="184">Descuento sin</text><text x="172" y="199">fecha de fin</text>
+    <text x="336" y="184">Activo sin pedido o</text><text x="336" y="199">baja sin desactivar</text>
+    <text x="500" y="184">Más velocidad</text><text x="500" y="199">que la cobrada</text>
+    <text x="664" y="184">Activo sin factura;</text><text x="664" y="199">uso que no llega</text>
+    <text x="828" y="184">Pago sin aplicar;</text><text x="828" y="199">ONT no devuelta</text>
+  </g>
+  <g class="t t-xs t-m" text-anchor="middle">
+    <text x="172" y="226">SE DETECTA CRUZANDO</text><text x="336" y="226">SE DETECTA CRUZANDO</text><text x="500" y="226">SE DETECTA CRUZANDO</text><text x="664" y="226">SE DETECTA CRUZANDO</text><text x="828" y="226">SE DETECTA CRUZANDO</text>
+  </g>
+  <g class="t t-s" text-anchor="middle">
+    <text x="172" y="244">descuentos ↔ catálogo</text>
+    <text x="336" y="244">red ↔ productos BSS</text>
+    <text x="500" y="244">política BNG ↔ plan</text>
+    <text x="664" y="244">productos ↔ cargos</text><text x="664" y="260">uso ↔ uso tarificado</text>
+    <text x="828" y="244">banco ↔ pagos</text><text x="828" y="260">bajas ↔ equipos</text>
+  </g>
+
+  
+  <rect x="20" y="296" width="960" height="76" rx="10" class="caja" style="stroke:var(--d-sis);stroke-dasharray:6 4"/>
+  <text x="40" y="324" class="t t-b k-sis">La fuga al revés: facturado sin servicio</text>
+  <text x="40" y="346" class="t t-s">El cliente paga algo que la red ya no le entrega (una baja o una mudanza a medias). La caja no pierde hoy,</text>
+  <text x="40" y="362" class="t t-s">pero el cliente reclamará la devolución y quizá se vaya. Se detecta con el mismo cruce red ↔ productos BSS ↔ factura.</text>
+</svg></div><figcaption><b>Por dónde se escapa el dinero, de la orden al cobro.</b> Seis eslabones de izquierda a derecha: venta, pedido, activación en la red, uso, factura y cobro, cada uno con el sistema que lo maneja (el CRM, la gestión de pedidos, el OSS, la mediación, la facturación y los pagos). Entre cada par de eslabones, una gota marca una fuga típica: el descuento sin fecha de fin, el servicio activo sin pedido o la baja sin desactivar, la velocidad mayor que la cobrada, el servicio activo que no abre la factura o el uso que no llega, y el pago sin aplicar o la ONT que no se devuelve. Debajo de cada gota, el cruce que la detecta. Abajo, en un recuadro punteado, la fuga al revés: el cliente facturado sin servicio.</figcaption></figure><div class="prose"><p>Una idea ordena todo lo demás: <b>las fugas viven entre sistemas, no dentro de ellos.</b> La facturación puede sumar perfecto y el OSS puede activar perfecto, y aun así el operador pierde dinero si lo que activó uno nunca llegó al otro. Por eso el aseguramiento de ingresos no revisa un sistema: cruza dos o tres.</p></div></section>
+<section><h2>Cruzar la red con el negocio</h2><div class="prose"><p>El cruce más importante de un operador de fibra compara tres listas: lo que la red ve, lo que el BSS cree que vendió y lo que la facturación cobró.</p><h3>Las tres listas y de dónde salen</h3><p><b>Lo que la red ve.</b> El inventario del OSS lee cada noche las OLT y anota qué ONT está conectada en qué puerto, con su número de serie. Ese descubrimiento, y la conciliación del inventario contra la red, son tema del curso <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS: los sistemas que operan la red</a>. Además, el <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios), el servidor que autoriza cada sesión, sabe qué política de velocidad le aplicó el BNG a cada cliente (<code>PLAN-200</code>, <code>PLAN-500</code>) y registra el consumo de cada sesión con su <b>contabilidad</b> (<i>accounting</i>), explicada en el capítulo <a href="https://aaramirez.github.io/bng/05-radius.html" target="_blank" rel="noopener">«RADIUS»</a> del curso BNG.</p><p><b>Lo que el BSS vendió.</b> El <b>inventario de productos</b> (<i>product inventory</i>) del BSS guarda cada producto que tiene cada cliente, con su estado (activo, suspendido, terminado), su precio, su cuenta de facturación y el servicio técnico que lo realiza. TM Forum define esa información en una de sus <b>Open API</b> (interfaces de programación, <i>Application Programming Interfaces</i>, publicadas para que todos los sistemas la describan igual), la <b>TMF637</b> (<i>Product Inventory</i>, inventario de productos); el servicio del OSS, en la <b>TMF638</b> (<i>Service Inventory</i>, inventario de servicios), y la factura, en la <b>TMF678</b> (<i>Customer Bill Management</i>, gestión de facturas).</p><p><b>Lo que la facturación cobró.</b> Los cargos del último ciclo, cuenta por cuenta: qué plan se cobró, a qué precio, con qué descuento.</p><h3>La llave del cruce</h3><p>Cruzar dos listas exige un dato que esté en las dos y que identifique lo mismo: la <b>llave</b> (<i>key</i>) del cruce. Elegirla es la mitad del trabajo. El número de serie de la ONT (<code>EJMP0002D214</code> para Carmen) está en la red y en el inventario del OSS, pero no en la factura. El número de cliente (el 48214) está en el BSS y en la factura, pero la OLT no lo conoce. La cadena se arma por tramos: la serie lleva al servicio del OSS (<code>SRV-48214-01</code>); el servicio, al producto del BSS que lo realiza; el producto, a la cuenta de facturación (<code>CF-48214</code>) y a sus cargos.</p><p>Una llave mal cuidada produce <b>falsos positivos</b> (<i>false positives</i>): alarmas sobre casos que en realidad están bien. En la casa 231 de Las Acacias, la ONT instalada es la <code>EJMP0002E531</code>, pero la orden se cargó con la <code>EJMP0002E351</code>. Si el cruce va solo por número de serie, aparecen dos alarmas: una ONT que navega sin contrato y un contrato sin ONT. El dinero está bien, porque el cliente paga lo que usa; lo que está mal es un dato. Por eso, antes de cruzar, el motor <b>normaliza</b> (<i>normalizes</i>) las llaves (mayúsculas, ceros a la izquierda, espacios) y, cuando una fila no cruza, intenta una segunda llave, como la dirección o el puerto, antes de dar la alarma.</p></div><figure class="fig fig-flujo" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 1080 620" style="min-width:760px" role="img" aria-label="Flujo de la conciliación nocturna. Lectura: a las dos de la mañana la red, es decir las OLT y el RADIUS, entrega al inventario del OSS las ONT en línea y la política de cada sesión; a las tres, el motor de conciliación recibe los servicios activos del OSS, los productos activos del BSS con su cuenta y los cargos del último ciclo de la facturación. Cruce: el motor normaliza las llaves y cruza las tres listas, y descarta las excepciones conocidas como una mudanza en curso. Casos: el motor abre un caso por diferencia con casa, monto y dueño en la bandeja, y el dueño corrige en su sistema. Confirmación: la corrida de la noche siguiente comprueba que la diferencia desapareció y cierra el caso.">
+  <defs>
+    <marker id="b11-f2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b11-f2s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b11-f2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+    <marker id="b11-f2w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+
+  
+  <rect x="15" y="14" width="130" height="54" rx="10" class="d-oper"/><text x="80" y="37" text-anchor="middle" class="t t-b">Red</text><text x="80" y="56" text-anchor="middle" class="t t-s">OLT y RADIUS</text>
+  <rect x="165" y="14" width="130" height="54" rx="10" class="d-oper"/><text x="230" y="37" text-anchor="middle" class="t t-b">Inventario OSS</text><text x="230" y="56" text-anchor="middle" class="t t-s">servicios · TMF638</text>
+  <rect x="315" y="14" width="130" height="54" rx="10" class="d-sis"/><text x="380" y="37" text-anchor="middle" class="t t-b">Productos BSS</text><text x="380" y="56" text-anchor="middle" class="t t-s">inventario · TMF637</text>
+  <rect x="465" y="14" width="130" height="54" rx="10" class="d-sis"/><text x="530" y="37" text-anchor="middle" class="t t-b">Facturación</text><text x="530" y="56" text-anchor="middle" class="t t-s">cargos · TMF678</text>
+  <rect x="615" y="14" width="130" height="54" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/><text x="680" y="37" text-anchor="middle" class="t t-b">Motor de</text><text x="680" y="56" text-anchor="middle" class="t t-s">conciliación</text>
+  <rect x="765" y="14" width="130" height="54" rx="10" class="caja"/><text x="830" y="37" text-anchor="middle" class="t t-b">Bandeja</text><text x="830" y="56" text-anchor="middle" class="t t-s">de casos</text>
+  <g class="vida"><line x1="80" y1="68" x2="80" y2="590"/><line x1="230" y1="68" x2="230" y2="590"/><line x1="380" y1="68" x2="380" y2="590"/><line x1="530" y1="68" x2="530" y2="590"/><line x1="680" y1="68" x2="680" y2="590"/><line x1="830" y1="68" x2="830" y2="590"/></g>
+
+  
+  <text x="88" y="106" class="t t-s">① 02:00 · ONT en línea</text>
+  <text x="88" y="121" class="t t-s">y política de cada sesión</text>
+  <line x1="80" y1="130" x2="228" y2="130" class="ln" style="stroke:var(--d-oper);stroke-width:2.2" marker-end="url(#b11-f2o)"/>
+  <text x="240" y="166" class="t t-s">② 03:00 · servicios activos (state = active)</text>
+  <line x1="230" y1="174" x2="678" y2="174" class="ln" style="stroke:var(--d-oper);stroke-width:2.2" marker-end="url(#b11-f2o)"/>
+  <text x="390" y="210" class="t t-s">③ productos activos, cuenta y precio</text>
+  <line x1="380" y1="218" x2="678" y2="218" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b11-f2s)"/>
+  <text x="540" y="254" class="t t-s">④ cargos del ciclo</text>
+  <line x1="530" y1="262" x2="678" y2="262" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b11-f2s)"/>
+
+  
+  <rect x="590" y="286" width="180" height="52" rx="7" class="caja" style="stroke:var(--warm)"/>
+  <text x="680" y="307" text-anchor="middle" class="t t-s">⑤ normaliza las llaves</text><text x="680" y="324" text-anchor="middle" class="t t-s">y cruza las tres listas</text>
+  <rect x="590" y="350" width="180" height="52" rx="7" class="caja" style="stroke:var(--warm)"/>
+  <text x="680" y="371" text-anchor="middle" class="t t-s">⑥ descarta excepciones</text><text x="680" y="388" text-anchor="middle" class="t t-s">(mudanza en curso)</text>
+
+  
+  <text x="690" y="432" class="t t-s">⑦ un caso por diferencia</text>
+  <line x1="680" y1="440" x2="828" y2="440" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#b11-f2w)"/>
+  <text x="690" y="456" class="t t-xs t-m">casa · monto · dueño · plazo</text>
+  <text x="542" y="488" class="t t-s">⑧ el dueño corrige en su sistema</text>
+  <line x1="830" y1="496" x2="532" y2="496" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b11-f2s)"/>
+
+  
+  <text x="690" y="538" class="t t-s">⑨ la noche siguiente:</text>
+  <text x="690" y="553" class="t t-s">ya cuadra, se cierra</text>
+  <line x1="680" y1="564" x2="828" y2="564" class="ln" style="stroke:var(--good);stroke-width:2.2" marker-end="url(#b11-f2g)"/>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M930 92v176" class="ln" style="stroke:var(--d-oper);stroke-width:3"/><text x="942" y="170" class="k-oper">LECTURA</text><text x="942" y="184" class="t-m">minutos, de noche</text>
+    <path d="M930 284v120" class="ln" style="stroke:var(--warm);stroke-width:3"/><text x="942" y="336" style="fill:var(--warm)">CRUCE</text><text x="942" y="350" class="t-m">minutos</text>
+    <path d="M930 420v86" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="942" y="456" class="k-sis">CASOS</text><text x="942" y="470" class="t-m">horas o días</text>
+    <path d="M930 522v50" class="ln" style="stroke:var(--good);stroke-width:3"/><text x="942" y="545" style="fill:var(--good)">CONFIRMACIÓN</text><text x="942" y="559" class="t-m">la noche siguiente</text>
+  </g>
+  <text x="460" y="610" text-anchor="middle" class="t t-s t-m">Ningún sistema se corrige desde el motor: el motor solo detecta, cuantifica y vuelve a mirar.</text>
+</svg></div><figcaption><b>La conciliación nocturna, mensaje por mensaje.</b> Seis participantes: la red (las OLT y el RADIUS), el inventario del OSS, el inventario de productos del BSS, la facturación, el motor de conciliación y la bandeja de casos; el tiempo corre hacia abajo. En la lectura (① a ④), el inventario del OSS recibe de la red las ONT en línea y las políticas de cada sesión, y el motor pide los servicios activos al OSS, los productos activos al BSS y los cargos del ciclo a la facturación. En el cruce (⑤ y ⑥), el motor normaliza las llaves, cruza las tres listas y descarta las excepciones conocidas, como una mudanza en curso. En los casos (⑦ y ⑧), cada diferencia abre un caso con monto y dueño, y el dueño lo corrige en su sistema. En la confirmación (⑨), la corrida de la noche siguiente comprueba que la diferencia desapareció. A la derecha, cuánto tarda cada fase.</figcaption></figure><div class="prose"><h3>Qué sale del cruce</h3><p>Con tres listas hay siete combinaciones posibles para cada casa, y cada una cuenta una historia distinta:</p><div class="tbl"><table><thead><tr><th>Red</th><th>BSS</th><th>Factura</th><th>Qué significa</th><th>Ejemplo en Las Acacias</th></tr></thead><tbody><tr><td>sí</td><td>sí</td><td>sí</td><td>Todo cuadra (falta comparar el plan y el precio)</td><td>Carmen, casa 214</td></tr><tr><td>sí</td><td>no</td><td>no</td><td>Navega sin contrato: alta de prueba, baja que no llegó a la red o fraude</td><td>Casas 103 y 126</td></tr><tr><td>sí</td><td>sí</td><td>no</td><td>Contrato que no se factura: cuenta mal creada</td><td>Diego Fuentes, casa 221</td></tr><tr><td>sí</td><td>no</td><td>sí</td><td>Raro: el BSS perdió el producto pero la factura sigue (datos rotos)</td><td>—</td></tr><tr><td>no</td><td>sí</td><td>sí</td><td>Facturado sin servicio: baja o mudanza que no se cerró en el BSS</td><td>Casa 140</td></tr><tr><td>no</td><td>no</td><td>sí</td><td>Baja cerrada, pero la facturación siguió cobrando</td><td>Nora Vidal, casa 203</td></tr><tr><td>no</td><td>sí</td><td>no</td><td>Contrato sin red ni factura: pedido trabado o baja a medias</td><td>—</td></tr></tbody></table></div><p>El cruce también compara <b>atributos</b>: la política del BNG contra el plan facturado (la casa 52, de Ana Torres, subió a 500 megas con un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización), el mensaje que cambia la velocidad de una sesión abierta sin cortarla, pero la facturación sigue cobrando «Hogar 200»), el estado (Marcos Ibáñez, en la casa 37, figura suspendido en el BSS: la red debe tenerlo a 1 Mbps y con el portal cautivo, y si no, la suspensión no se ejecutó) y el precio contra el catálogo (una promoción que debía vencer).</p><p>Y hay diferencias que son <b>excepciones conocidas</b>: durante la mudanza de Carmen a Los Pinos, el OSS tiene dos juegos de recursos ocupados por unas horas, uno en cada barrio, y el BSS factura uno solo. El motor no levanta la alarma mientras esa orden de mudanza siga abierta.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Encuentra la fuga</h3></div><p class="hint">Doce casas de Las Acacias, con lo que dice de cada una la red, el CRM y la facturación. Enciende los cruces uno por uno y mira qué filas se marcan; después elige, para cada casa, qué tipo de diferencia es. La lectura suma cuánto se escapa por mes y cuánto habría que devolver.</p><style>
+[id="11-lab-1"] .b11a-venn{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:var(--f-display)}
+[id="11-lab-1"] .b11a-venn .cir{fill:none;stroke-width:2.5}
+[id="11-lab-1"] .b11a-venn .n{font:700 15px var(--f-mono);fill:var(--ink)}
+[id="11-lab-1"] .b11a-venn .n.malo{fill:var(--warm)}
+[id="11-lab-1"] .b11a-venn .n.dev{fill:var(--d-sis)}
+[id="11-lab-1"] .b11a-venn .n.bien{fill:var(--good)}
+[id="11-lab-1"] .b11a-venn .lb{font-size:12px;font-weight:700}
+[id="11-lab-1"] .b11a-wrap{overflow-x:auto}
+[id="11-lab-1"] table.b11a-t{min-width:760px;font-size:.84rem}
+[id="11-lab-1"] .b11a-t td{padding:6px 8px;vertical-align:middle}
+[id="11-lab-1"] .b11a-t td.b11a-casa{font-family:var(--f-display);font-weight:600;white-space:nowrap}
+[id="11-lab-1"] .b11a-t td.b11a-c{font-family:var(--f-mono);font-size:.78rem;border-left:3px solid transparent}
+[id="11-lab-1"] .b11a-t td.b11a-c.marca{background:var(--warm-soft);border-left-color:var(--warm)}
+[id="11-lab-1"] .b11a-t td.b11a-c.marca-p{background:var(--accent-soft);border-left-color:var(--accent)}
+[id="11-lab-1"] .b11a-t select{font-size:.8rem;padding:4px 6px}
+[id="11-lab-1"] .b11a-res{font-size:.78rem;font-family:var(--f-display);display:block;margin-top:3px}
+[id="11-lab-1"] .b11a-res.si{color:var(--good)}
+[id="11-lab-1"] .b11a-res.no{color:var(--warm)}
+[id="11-lab-1"] .b11a-llave{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+</style>
+<div class="btns" role="group" aria-label="Cruces">
+  <button type="button" id="b11a-x1" aria-pressed="false">Red ↔ CRM</button>
+  <button type="button" id="b11a-x2" aria-pressed="false">CRM ↔ facturación</button>
+  <button type="button" id="b11a-x3" aria-pressed="false">Facturación ↔ red</button>
+  <button type="button" id="b11a-x4" aria-pressed="false">Plan y precio</button>
+</div>
+<div class="b11a-llave">Llave del cruce con la red:
+  <div class="btns" role="group" aria-label="Llave del cruce">
+    <button type="button" id="b11a-ks" aria-pressed="true">número de serie de la ONT</button>
+    <button type="button" id="b11a-kp" aria-pressed="false">serie, y si no cruza, el puerto</button>
+  </div>
+</div>
+<svg class="b11a-venn" id="b11a-venn" viewBox="0 0 460 318" role="img" aria-label="Tres círculos, la red, el CRM y la facturación, con cuántas casas caen en cada zona"></svg>
+<div class="b11a-wrap">
+  <table class="b11a-t">
+    <thead><tr><th>Casa</th><th>Red (OLT y RADIUS)</th><th>CRM (producto)</th><th>Facturación (último ciclo)</th><th>Tu diagnóstico</th></tr></thead>
+    <tbody id="b11a-body"></tbody>
+  </table>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="b11a-rev">Revisar mis respuestas</button>
+  <button type="button" id="b11a-sol">Mostrar la solución</button>
+  <button type="button" id="b11a-reset">Empezar de nuevo</button>
+</div>
+<div class="readout texto" id="b11a-out" aria-live="polite"></div>
+<p class="hint">Las tres listas de la madrugada del 3 de abril. Precios de ejemplo, mensuales y con el impuesto incluido; a Carmen se le suman sus llamadas. Las casas sin nombre son vecinos de Las Acacias inventados para este laboratorio.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cruza dos listas en la terminal</h3></div><p>Vas a hacer, con cinco números de serie inventados, lo que el motor de conciliación hace con cien mil: crear la lista de la red y la de la facturación, y pedirle a la computadora lo que está en una y no en la otra. No toca ninguna red ni ningún sistema; los archivos quedan en la carpeta donde abras la terminal.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>Set-Content red.txt EJMP0002D214,EJMP0001A2B3,EJMP0002D103,EJMP0002D221,EJMP0002D126</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Set-Content facturacion.txt EJMP0002D214,EJMP0001A2B3,EJMP0002D140</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Compare-Object (Get-Content red.txt) (Get-Content facturacion.txt)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Add-Content facturacion.txt ejmp0002d221</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Compare-Object (Get-Content red.txt) (Get-Content facturacion.txt)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Remove-Item red.txt,facturacion.txt</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>printf '%s\n' EJMP0002D214 EJMP0001A2B3 EJMP0002D103 EJMP0002D221 EJMP0002D126 &gt; red.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>printf '%s\n' EJMP0002D214 EJMP0001A2B3 EJMP0002D140 &gt; facturacion.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>comm -23 &lt;(sort red.txt) &lt;(sort facturacion.txt)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>comm -13 &lt;(sort red.txt) &lt;(sort facturacion.txt)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>echo ejmp0002d221 &gt;&gt; facturacion.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>comm -23 &lt;(sort red.txt) &lt;(sort facturacion.txt)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>rm red.txt facturacion.txt</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Crea las dos listas con los dos primeros comandos: son archivos de una columna.</span></li><li><span>Corre el cruce. En PowerShell, <code>&lt;=</code> marca lo que solo está en la red y <code>=&gt;</code> lo que solo está en la facturación. En macOS y Linux, <code>comm -23</code> lista lo que solo está en la primera lista y <code>comm -13</code>, lo que solo está en la segunda.</span></li><li><span>Agrega a la facturación la serie <code>ejmp0002d221</code>, en minúsculas, y vuelve a cruzar. ¿La reconoció?</span></li><li><span>Borra los archivos con el último comando.</span></li></ol><p><b>Qué observar:</b> tres series navegan sin factura (las casas 103, 221 y 126) y una se factura sin estar en la red (la 140). Ninguna de las dos listas, por sí sola, muestra ese problema. En el paso 3, <code>comm</code> no reconoce la serie en minúsculas como la misma, y <code>Compare-Object</code> sí, porque compara sin distinguir mayúsculas: dos herramientas, dos resultados con los mismos datos. Por eso el motor normaliza las llaves antes de cruzar. Con millones de filas se usa una base de datos y un cruce en <b>SQL</b> (<i>Structured Query Language</i>, lenguaje de consulta estructurado), pero la idea es exactamente esta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira qué guarda un producto en la Open API TMF637</h3></div><p>Vas a abrir la definición pública de la API de inventario de productos de TM Forum y a buscar los campos que usa un cruce. Solo se lee: es un archivo de texto en GitHub, sin registro.</p><ol class="steps"><li><span>Abre <a href="https://github.com/tmforum-apis/TMF637_ProductInventory/blob/main/TMF637-ProductInventory-v4.0.0.swagger.json" target="_blank" rel="noopener">la definición TMF637 v4.0.0 en GitHub</a>.</span></li><li><span>Busca en la página (Ctrl+F o Cmd+F) <code>"Product": {</code> y recorre sus campos.</span></li><li><span>Busca <code>realizingService</code>, <code>billingAccount</code>, <code>productPrice</code> y <code>terminationDate</code>.</span></li><li><span>Busca <code>ProductStatusType</code> y anota los estados posibles.</span></li></ol><p><b>Qué observar:</b> un producto guarda, en el mismo registro, el servicio técnico que lo realiza (<code>realizingService</code>), la cuenta que lo paga (<code>billingAccount</code>), su precio (<code>productPrice</code>) y su fecha de fin (<code>terminationDate</code>). Son las llaves y los atributos del cruce. Entre los estados verás <code>active</code>, <code>suspended</code> y <code>terminated</code>: un producto <code>terminated</code> con un servicio que sigue activo en el OSS es una baja que no llegó a la red.</p></div></section>
+<section><h2>Controles, indicadores y quién responde</h2><div class="prose"><p>Encontrar una fuga una vez no basta: hay que evitar que vuelva. Para eso el aseguramiento de ingresos se organiza en <b>controles</b> (<i>controls</i>): cruces o revisiones que corren con una frecuencia fija, que tienen un indicador que se mide y un dueño que responde cuando el indicador se sale de su rango.</p><p>TM Forum, la asociación de la industria (capítulo 2), tiene una serie de guías dedicadas a esta disciplina, la <b>GB941</b> (<i>Revenue Assurance</i>), con indicadores y un modelo de madurez. En su mapa de procesos, <b>eTOM</b> (<i>enhanced Telecom Operations Map</i>, mapa mejorado de operaciones de telecomunicaciones), el aseguramiento de ingresos aparece en la gestión de riesgos de la empresa, junto al fraude y la auditoría, no dentro de la facturación. El lugar importa: quien vigila a la facturación no puede depender de ella.</p><p>Un juego mínimo de controles para un operador como Fibra Ejemplo se ve así:</p><div class="tbl"><table><thead><tr><th>Control</th><th>Qué cruza</th><th>Cada cuánto</th><th>Indicador</th><th>Quién corrige</th></tr></thead><tbody><tr><td>Activo sin facturar</td><td>Red, productos del BSS y cargos del ciclo</td><td>Cada noche</td><td>Servicios activos sin cargo</td><td>Facturación o pedidos, según dónde se rompió</td></tr><tr><td>Plan distinto</td><td>Política del BNG y plan facturado</td><td>Cada noche</td><td>Servicios con más velocidad que la cobrada</td><td>Gestión de pedidos</td></tr><tr><td>Bajas completas</td><td>Bajas del BSS y servicios terminados en el OSS</td><td>Cada noche</td><td>Bajas sin desactivar después de 48 horas</td><td>Operaciones (OSS)</td></tr><tr><td>Equipos devueltos</td><td>Bajas, ONT recibidas y cargos de US$60</td><td>Semanal</td><td>Bajas sin equipo ni cargo</td><td>Logística y facturación</td></tr><tr><td>Uso completo</td><td>Registros de la central de voz y registros tarificados</td><td>Por lote</td><td>Registros recibidos frente a facturados</td><td>Mediación</td></tr><tr><td>Descuentos con fin</td><td>Descuentos activos y fechas del catálogo</td><td>Antes de cada ciclo</td><td>Descuentos sin fecha de fin o vencidos</td><td>Mercadeo y catálogo</td></tr><tr><td>Suspensiones ejecutadas</td><td>Clientes suspendidos en el BSS y su política en la red</td><td>Cada noche</td><td>Suspendidos que navegan a toda velocidad</td><td>Cobranza y OSS</td></tr><tr><td>Ajustes manuales</td><td>Notas de crédito y aprobaciones</td><td>Semanal</td><td>Ajustes sin aprobación, por usuario</td><td>Control interno</td></tr></tbody></table></div><p>Tres reglas hacen que esta tabla funcione.</p><p><b>Quien detecta no es quien corrige.</b> El equipo de aseguramiento de ingresos encuentra la diferencia, la cuantifica y abre el caso; el área dueña del proceso lo corrige en su sistema. Si el mismo equipo detectara y corrigiera, nadie se enteraría de que el proceso de origen sigue roto, y la fuga volvería el mes siguiente.</p><p><b>Cada caso lleva monto y plazo.</b> Un caso que dice «hay diferencias en Las Acacias» no se resuelve nunca. Uno que dice «Diego Fuentes, casa 221, cuenta <code>CF-48221</code>, Hogar 500 activo sin cargo desde hace dos ciclos, US$45 por mes, dueño: facturación, plazo: viernes» se resuelve esta semana.</p><p><b>Se mide lo detectado, lo recuperado y lo prevenido.</b> Lo <b>detectado</b> es el valor de las fugas encontradas; lo <b>recuperado</b>, lo que se logró cobrar de lo pasado (a veces se puede refacturar, casi nunca todo); lo <b>prevenido</b>, lo que se habría perdido en los meses siguientes si no se corregía. El indicador que resume todo es la <b>fuga como porcentaje del ingreso</b>: en un operador mediano, un solo punto del ingreso es mucho dinero, y el laboratorio de abajo lo muestra.</p></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 980 490" style="min-width:780px" role="img" aria-label="Diagrama de tres círculos superpuestos: la red, el BSS y la facturación. En el centro, donde están las tres listas, todo cuadra y falta comparar plan y precio. Solo en la red: navega sin contrato. Red y BSS sin factura: contrato sin factura. Red y factura sin BSS: datos rotos. BSS y factura sin red: facturado sin servicio. Solo en el BSS: pedido trabado o baja a medias. Solo en la factura: baja que se sigue cobrando. Las zonas naranjas pierden dinero, las de color tierra cobran de más y hay que devolver, las grises son datos rotos. A la derecha, el área que corrige cada zona.">
+  
+  <circle cx="250" cy="200" r="132" class="caja" style="fill:none;stroke:var(--d-oper);stroke-width:2.5"/>
+  <circle cx="392" cy="200" r="132" class="caja" style="fill:none;stroke:var(--d-sis);stroke-width:2.5"/>
+  <circle cx="321" cy="322" r="132" class="caja" style="fill:none;stroke:var(--muted);stroke-width:2.5"/>
+  <text x="150" y="50" text-anchor="middle" class="t t-b k-oper">Red</text><text x="150" y="66" text-anchor="middle" class="t t-s t-m">OLT y RADIUS</text>
+  <text x="494" y="50" text-anchor="middle" class="t t-b k-sis">BSS</text><text x="494" y="66" text-anchor="middle" class="t t-s t-m">productos activos</text>
+  <text x="321" y="478" text-anchor="middle" class="t t-b">Facturación <tspan class="t-s t-m" font-weight="400">· cargos del ciclo</tspan></text>
+
+  
+  <g class="t t-s t-b" text-anchor="middle">
+    <g style="fill:var(--warm)"><text x="180" y="168">navega sin</text><text x="180" y="183">contrato</text></g>
+    <g style="fill:var(--warm)"><text x="321" y="126">contrato</text><text x="321" y="141">sin factura</text></g>
+    <g style="fill:var(--good)"><text x="321" y="232">todo</text><text x="321" y="247">cuadra</text></g>
+    <g class="t-m"><text x="246" y="296">datos</text><text x="246" y="311">rotos</text></g>
+    <g class="k-sis"><text x="398" y="286">facturado</text><text x="398" y="301">sin</text><text x="398" y="316">servicio</text></g>
+    <g class="t-m"><text x="466" y="168">pedido</text><text x="466" y="183">trabado</text></g>
+    <g class="k-sis"><text x="321" y="402">baja que se</text><text x="321" y="417">sigue cobrando</text></g>
+  </g>
+
+  
+  <text x="600" y="40" class="t t-xs t-b t-m">ZONA</text><text x="800" y="40" class="t t-xs t-b t-m">QUIÉN CORRIGE</text>
+  <line x1="600" y1="50" x2="960" y2="50" class="ln"/>
+  <g class="t t-s">
+    <rect x="600" y="66" width="12" height="12" rx="2" style="fill:var(--warm)"/><text x="620" y="77">Navega sin contrato</text><text x="800" y="77">OSS y fraude</text>
+    <rect x="600" y="104" width="12" height="12" rx="2" style="fill:var(--warm)"/><text x="620" y="115">Contrato sin factura</text><text x="800" y="115">Facturación o pedidos</text>
+    <rect x="600" y="142" width="12" height="12" rx="2" style="fill:var(--d-sis)"/><text x="620" y="153">Facturado sin servicio</text><text x="800" y="153">Atención y facturación</text>
+    <rect x="600" y="180" width="12" height="12" rx="2" style="fill:var(--d-sis)"/><text x="620" y="191">Baja que se sigue cobrando</text><text x="800" y="191">Facturación</text>
+    <rect x="600" y="218" width="12" height="12" rx="2" style="fill:var(--muted)"/><text x="620" y="229">Pedido trabado</text><text x="800" y="229">Gestión de pedidos</text>
+    <rect x="600" y="256" width="12" height="12" rx="2" style="fill:var(--muted)"/><text x="620" y="267">Datos rotos</text><text x="800" y="267">Sistemas</text>
+    <rect x="600" y="294" width="12" height="12" rx="2" style="fill:var(--good)"/><text x="620" y="305">Todo cuadra</text><text x="800" y="305">Comparar plan y precio</text>
+  </g>
+  <line x1="600" y1="330" x2="960" y2="330" class="ln"/>
+  <g class="t t-s">
+    <text x="600" y="358"><tspan style="fill:var(--warm)" font-weight="700">Naranja:</tspan> dinero que se pierde cada mes.</text>
+    <text x="600" y="380"><tspan class="k-sis" font-weight="700">Tierra:</tspan> se cobra de más; hay que devolver.</text>
+    <text x="600" y="402"><tspan class="t-m" font-weight="700">Gris:</tspan> datos que hay que revisar.</text>
+    <text x="600" y="424"><tspan style="fill:var(--good)" font-weight="700">Verde:</tspan> cuadra la presencia; falta el precio.</text>
+  </g>
+</svg></div><figcaption><b>Siete combinaciones, siete historias.</b> Tres círculos que se superponen: la red, el BSS y la facturación. Cada una de las siete zonas tiene su nombre y su color: en el centro, donde están las tres, todo cuadra; donde están la red y el BSS sin la factura, el contrato que no se factura; donde está solo la red, el servicio sin contrato; donde están el BSS y la factura sin la red, el facturado sin servicio; y así las demás. Las zonas en naranja son dinero que se pierde; las de color tierra, dinero que se cobra de más y hay que devolver; la gris, datos rotos que hay que revisar. A la derecha, el área que corrige cada zona.</figcaption></figure><div class="prose"><p>Mueve los números de un operador y mira qué significa un punto de fuga en un año, y cuánto cambia si se detecta en un mes o en doce.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuánto se pierde</h3></div><p class="hint">Mueve el número de clientes, el ingreso promedio por cliente, el porcentaje de fuga y los meses que tarda en detectarse. Mira cuánto dinero se escapa en un año, cuánto se recupera y cuánto se pierde para siempre, y compáralo con lo que cuesta un equipo de aseguramiento de ingresos.</p><style>
+[id="11-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="11-lab-2"] svg .eje{stroke:var(--line);stroke-width:1}
+[id="11-lab-2"] svg .tx{fill:var(--muted);font-size:12px}
+[id="11-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="11-lab-2"] svg .perd{fill:var(--warm)}
+[id="11-lab-2"] svg .rec{fill:var(--good)}
+[id="11-lab-2"] svg .prev{fill:none;stroke:var(--good);stroke-width:1.5;stroke-dasharray:3 3}
+[id="11-lab-2"] svg .det{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+[id="11-lab-2"] svg .acum{fill:none;stroke:var(--warm);stroke-width:2.5}
+</style>
+<div class="ctls">
+  <label class="ctl">Clientes <output id="b11b-nv">100.000</output><input type="range" id="b11b-n" min="0" max="5" step="1" value="3" aria-label="Número de clientes"></label>
+  <label class="ctl">Ingreso promedio por cliente al mes <output id="b11b-av">US$35</output><input type="range" id="b11b-a" min="20" max="60" step="1" value="35" aria-label="Ingreso promedio por cliente al mes, en dólares"></label>
+  <label class="ctl">Fuga, % del ingreso <output id="b11b-pv">1,5 %</output><input type="range" id="b11b-p" min="0" max="5" step="0.1" value="1.5" aria-label="Porcentaje del ingreso que se escapa"></label>
+  <label class="ctl">Meses hasta detectarla <output id="b11b-mv">12</output><input type="range" id="b11b-m" min="1" max="24" step="1" value="12" aria-label="Meses que tarda en detectarse la fuga"></label>
+  <label class="ctl">Se recupera de lo pasado <output id="b11b-rv">20 %</output><input type="range" id="b11b-r" min="0" max="100" step="5" value="20" aria-label="Porcentaje de lo perdido que se logra refacturar"></label>
+  <label class="ctl">Costo anual del equipo de aseguramiento <output id="b11b-cv">US$150.000</output><input type="range" id="b11b-c" min="50000" max="500000" step="10000" value="150000" aria-label="Costo anual del equipo de aseguramiento de ingresos, en dólares"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b11b-g" viewBox="0 0 680 270" role="img" aria-label="Fuga de cada mes durante dos años: en naranja lo que se pierde antes de detectarla, en verde punteado lo que se evita después"></svg></div>
+<div class="readout texto" id="b11b-out" aria-live="polite"></div>
+<p class="hint">Todos los números son de ejemplo. La fuga se mide sobre el ingreso facturable sin impuestos, y el gráfico supone que, una vez detectada, la causa se corrige y la fuga se detiene.</p></div></section>
+<section><h2>Fraude de suscripción, de identidad e interno</h2><div class="prose"><p>Una fuga es un error; el <b>fraude</b> (<i>fraud</i>) es intencional. Alguien usa el servicio sabiendo que no lo va a pagar, o se lo carga a otro. En la fibra residencial aparecen tres tipos.</p><p><b>Fraude de suscripción</b> (<i>subscription fraud</i>). Alguien contrata con la idea de no pagar nunca: usa el servicio dos o tres meses, mientras corren los avisos y la suspensión, y desaparece con la ONT. La señal típica es el <b>impago de la primera factura</b> (<i>first payment default</i>): un cliente que no paga ni una sola vez no es un moroso, es casi siempre un fraude. Un alta como la de Carmen, por la web, pasadas las 20:00 de un martes, sin vendedor que vea a la persona, es cómoda para el cliente honesto y también para el que no lo es.</p><p><b>Fraude de identidad</b> (<i>identity fraud</i>). Una variante del anterior en que el contrato se firma con los datos de otra persona, real, que se entera cuando le llega la cobranza. Por eso el alta valida la identidad antes de aceptar el pedido (capítulos 3 y 5): documento, dirección, a veces una foto o una verificación contra una fuente externa.</p><p><b>Uso indebido del servicio.</b> El cliente paga, pero usa el servicio de una forma que el contrato no permite: revende un plan residencial a todo un edificio, o alguien conecta una ONT clonada, con la serie de otro cliente, en otra caja. Las señales salen de la red: una serie que aparece en dos puertos, una cuenta con un tráfico enorme y constante las 24 horas.</p><p>El <b>fraude interno</b> (<i>internal fraud</i>) es el más incómodo, porque lo comete alguien de la casa: un técnico que deja activa un alta «de prueba» para un vecino, un vendedor que carga un descuento sin autorización, alguien de atención que aplica notas de crédito a conocidos, un empleado que cierra una baja en el BSS pero no en la red. Se combate con tres herramientas. La <b>segregación de funciones</b> (<i>segregation of duties</i>): quien vende no aprueba el descuento, y quien aprueba un ajuste no es quien lo carga. El <b>registro de auditoría</b> (<i>audit log</i>): cada cambio queda anotado con quién lo hizo, cuándo y desde dónde. Y los <b>topes con doble aprobación</b>: un ajuste chico lo aprueba el supervisor; uno grande, dos personas.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 560" style="min-width:760px" role="img" aria-label="Flujo de un alta sospechosa. Venta: el canal web envía un alta con documento, dirección y plan a la gestión de pedidos, que pide una evaluación al motor de reglas de fraude. Evaluación: el motor revisa reglas como tres altas con el mismo documento en un mes, una dirección con impagos o un correo recién creado, calcula un puntaje y responde aprobar, revisar o rechazar. Revisión: el alta dudosa pasa a la bandeja del analista, que llama al cliente, pide el documento y la aprueba. Entrega: solo el alta aprobada baja al OSS como orden de servicio. Abajo, el costo de equivocarse en cada sentido.">
+  <defs>
+    <marker id="b11-f4s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b11-f4w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="b11-f4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b11-f4m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <rect x="15" y="14" width="130" height="54" rx="10" class="caja"/><text x="80" y="37" text-anchor="middle" class="t t-b">Canal web</text><text x="80" y="56" text-anchor="middle" class="t t-s">el cliente</text>
+  <rect x="185" y="14" width="130" height="54" rx="10" class="d-sis"/><text x="250" y="37" text-anchor="middle" class="t t-b">Pedidos</text><text x="250" y="56" text-anchor="middle" class="t t-s">BSS</text>
+  <rect x="355" y="14" width="130" height="54" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/><text x="420" y="37" text-anchor="middle" class="t t-b">Motor de reglas</text><text x="420" y="56" text-anchor="middle" class="t t-s">fraude</text>
+  <rect x="525" y="14" width="130" height="54" rx="10" class="caja"/><text x="590" y="37" text-anchor="middle" class="t t-b">Analista</text><text x="590" y="56" text-anchor="middle" class="t t-s">bandeja de fraude</text>
+  <rect x="695" y="14" width="130" height="54" rx="10" class="d-oper"/><text x="760" y="37" text-anchor="middle" class="t t-b">OSS</text><text x="760" y="56" text-anchor="middle" class="t t-s">fuera del BSS</text>
+  <g class="vida"><line x1="80" y1="68" x2="80" y2="470"/><line x1="250" y1="68" x2="250" y2="470"/><line x1="420" y1="68" x2="420" y2="470"/><line x1="590" y1="68" x2="590" y2="470"/><line x1="760" y1="68" x2="760" y2="470"/></g>
+
+  <text x="88" y="106" class="t t-s">① alta: documento,</text><text x="88" y="121" class="t t-s">dirección y plan</text>
+  <line x1="80" y1="130" x2="248" y2="130" class="ln" style="stroke-width:2.2" marker-end="url(#b11-f4m)"/>
+  <text x="258" y="158" class="t t-s">② pide evaluación</text>
+  <line x1="250" y1="166" x2="418" y2="166" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b11-f4s)"/>
+  <rect x="330" y="182" width="180" height="70" rx="7" class="caja" style="stroke:var(--warm)"/>
+  <text x="420" y="201" text-anchor="middle" class="t t-s">③ reglas: mismo documento,</text>
+  <text x="420" y="218" text-anchor="middle" class="t t-s">dirección con impagos,</text>
+  <text x="420" y="235" text-anchor="middle" class="t t-s">correo recién creado…</text>
+  <text x="262" y="280" class="t t-s">④ puntaje: revisar</text>
+  <line x1="420" y1="288" x2="252" y2="288" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#b11-f4w)"/>
+  <text x="262" y="304" class="t t-xs t-m">(aprobar · revisar · rechazar)</text>
+  <text x="262" y="336" class="t t-s">⑤ alta en revisión</text>
+  <line x1="250" y1="344" x2="588" y2="344" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b11-f4s)"/>
+  <text x="262" y="384" class="t t-s">⑥ llamó y vio el documento: aprobada</text>
+  <line x1="590" y1="392" x2="252" y2="392" class="ln" style="stroke-width:2.2" marker-end="url(#b11-f4m)"/>
+  <text x="262" y="432" class="t t-s">⑦ orden de servicio</text>
+  <line x1="250" y1="440" x2="758" y2="440" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b11-f4s)"/>
+
+  <g class="t t-xs t-b">
+    <path d="M860 92v84" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="872" y="128" class="k-sis">VENTA</text><text x="872" y="142" class="t-m">segundos</text>
+    <path d="M860 184v124" class="ln" style="stroke:var(--warm);stroke-width:3"/><text x="872" y="240" style="fill:var(--warm)">EVALUACIÓN</text><text x="872" y="254" class="t-m">menos de 1 s</text>
+    <path d="M860 324v80" class="ln" style="stroke:var(--muted);stroke-width:3"/><text x="872" y="360">REVISIÓN</text><text x="872" y="374" class="t-m">horas</text>
+    <path d="M860 420v34" class="ln" style="stroke:var(--d-oper);stroke-width:3"/><text x="872" y="436" class="k-oper">ENTREGA</text><text x="872" y="450" class="t-m">al OSS</text>
+  </g>
+
+  <rect x="15" y="490" width="470" height="56" rx="8" class="caja" style="stroke:var(--warm)"/>
+  <text x="30" y="512" class="t t-s t-b" style="fill:var(--warm)">Dejar pasar un fraude</text>
+  <text x="30" y="530" class="t t-s">ONT perdida (US$60) y meses de servicio sin cobrar</text>
+  <rect x="505" y="490" width="480" height="56" rx="8" class="caja"/>
+  <text x="520" y="512" class="t t-s t-b">Rechazar a un cliente honesto (falso positivo)</text>
+  <text x="520" y="530" class="t t-s">una venta perdida y un vecino que cuenta que lo trataron mal</text>
+</svg></div><figcaption><b>Un alta sospechosa, mensaje por mensaje.</b> Cinco participantes: el canal web, la gestión de pedidos, el motor de reglas de fraude, la bandeja del analista y el OSS. En la venta (① y ②), el cliente envía un alta y el pedido pide una evaluación. En la evaluación (③ y ④), el motor revisa reglas como «tres altas con el mismo documento en un mes» o «dirección ya marcada por impago», calcula un puntaje y decide: aprobar, revisar o rechazar. En la revisión (⑤ y ⑥), un alta dudosa va a la bandeja; el analista llama, pide un documento y decide. En la entrega (⑦), solo un alta aprobada baja al OSS como orden de servicio. A la derecha, el costo de equivocarse en cada sentido: dejar pasar un fraude o perder un cliente honesto.</figcaption></figure><div class="prose"><p>El motor no corta solo: manda las dudas a una persona. Un falso positivo, un cliente honesto tratado como sospechoso, también cuesta una venta. El equilibrio entre dejar pasar fraudes y espantar clientes es la decisión central de cualquier sistema antifraude. Las reglas, los modelos que asignan el puntaje y la decisión en tiempo real son tema del curso <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude</a>; aquí basta con saber que su resultado entra al pedido como una validación más, y que el aseguramiento de ingresos mira lo que pasa después: cuántas altas aprobadas terminaron en impago de la primera factura.</p></div></section>
+<section><h2>El fraude telefónico</h2><div class="prose"><p>La telefonía tiene sus propios fraudes, y el capítulo 22 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">«Voz sobre IP»</a>, los explica. En resumen: el <b>IRSF</b> (<i>International Revenue Share Fraud</i>, fraude de reparto de ingresos internacional), en que alguien entra a una línea, casi siempre adivinando la clave de una central telefónica de empresa, y hace miles de llamadas a números internacionales de tarifa alta de los que cobra una parte; las llamadas perdidas que invitan a devolver la llamada a uno de esos números, y el desvío de llamadas internacionales disfrazadas de locales.</p><p>Para el BSS, lo que importa es dónde aparece el daño: en la mediación y en la factura. La línea fija de Carmen, <code>(02) 555-0148</code>, paga las llamadas internacionales «según destino». Si alguien la usara para cuatrocientas llamadas a un destino caro en una madrugada, Carmen no podría pagar la factura, y el operador igual tendría que pagarle esas llamadas al operador internacional. Las defensas del lado del negocio son tres: un <b>límite de gasto por línea</b> (<i>spending limit</i>) que bloquea el destino cuando se supera; destinos de alto riesgo cerrados por defecto, que el cliente abre si los necesita, y un control que vigila los registros de llamadas que salen de la mediación (capítulo 6) y alerta cuando una línea se comporta muy distinto de su costumbre.</p></div></section>
+<section><h2>Cambios de precio y de catálogo: la fuga que se crea sola</h2><div class="prose"><p>Hay fugas que nadie provoca: aparecen cuando el negocio cambia y algún sistema no se entera. Los cambios de precio y de catálogo son la fuente más común, porque tocan muchas reglas a la vez y casi siempre con apuro.</p><p><b>El precio copiado.</b> Si el precio vive en el catálogo y además en una tabla de la facturación, un aumento que se carga en un solo lugar hace que los clientes nuevos firmen un precio y se les cobre otro (el caso real del capítulo 1). La cura es de arquitectura: el precio tiene un solo dueño, el catálogo del capítulo 4, y los demás lo leen.</p><p><b>La promoción sin fin.</b> La promoción web de diciembre de Fibra Ejemplo da un 25 % de descuento los tres primeros meses. Ese «tres meses» tiene que estar en el catálogo como una regla con fecha de fin, calculada para cada cliente desde su alta. Si se cargó como un descuento abierto, o si un vendedor la aplicó a mano como ajuste, el descuento sigue para siempre. A Carmen le corresponde pagar US$39 los tres primeros meses y US$52 desde el cuarto; con la promoción eterna, paga US$117 menos en su primer año, y US$156 menos cada año siguiente.</p><p><b>Los planes viejos y las reglas generales.</b> Si se sube el precio «de todos los planes», hay que decidir qué pasa con los clientes de planes que ya no se venden, y dejarlo escrito en el catálogo: lo que no se decide se resuelve solo, casi siempre a favor del cliente.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:700px" role="img" aria-label="Barras de los doce meses del primer año de Carmen. Los meses 1 a 3 valen 39 dólares en los dos escenarios por la promoción web del 25 por ciento. Desde el mes 4, con la fecha de fin bien cargada, la barra llega a 52 dólares; sin la fecha de fin, se queda en 39. La diferencia, en naranja, es de 13 dólares por mes durante nueve meses: 117 dólares en el primer año. Precios con el impuesto incluido, sin las llamadas. Abajo, el control que la detecta: la lista de descuentos activos con su fecha de fin, revisada antes de cada ciclo.">
+  <text x="20" y="30" class="t t-xs t-b t-m">«HOGAR 500 + VOZ» · US$ POR MES, IMPUESTO INCLUIDO</text>
+  <g class="t t-s">
+    <rect x="460" y="18" width="14" height="14" rx="2" class="d-sis"/><text x="480" y="30">lo que paga Carmen con la promoción eterna</text>
+    <rect x="460" y="40" width="14" height="14" rx="2" style="fill:var(--warm)"/><text x="480" y="52">lo que el operador deja de cobrar</text>
+  </g>
+  
+  <line x1="70" y1="320" x2="870" y2="320" class="ln"/>
+  <g class="ln ln-d" style="stroke:var(--line)"><line x1="70" y1="164" x2="870" y2="164"/><line x1="70" y1="112" x2="870" y2="112"/></g>
+  <g class="t t-s t-m" text-anchor="end"><text x="62" y="324">0</text><text x="62" y="168">39</text><text x="62" y="116">52</text></g>
+
+  <g class="d-sis">
+    <rect x="84" y="164" width="44" height="156"/><rect x="150" y="164" width="44" height="156"/><rect x="216" y="164" width="44" height="156"/>
+    <rect x="282" y="164" width="44" height="156"/><rect x="348" y="164" width="44" height="156"/><rect x="414" y="164" width="44" height="156"/>
+    <rect x="480" y="164" width="44" height="156"/><rect x="546" y="164" width="44" height="156"/><rect x="612" y="164" width="44" height="156"/>
+    <rect x="678" y="164" width="44" height="156"/><rect x="744" y="164" width="44" height="156"/><rect x="810" y="164" width="44" height="156"/>
+  </g>
+  <g style="fill:var(--warm);opacity:.85">
+    <rect x="282" y="112" width="44" height="52"/><rect x="348" y="112" width="44" height="52"/><rect x="414" y="112" width="44" height="52"/>
+    <rect x="480" y="112" width="44" height="52"/><rect x="546" y="112" width="44" height="52"/><rect x="612" y="112" width="44" height="52"/>
+    <rect x="678" y="112" width="44" height="52"/><rect x="744" y="112" width="44" height="52"/><rect x="810" y="112" width="44" height="52"/>
+  </g>
+  <g class="t t-s" text-anchor="middle">
+    <text x="106" y="340">1</text><text x="172" y="340">2</text><text x="238" y="340">3</text><text x="304" y="340">4</text><text x="370" y="340">5</text><text x="436" y="340">6</text>
+    <text x="502" y="340">7</text><text x="568" y="340">8</text><text x="634" y="340">9</text><text x="700" y="340">10</text><text x="766" y="340">11</text><text x="832" y="340">12</text>
+  </g>
+  <text x="470" y="358" text-anchor="middle" class="t t-xs t-m">MES DEL PRIMER AÑO</text>
+
+  <path d="M84 150h176" class="ln" style="stroke-width:1.6"/><path d="M84 146v8M260 146v8" class="ln" style="stroke-width:1.6"/>
+  <text x="172" y="140" text-anchor="middle" class="t t-s">promoción: 25 % × 3 meses</text>
+  <path d="M282 100h572" class="ln" style="stroke:var(--warm);stroke-width:1.6"/><path d="M282 96v8M854 96v8" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+  <text x="568" y="90" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">sin fecha de fin: US$13 × 9 meses = US$117 en el primer año</text>
+
+  <rect x="20" y="374" width="860" height="36" rx="8" class="caja"/>
+  <text x="36" y="397" class="t t-s"><tspan font-weight="700">Control:</tspan> antes de cada ciclo, la lista de descuentos activos con su fecha de fin; los vencidos o sin fecha van a un caso.</text>
+</svg></div><figcaption><b>La promoción de Carmen, con fecha de fin y sin ella.</b> Doce barras, una por cada mes del primer año de Carmen. Las tres primeras valen US$39 en los dos escenarios. Desde el cuarto mes, con la fecha de fin bien cargada, las barras suben a US$52; sin la fecha de fin, se quedan en US$39. La diferencia, en naranja, son US$13 por mes durante nueve meses: US$117 en el primer año solo por Carmen. Precios con el impuesto incluido, sin las llamadas. Abajo, el control que la habría detectado: la lista de descuentos activos con su fecha de fin, revisada antes de cada ciclo.</figcaption></figure><div class="prose"><p>El control para todo esto es el mismo, y conviene hacerlo costumbre: <b>ningún cambio de precio o de catálogo sale sin una comparación antes y después.</b> Antes del cambio, se corre el ciclo de prueba con una muestra de facturas (capítulo 7). Después del primer ciclo con el precio nuevo, se compara, plan por plan, el precio efectivamente facturado con el del catálogo, y se lista todo descuento activo cuya fecha de fin ya pasó o no existe.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región lanzó una promoción de bienvenida con un descuento por unos meses. En la web se cargó bien, con fecha de fin. En las sucursales, para no esperar a que sistemas la configurara, los vendedores la aplicaron como un ajuste manual en cada cuenta, sin fecha de fin. Nadie lo notó durante más de un año: el ingreso del plan solo parecía un poco más bajo de lo previsto. Lo encontró un control nuevo que listaba los descuentos activos sin fecha de fin. La corrección tuvo dos partes: avisar a los clientes y quitar el descuento desde el ciclo siguiente, sin cobrar lo pasado, y cambiar la regla para que ningún descuento manual se pudiera cargar sin fecha de fin ni sin la aprobación de un supervisor.</p></div></section>
+<section><h2>Auditorías y cómo prepararse</h2><div class="prose"><p>Tarde o temprano alguien de afuera pregunta si los ingresos son los que deberían ser: la <b>auditoría interna</b> (<i>internal audit</i>), el área que revisa por encargo del directorio que los procesos funcionen; la <b>auditoría externa</b> (<i>external audit</i>), la firma que certifica los estados financieros; o el regulador, que revisa que el operador cobre lo que dice su contrato y nada más. Las tres quieren ver <b>evidencia</b> (<i>evidence</i>), no promesas.</p><p>Lo que suelen pedir:</p><ul><li><b>El mapa de controles</b>: qué riesgos tiene la cadena de la orden al cobro, qué control cubre cada uno y qué riesgos no tienen control.</li><li><b>La evidencia de cada corrida</b>: que el cruce de la noche del 14 de marzo corrió, con cuántas filas, cuántas diferencias y qué se hizo con cada una.</li><li><b>Una muestra recalculada</b>: el auditor elige facturas al azar y las recalcula a mano desde el catálogo, el contrato y el uso. Si su cuenta no coincide con la factura, alguien tiene que explicar por qué.</li><li><b>Los cambios y los accesos</b>: quién cambió precios o promociones, con qué aprobación, y quién puede cargar ajustes o borrar deudas.</li></ul><p>Prepararse no es un esfuerzo de la semana anterior: es dejar el rastro mientras se trabaja. Cada control guarda su resultado y no lo pisa con la corrida siguiente. Cada excepción conocida, como la mudanza de Carmen, tiene una razón escrita y una fecha de vencimiento. Cada caso cerrado dice qué se corrigió y dónde.</p></div><div class="ml"><b>En la práctica</b><p>Las fugas las ve primero quien está más cerca. Si en atención un cliente dice «navego, pero nunca me llegó una factura», no es un cliente con suerte: es un caso para abrir. Si eres técnico, no dejes un alta «de prueba» funcionando ni un puerto ocupado después de una baja. Si estás en ventas, no apliques un descuento a mano sin fecha de fin, aunque el sistema te deje. Y si estás en mercadeo, antes de lanzar un plan o subir un precio, pregunta qué pasa con los clientes de los planes viejos y qué control va a comprobar, después del primer ciclo, que se cobró lo que se quería cobrar.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que define toda la disciplina: <b>las fugas viven entre sistemas, y se encuentran cruzando listas, no mirando una sola.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre una fuga de ingresos y un fraude?</summary><p>La fuga es un error de proceso o de sistemas: un servicio entregado que no se cobra, o se cobra mal, sin que nadie lo haya querido. El fraude es intencional: alguien usa el servicio sabiendo que no lo pagará, o se lo carga a otro.</p></details><details><summary>¿Por qué un cliente facturado sin servicio también es un problema, si el dinero entra?</summary><p>Porque el cliente terminará descubriéndolo, reclamará la devolución y probablemente se irá; además, cobrar un servicio no entregado puede ser una infracción ante el regulador.</p></details><details><summary>Una casa aparece en la red y en el BSS, pero no en la facturación. ¿Qué significa y quién lo corrige?</summary><p>Es un contrato activo que no se factura, por ejemplo por una cuenta de facturación mal creada. Lo corrige facturación (o pedidos, si el problema nació en el alta); el equipo de aseguramiento de ingresos lo detecta y abre el caso.</p></details><details><summary>¿Por qué la casa 231 aparece como dos alarmas si cruzas solo por número de serie?</summary><p>Porque la ONT instalada tiene una serie y la orden se cargó con otra: el cruce ve una ONT sin contrato y un contrato sin ONT. Es un falso positivo por un error de dato; se evita normalizando las llaves y probando una segunda llave, como el puerto o la dirección.</p></details><details><summary>¿Por qué el área que detecta una fuga no debería corregirla ella misma?</summary><p>Porque así el área dueña del proceso se entera de que su proceso está roto y lo arregla en el origen; si el detector corrige en silencio, la fuga vuelve el mes siguiente.</p></details><details><summary>La promoción de Carmen quedó sin fecha de fin. ¿Cuánto deja de cobrar el operador en su primer año?</summary><p>US$13 por mes desde el cuarto mes, es decir, nueve meses: US$117.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <i>join</i> en SQL y qué diferencia hay entre un <i>inner join</i>, un <i>left join</i> y un <i>full outer join</i> cuando se cruzan dos tablas?<small>Pista: busca «tipos de JOIN en SQL con diagramas».</small></li><li>¿Cómo autentica una OLT a una ONT GPON (por número de serie, por contraseña o por LOID) y qué tan fácil es clonar una?<small>Pista: busca «GPON ONU authentication serial number password LOID».</small></li><li>¿Qué es la ley Sarbanes-Oxley (SOX) y por qué obliga a muchas empresas a documentar y probar sus controles sobre los ingresos?</li><li>¿Qué dice la norma contable NIIF 15 (IFRS 15) sobre cuándo se reconoce un ingreso, y qué cambia cuando la instalación se regala a cambio de una permanencia?<small>Pista: busca «NIIF 15 telecomunicaciones obligaciones de desempeño».</small></li><li>¿Qué es el modelo de las tres líneas del Instituto de Auditores Internos y dónde quedaría en él un equipo de aseguramiento de ingresos?<small>Pista: busca «modelo de las tres líneas IIA 2020».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">BSS: del producto a la factura, capítulo 34 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP, capítulo 22 de Cómo funciona un telco (el fraude telefónico) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Revenue_assurance" target="_blank" rel="noopener">Revenue assurance (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF637_ProductInventory" target="_blank" rel="noopener">TMF637 Product Inventory, la Open API de inventario de productos (GitHub de TM Forum, inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude, el curso de reglas y modelos de fraude <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const OPC=[['','— elige —'],['ok','Todo cuadra'],['activo','Activo sin facturar'],['plan','Cobra un plan menor'],['desc','Descuento vencido que sigue'],['fact','Facturado sin servicio'],['dato','Error de dato, no de dinero']];
+  // r: está en la red; c: producto vivo en el CRM; f: tiene cargo; sk: la serie no cruza; at: diferencia de atributo
+  const D=[
+    {casa:'214 · Carmen Díaz',red:'EJMP0002D214 · PLAN-500',crm:'Hogar 500 + Voz · activo',fac:'Hogar 500 + Voz · US$52 + llamadas',r:1,c:1,f:1,ok:'ok',m:0,d:0,ex:'Las tres listas coinciden en el plan, y la promoción de diciembre terminó a tiempo: desde la factura de marzo paga el precio completo.'},
+    {casa:'14 Los Sauces · Elena Paredes',red:'EJMP0001A2B3 · PLAN-500',crm:'Hogar 500 · activo',fac:'Hogar 500 · US$45',r:1,c:1,f:1,ok:'ok',m:0,d:0,ex:'El cambio de 200 a 500 de noviembre llegó a la red y a la facturación: cuadra.'},
+    {casa:'37 · Marcos Ibáñez',red:'EJMP0001C37A · suspendido, 1 Mbps',crm:'Hogar 500 · suspendido por mora',fac:'Hogar 500 · US$45 · factura de marzo vencida',r:1,c:1,f:1,ok:'ok',m:0,d:0,ex:'La suspensión que pidió el BSS sí se ejecutó en la red. Una deuda vencida es tema de cobranza, no una fuga.'},
+    {casa:'52 · Ana Torres',red:'EJMP0001A052 · PLAN-500',crm:'Hogar 500 · activo',fac:'Hogar 200 · US$30',r:1,c:1,f:1,at:1,ok:'plan',m:15,d:0,ex:'El CoA subió la velocidad a 500, pero la facturación sigue cobrando Hogar 200: US$15 por mes de menos.'},
+    {casa:'103',red:'EJMP0002D103 · PLAN-1000',crm:'— sin registro',fac:'—',r:1,c:0,f:0,ok:'activo',m:65,d:0,ex:'Navega a 1.000 megas sin contrato ni factura: un alta de prueba olvidada o una conexión indebida. US$65 por mes.'},
+    {casa:'126',red:'EJMP0002D126 · PLAN-200',crm:'Hogar 200 · baja cerrada',fac:'—',r:1,c:0,f:0,ok:'activo',m:30,d:0,ex:'La baja se cerró en el BSS, que dejó de facturar, pero nunca llegó a la red: navega gratis. US$30 por mes.'},
+    {casa:'140',red:'— puerto libre',crm:'Hogar 200 · activo',fac:'Hogar 200 · US$30',r:0,c:1,f:1,ok:'fact',m:0,d:30,ex:'Se mudó y el OSS liberó el puerto, pero el contrato siguió vivo: paga US$30 por un servicio que no tiene.'},
+    {casa:'190',red:'EJMP0002D190 · PLAN-200',crm:'Hogar 200 · activo',fac:'Hogar 200 · US$30',r:1,c:1,f:1,ok:'ok',m:0,d:0,ex:'Cuadra en todo.'},
+    {casa:'201',red:'EJMP0002D201 · PLAN-500',crm:'Hogar 500 · promo vencida hace 5 meses',fac:'Hogar 500 · US$33,75 (−25 %)',r:1,c:1,f:1,at:1,ok:'desc',m:11.25,d:0,ex:'La promoción del 25 % debía terminar al tercer mes y sigue aplicada: US$11,25 por mes de menos.'},
+    {casa:'203 · Nora Vidal',red:'— sin ONT',crm:'Hogar 200 · baja cerrada',fac:'Hogar 200 · US$30',r:0,c:0,f:1,ok:'fact',m:0,d:30,ex:'La baja se cerró en el CRM y en la red, pero la facturación no se enteró y siguió cobrando: US$30 a devolver.'},
+    {casa:'221 · Diego Fuentes',red:'EJMP0002D221 · PLAN-500',crm:'Hogar 500 · activo · CF-48221',fac:'— la cuenta nunca entró al ciclo',r:1,c:1,f:0,ok:'activo',m:45,d:0,ex:'Tiene contrato, pero la cuenta de facturación quedó mal creada y el ciclo la salta: US$45 por mes.'},
+    {casa:'231',red:'EJMP0002E531 · PLAN-200',crm:'Hogar 200 · activo · ONT EJMP0002E351',fac:'Hogar 200 · US$30',r:1,c:1,f:1,sk:1,ok:'dato',m:0,d:0,ex:'La ONT instalada es la E531 y la orden se cargó con la E351. El cliente paga lo que usa: hay que corregir el dato, no cobrar nada.'}
+  ];
+  const st={x:[false,false,false,false],key:'serie',resp:D.map(()=>''),rev:false};
+  const fmt=v=>{const t=v.toFixed(v%1?2:0).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return 'US$'+t.join(',');};
+  function presencia(o){ // con la llave de serie, la casa 231 se parte en dos
+    if(o.sk&&st.key==='serie') return [{r:1,c:0,f:0},{r:0,c:1,f:1}];
+    return [{r:o.r,c:o.c,f:o.f}];
+  }
+  function marcas(o){
+    const m={red:'',crm:'',fac:''};
+    const P=presencia(o);
+    const dif=(a,b)=>P.some(p=>p[a]!==p[b]);
+    if(st.x[0]&&dif('r','c')){m.red='marca';m.crm='marca';}
+    if(st.x[1]&&dif('c','f')){m.crm='marca';m.fac='marca';}
+    if(st.x[2]&&dif('f','r')){m.fac='marca';m.red='marca';}
+    if(st.x[3]&&o.at){m.crm=m.crm||'marca-p';m.fac=m.fac||'marca-p';}
+    return m;
+  }
+  function tabla(){
+    $('#b11a-body').innerHTML=D.map((o,i)=>{
+      const m=marcas(o);
+      const sel='<select id="b11a-s'+i+'" aria-label="Diagnóstico de la casa '+o.casa+'">'+OPC.map(p=>'<option value="'+p[0]+'"'+(st.resp[i]===p[0]?' selected':'')+'>'+p[1]+'</option>').join('')+'</select>';
+      let res='';
+      if(st.rev&&st.resp[i]){const bien=st.resp[i]===o.ok;res='<span class="b11a-res '+(bien?'si':'no')+'">'+(bien?'✓ ':'✗ ')+o.ex+'</span>';}
+      return '<tr><td class="b11a-casa">'+o.casa+'</td><td class="b11a-c '+m.red+'">'+o.red+'</td><td class="b11a-c '+m.crm+'">'+o.crm+'</td><td class="b11a-c '+m.fac+'">'+o.fac+'</td><td>'+sel+res+'</td></tr>';
+    }).join('');
+    D.forEach((o,i)=>$('#b11a-s'+i).addEventListener('change',e=>{st.resp[i]=e.target.value;st.rev=false;todo();}));
+  }
+  function venn(){
+    const z={};['100','010','001','110','101','011','111'].forEach(k=>z[k]=0);
+    D.forEach(o=>presencia(o).forEach(p=>{const k=''+p.r+p.c+p.f;if(z[k]!==undefined)z[k]++;}));
+    const cls={'100':'malo','110':'malo','011':'dev','001':'dev','111':'bien','010':'','101':''};
+    const pos={'100':[120,110],'010':[340,110],'001':[230,262],'110':[230,82],'101':[168,196],'011':[292,196],'111':[230,160]};
+    let h='<circle cx="180" cy="120" r="95" class="cir" style="stroke:var(--d-oper)"/><circle cx="280" cy="120" r="95" class="cir" style="stroke:var(--d-sis)"/><circle cx="230" cy="205" r="95" class="cir" style="stroke:var(--muted)"/>';
+    h+='<text x="60" y="22" class="lb" style="fill:var(--d-oper)">Red</text><text x="400" y="22" text-anchor="end" class="lb" style="fill:var(--d-sis)">CRM</text><text x="230" y="314" text-anchor="middle" class="lb" style="fill:var(--muted)">Facturación</text>';
+    Object.keys(pos).forEach(k=>{h+='<text x="'+pos[k][0]+'" y="'+(pos[k][1]+5)+'" text-anchor="middle" class="n '+cls[k]+'">'+z[k]+'</text>';});
+    $('#b11a-venn').innerHTML=h;
+    return z;
+  }
+  function todo(){
+    ['#b11a-x1','#b11a-x2','#b11a-x3','#b11a-x4'].forEach((s,i)=>$(s).setAttribute('aria-pressed',st.x[i]));
+    $('#b11a-ks').setAttribute('aria-pressed',st.key==='serie');$('#b11a-kp').setAttribute('aria-pressed',st.key!=='serie');
+    tabla();const z=venn();
+    const marcadas=D.filter(o=>{const m=marcas(o);return m.red||m.crm||m.fac;}).length;
+    const resp=st.resp.filter(Boolean).length, bien=D.filter((o,i)=>st.resp[i]===o.ok).length;
+    const total=D.reduce((a,o)=>a+o.m,0), dev=D.reduce((a,o)=>a+o.d,0);
+    const enc=D.reduce((a,o,i)=>a+(st.resp[i]===o.ok?o.m:0),0), encD=D.reduce((a,o,i)=>a+(st.resp[i]===o.ok?o.d:0),0);
+    let out='';
+    const nx=st.x.filter(Boolean).length;
+    out+='<span>'+(nx?'Cruces encendidos: '+nx+' de 4 · filas marcadas: '+marcadas+' de 12.':'Enciende un cruce para ver qué filas no coinciden.')+'</span>';
+    out+='<span>En el centro de los círculos, donde están las tres listas, hay '+z['111']+' casas; '+(z['100']+z['110'])+' navegan sin factura y '+(z['011']+z['001'])+' pagan sin estar en la red.</span>';
+    if(st.key==='serie') out+='<span>Con la serie como única llave, la casa 231 aparece dos veces: una ONT sin contrato y un contrato sin ONT.</span>';
+    else out+='<span>Con el puerto como segunda llave, la casa 231 cruza: el problema es un dato mal cargado, no dinero.</span>';
+    if(st.rev){
+      out+='<span class="'+(bien===12?'ok':'big')+'">Aciertos: '+bien+' de 12'+(resp<12?' (sin responder: '+(12-resp)+')':'')+'</span>';
+      out+='<span>Fuga que encontraste: '+fmt(enc)+' por mes de '+fmt(total)+' · a devolver: '+fmt(encD)+' de '+fmt(dev)+'.</span>';
+      out+='<span>Solo estas doce casas pierden '+fmt(total*12)+' al año si nadie cruza las listas.</span>';
+    } else out+='<span>Respondiste '+resp+' de 12. Cuando quieras, aprieta «Revisar mis respuestas».</span>';
+    $('#b11a-out').innerHTML=out;
+  }
+  ['#b11a-x1','#b11a-x2','#b11a-x3','#b11a-x4'].forEach((s,i)=>$(s).addEventListener('click',()=>{st.x[i]=!st.x[i];todo();}));
+  $('#b11a-ks').addEventListener('click',()=>{st.key='serie';todo();});
+  $('#b11a-kp').addEventListener('click',()=>{st.key='puerto';todo();});
+  $('#b11a-rev').addEventListener('click',()=>{st.rev=true;todo();});
+  $('#b11a-sol').addEventListener('click',()=>{st.resp=D.map(o=>o.ok);st.rev=true;st.x=[true,true,true,true];todo();});
+  $('#b11a-reset').addEventListener('click',()=>{st.resp=D.map(()=>'');st.rev=false;st.x=[false,false,false,false];st.key='serie';todo();});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NS=[10000,25000,50000,100000,200000,500000];
+  const f=(x,d)=>{const t=x.toFixed(d||0).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return t.join(',');};
+  const us=x=>'US$'+(x>=1e6?f(x/1e6,2)+' millones':f(Math.round(x)));
+  function calc(){
+    const N=NS[+$('#b11b-n').value], A=+$('#b11b-a').value, p=+$('#b11b-p').value/100, M=+$('#b11b-m').value, R=+$('#b11b-r').value/100, C=+$('#b11b-c').value;
+    $('#b11b-nv').textContent=f(N);$('#b11b-av').textContent='US$'+A;$('#b11b-pv').textContent=f(p*100,1)+' %';$('#b11b-mv').textContent=M;$('#b11b-rv').textContent=f(R*100)+' %';$('#b11b-cv').textContent=us(C);
+    const ing=N*A, fm=ing*p, pasado=fm*M, rec=pasado*R, perd=pasado-rec, prev=fm*(24-M);
+    // gráfico: 24 meses
+    const x0=50,w=22,top=30,base=210, maxAc=Math.max(fm*24,1);
+    let h='<line x1="'+x0+'" y1="'+base+'" x2="'+(x0+24*w+6)+'" y2="'+base+'" class="eje"/>';
+    for(let i=0;i<24;i++){
+      const x=x0+i*w+3;
+      if(fm>0){
+        if(i<M){const hr=60*R;h+='<rect x="'+x+'" y="'+(base-60)+'" width="'+(w-6)+'" height="'+(60-hr)+'" class="perd"/>'+(hr>0?'<rect x="'+x+'" y="'+(base-hr)+'" width="'+(w-6)+'" height="'+hr+'" class="rec"/>':'');}
+        else h+='<rect x="'+x+'" y="'+(base-60)+'" width="'+(w-6)+'" height="60" class="prev"/>';
+      }
+      if(i%3===2)h+='<text x="'+(x+(w-6)/2)+'" y="'+(base+16)+'" text-anchor="middle" class="tx">'+(i+1)+'</text>';
+    }
+    // línea acumulada de lo perdido para siempre
+    let pts='';for(let i=0;i<=24;i++){const ac=fm*(1-R)*Math.min(i,M);pts+=(x0+i*w)+','+(base-(ac/maxAc)*170)+' ';}
+    h+='<polyline points="'+pts+'" class="acum"/>';
+    const xd=x0+M*w;h+='<line x1="'+xd+'" y1="'+(top-8)+'" x2="'+xd+'" y2="'+base+'" class="det"/><text x="'+(xd+(M>18?-4:4))+'" y="'+(top+2)+'" '+(M>18?'text-anchor="end" ':'')+'class="tv">se detecta</text>';
+    h+='<text x="'+x0+'" y="'+(base+36)+'" class="tx">mes · barras: fuga de cada mes (naranja: perdida; verde: recuperada o evitada)</text><text x="'+x0+'" y="'+(base+52)+'" class="tx">línea naranja: lo perdido para siempre, acumulado</text>';
+    h+='<text x="'+(x0+24*w+8)+'" y="'+(base-(fm*(1-R)*M/maxAc)*170+4)+'" class="tv">'+us(perd)+'</text>';
+    $('#b11b-g').innerHTML=h;
+    const pagado=fm>0?C/12/fm:Infinity;
+    $('#b11b-out').innerHTML=
+      '<span>Ingreso facturable: '+us(ing)+' al mes, '+us(ing*12)+' al año.</span>'+
+      '<span class="'+(p>0?'warn':'ok')+'">Fuga: '+us(fm)+' al mes, '+us(fm*12)+' al año: como si '+f(Math.round(fm/A))+' clientes navegaran gratis.</span>'+
+      '<span>Hasta detectarla, en '+M+' '+(M===1?'mes':'meses')+', se escapan '+us(pasado)+'; se recupera '+us(rec)+' y se pierde para siempre '+us(perd)+'.</span>'+
+      '<span>Lo que se evita en el resto de los dos años, por haberla corregido: '+us(prev)+'.</span>'+
+      '<span class="big">'+(fm>0?'El equipo cuesta '+us(C/12)+' al mes: lo paga '+(pagado<1?'con menos de un mes':'con '+f(pagado,1)+' meses')+' de esta fuga.':'Sin fuga, el equipo no tiene nada que encontrar.')+'</span>'+
+      (M>6&&fm>0?'<span>Detectarla en 3 meses en lugar de '+M+' ahorraría '+us(fm*(1-R)*(M-3))+'.</span>':'');
+  }
+  ['#b11b-n','#b11b-a','#b11b-p','#b11b-m','#b11b-r','#b11b-c'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

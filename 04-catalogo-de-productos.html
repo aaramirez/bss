@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El catálogo · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="catalogo-de-productos">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 13</span><h1>El catálogo de productos: lo que se vende y cómo se arma</h1><p class="lede">La oferta que compró Carmen («Hogar 500 + Voz» a US$52, US$39 los tres primeros meses en la web, instalación gratis y doce meses de permanencia) no está escrita en ningún programa: está armada en el catálogo con piezas reutilizables. Este capítulo desarma esa oferta pieza por pieza y muestra por qué un buen catálogo convierte un plan nuevo en configuración y no en un proyecto.</p></header>
+<section><div class="prose"><p>A fines de noviembre, el equipo de mercadeo de Fibra Ejemplo decide lanzar una promoción para diciembre: en la web, 25 % de descuento los tres primeros meses e instalación gratis, con doce meses de permanencia. La reunión dura una hora. La promoción sale a la web el domingo 1 de diciembre, y el martes 3, a las ocho de la noche, Carmen Díaz la compra desde el sofá de su casa.</p><p>Entre la reunión y la compra nadie escribió una línea de código. Alguien de mercadeo entró al <b>catálogo de productos</b> (<i>product catalog</i>), creó una oferta nueva reutilizando piezas que ya existían, le puso un precio, una fecha de inicio y una de fin, la probó con una factura de muestra y la publicó. La web, el centro de llamadas, la tienda, el sistema de pedidos y la facturación la leyeron del catálogo, cada uno a su manera.</p><p>Eso es lo que hace un buen catálogo: separar <b>lo que se vende</b> de <b>cómo se programa</b>. Este capítulo lo abre por dentro con la oferta de Carmen como ejemplo: qué es una especificación y qué es una oferta, cómo se guardan los precios, cómo se arman los paquetes, qué reglas deciden quién puede comprar qué, cómo se escriben las promociones, qué pasa con los planes viejos y cuánto tarda lanzar un plan nuevo.</p></div></section>
+<section><h2>Especificación de producto y oferta comercial: el qué y el cómo se vende</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en una concesionaria de autos. El fabricante define el <b>modelo</b>: motor, número de puertas, consumo, colores posibles. Esa es la ficha técnica, y cambia poco. La concesionaria pone en la vitrina una <b>oferta</b> de ese modelo: la versión con aire acondicionado, a tal precio, con tal financiamiento, con el bono de diciembre y la garantía de tres años. El mismo modelo puede estar en tres ofertas a la vez (una para empresas, una de fin de año, una de liquidación) sin que el auto cambie en nada. Y una oferta nueva no exige fabricar otro auto: exige otro cartel.</p></div><div class="prose"><p>El catálogo de un operador separa esas dos cosas:</p><ul><li>La <b>especificación de producto</b> (<i>product specification</i>) es el modelo: qué es la cosa que se vende y qué <b>características</b> (<i>characteristics</i>) tiene. Fibra Ejemplo tiene, entre otras, la especificación «Internet residencial por fibra», con una característica «velocidad» que puede valer 200/100, 500/250 o 1.000/500 Mbps, y la especificación «Línea fija», con su número y sus llamadas.</li><li>La <b>oferta de producto</b> (<i>product offering</i>) es el cartel de la vitrina: lo que se vende, con nombre comercial, precio, condiciones, canales y fechas. «Hogar 500» es una oferta que usa la especificación de Internet con la velocidad fijada en 500/250. «Hogar 500 + Voz» es otra que usa las dos especificaciones.</li></ul><p>Una especificación puede tener muchas ofertas. «Hogar 500 + Voz» se vende en la tienda a US$52 por mes con instalación de US$40, y en la web de diciembre con 25 % de descuento los tres primeros meses e instalación gratis. Para la especificación (y para la red, como verás más adelante) son idénticas; para el precio, la factura y el cliente, no. Por eso Fibra Ejemplo tiene una oferta para cada canal: «Hogar 500 + Voz» y «Hogar 500 + Voz (web)», que reutilizan la misma especificación.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:760px" role="img" aria-label="El catálogo de Fibra Ejemplo en tres columnas. Especificaciones: Internet residencial por fibra, con velocidad 200, 500 o 1.000, y Línea fija. Ofertas: Hogar 200, Hogar 500, Hogar 1000 y Hogar 500 más Voz usan la especificación de Internet; Hogar 500 más Voz y Hogar 500 más Voz web usan además la de línea fija. Precios de la oferta web: cargo recurrente de US$52, alteración de menos 25 por ciento por tres meses, cargo único de instalación de US$40 con alteración de menos 100 por ciento, y permanencia de doce meses. La oferta de Carmen está marcada.">
+  <defs>
+    <marker id="c4d1-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="26" class="t t-xs t-b t-m">ESPECIFICACIONES · QUÉ ES</text>
+  <text x="320" y="26" class="t t-xs t-b t-m">OFERTAS · CÓMO SE VENDE</text>
+  <text x="660" y="26" class="t t-xs t-b t-m">PRECIOS DE LA OFERTA WEB</text>
+
+  <rect x="20" y="60" width="240" height="100" rx="10" class="c-tra"/>
+  <text x="34" y="84" class="t t-b k-tra">Internet residencial</text>
+  <text x="34" y="102" class="t t-b k-tra">por fibra</text>
+  <text x="34" y="126" class="t">velocidad: 200 · 500 · 1.000</text>
+  <text x="34" y="146" class="t t-s t-m">característica que elige la oferta</text>
+  <rect x="20" y="270" width="240" height="80" rx="10" class="c-tra"/>
+  <text x="34" y="296" class="t t-b k-tra">Línea fija</text>
+  <text x="34" y="318" class="t">número y llamadas</text>
+  <text x="34" y="338" class="t t-s t-m">cargos por uso de voz</text>
+
+  <g class="t">
+    <rect x="320" y="44" width="270" height="44" rx="8" class="d-sis"/><text x="334" y="71">«Hogar 200» · US$30</text>
+    <rect x="320" y="98" width="270" height="44" rx="8" class="d-sis"/><text x="334" y="125">«Hogar 500» · US$45</text>
+    <rect x="320" y="152" width="270" height="44" rx="8" class="d-sis"/><text x="334" y="179">«Hogar 1000» · US$65</text>
+    <rect x="320" y="222" width="270" height="56" rx="8" class="d-sis"/><text x="334" y="245">«Hogar 500 + Voz»</text><text x="334" y="265" class="t-s">tienda y teléfono · US$52</text>
+    <rect x="320" y="296" width="270" height="70" rx="8" class="d-sis" style="stroke-width:3"/><text x="334" y="320" class="t-b">«Hogar 500 + Voz (web)»</text><text x="334" y="340" class="t-s">solo web · 1 al 31 de diciembre</text><text x="334" y="358" class="t-s t-b k-sis">la que compró Carmen</text>
+  </g>
+  <g class="ln">
+    <line x1="260" y1="100" x2="318" y2="66" class="ln"/>
+    <line x1="260" y1="110" x2="318" y2="120" class="ln"/>
+    <line x1="260" y1="120" x2="318" y2="174" class="ln"/>
+    <line x1="260" y1="140" x2="318" y2="240" class="ln"/>
+    <line x1="260" y1="150" x2="318" y2="316" class="ln"/>
+    <line x1="260" y1="300" x2="318" y2="256" class="ln ln-d"/>
+    <line x1="260" y1="320" x2="318" y2="330" class="ln ln-d"/>
+  </g>
+
+  <g class="t">
+    <rect x="660" y="44" width="280" height="56" rx="8" class="c-enl"/><text x="674" y="67" class="t-b">Recurrente · US$52</text><text x="674" y="87" class="t-s">US$45 + US$7, cada mes, adelantado</text>
+    <rect x="660" y="110" width="280" height="56" rx="8" class="c-enl"/><text x="674" y="133" class="t-b">Alteración · −25 %</text><text x="674" y="153" class="t-s">sobre la mensualidad, 3 meses</text>
+    <rect x="660" y="176" width="280" height="56" rx="8" class="c-enl"/><text x="674" y="199" class="t-b">Único · instalación US$40</text><text x="674" y="219" class="t-s">al activar</text>
+    <rect x="660" y="242" width="280" height="56" rx="8" class="c-enl"/><text x="674" y="265" class="t-b">Alteración · −100 %</text><text x="674" y="285" class="t-s">instalación gratis en la web</text>
+    <rect x="660" y="308" width="280" height="56" rx="8" class="caja"/><text x="674" y="331" class="t-b">Permanencia · 12 meses</text><text x="674" y="351" class="t-s">salida: US$40 × meses que faltan ÷ 12</text>
+  </g>
+  <line x1="590" y1="330" x2="658" y2="72" class="ln ln-d" marker-end="url(#c4d1-fl)"/>
+  <line x1="590" y1="332" x2="658" y2="138" class="ln ln-d" marker-end="url(#c4d1-fl)"/>
+  <line x1="590" y1="334" x2="658" y2="204" class="ln ln-d" marker-end="url(#c4d1-fl)"/>
+  <line x1="590" y1="336" x2="658" y2="270" class="ln ln-d" marker-end="url(#c4d1-fl)"/>
+  <line x1="590" y1="338" x2="658" y2="336" class="ln ln-d" marker-end="url(#c4d1-fl)"/>
+  <text x="480" y="410" text-anchor="middle" class="t t-m">Una especificación, muchas ofertas. Cambiar un precio o una promoción no toca la especificación.</text>
+  <text x="480" y="432" text-anchor="middle" class="t t-s t-m">Línea continua: usa Internet por fibra · punteada: usa además la línea fija. Precios de ejemplo, con el impuesto incluido.</text>
+</svg></div><figcaption><b>Especificación, oferta y precio en el catálogo de Fibra Ejemplo.</b> Tres columnas, de izquierda a derecha. A la izquierda, en violeta, las dos especificaciones: «Internet residencial por fibra», con su característica velocidad (200, 500 o 1.000), y «Línea fija». En el centro, en naranja, las ofertas que se arman con ellas: «Hogar 200», «Hogar 500», «Hogar 1000», «Hogar 500 + Voz» y «Hogar 500 + Voz (web)»; las líneas muestran qué especificación usa cada una. A la derecha, en verde, los precios que cuelgan de la oferta web: un cargo recurrente de US$52, una alteración de −25 % por tres meses, un cargo único de instalación de US$40 con una alteración de −100 % y una permanencia de doce meses. La oferta que compró Carmen está marcada.</figcaption></figure><div class="prose"><p>Las ofertas se ordenan además en <b>categorías</b> (<i>categories</i>), como «Internet hogar», «Internet empresas» o «Servicios adicionales», que la web usa para armar sus menús, y se publican por <b>canal</b> (<i>channel</i>): la web, la app, la tienda, el centro de llamadas o los vendedores a domicilio. Una oferta que solo existe en un canal es la forma más simple de tener precios distintos sin confundir a nadie.</p><p>La industria escribió este modelo en su interfaz pública de catálogo, la <b>TMF620</b> (<i>Product Catalog Management</i>) de TM Forum, la asociación que presenta el <a href="02-tm-forum.html">capítulo 2</a>. En ella, una oferta se ve más o menos así, resumida (los identificadores son de ejemplo):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "id": "hogar-500-voz-web",</span>
+<span class="ln">  "name": "Hogar 500 + Voz (web)",</span>
+<span class="ln">  "lifecycleStatus": "Launched",</span>
+<span class="ln">  "isBundle": true,</span>
+<span class="ln">  "validFor": { "startDateTime": "2024-12-01T00:00:00", "endDateTime": "2024-12-31T23:59:59" },</span>
+<span class="ln">  "channel": [ { "name": "web" } ],</span>
+<span class="ln">  "category": [ { "name": "Internet hogar" } ],</span>
+<span class="ln">  "bundledProductOffering": [ { "name": "Hogar 500" }, { "name": "Voz" } ],</span>
+<span class="ln">  "productOfferingPrice": [</span>
+<span class="ln">    { "name": "Mensualidad" },</span>
+<span class="ln">    { "name": "Descuento web 25 % por 3 meses" },</span>
+<span class="ln">    { "name": "Instalación" },</span>
+<span class="ln">    { "name": "Instalación gratis en la web" }</span>
+<span class="ln">  ],</span>
+<span class="ln">  "productOfferingTerm": [ { "name": "Permanencia", "duration": { "amount": 12, "units": "month" } } ]</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>No hace falta leerlo todo. Basta con ver que cada idea de este capítulo tiene su campo: el estado de la oferta (<code>lifecycleStatus</code>), sus fechas de venta (<code>validFor</code>), sus canales, si es un paquete y de qué (<code>isBundle</code> y <code>bundledProductOffering</code>), sus precios (<code>productOfferingPrice</code>) y su permanencia (<code>productOfferingTerm</code>).</p></div></section>
+<section><h2>Precios: cargos únicos, recurrentes y por uso</h2><div class="prose"><p>El precio de una oferta casi nunca es un número. Es un conjunto de <b>cargos</b> (<i>charges</i>) de tres tipos, que el catálogo guarda por separado porque cada uno se factura distinto:</p><ul><li>El <b>cargo único</b> (<i>one-time charge</i>) se cobra una vez, cuando pasa algo: la instalación, un cambio de domicilio, un equipo no devuelto, como la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo donde termina la fibra en la casa.</li><li>El <b>cargo recurrente</b> (<i>recurring charge</i>) se cobra cada período mientras el servicio está activo: la mensualidad del plan. Lleva su período (mensual, en Fibra Ejemplo) y si se cobra por adelantado o por mes vencido.</li><li>El <b>cargo por uso</b> (<i>usage charge</i>) depende de lo consumido: los minutos de voz a celulares, la larga distancia, el tráfico de un enlace de empresa por encima de lo contratado. Lleva su unidad (minuto, gigabyte) y su tarifa.</li></ul><p>Encima de los cargos van las <b>alteraciones de precio</b> (<i>price alterations</i>): descuentos, bonificaciones y recargos que cambian un cargo durante un tiempo o bajo una condición. Separarlas del precio base es lo que permite que la promoción termine sola: el cargo recurrente sigue siendo US$52, y lo que vence a los tres meses es la alteración de −25 %.</p><p>La oferta de Carmen, desarmada, queda así:</p><div class="tbl"><table><thead><tr><th>Pieza</th><th>Tipo</th><th>Valor</th><th>Cuándo se cobra</th></tr></thead><tbody><tr><td>Mensualidad «Hogar 500»</td><td>Recurrente</td><td>US$45</td><td>Cada mes, por adelantado</td></tr><tr><td>Mensualidad « + Voz»</td><td>Recurrente</td><td>US$7</td><td>Cada mes, por adelantado</td></tr><tr><td>Descuento web</td><td>Alteración</td><td>−25 % sobre los dos cargos</td><td>Los tres primeros meses</td></tr><tr><td>Instalación</td><td>Único</td><td>US$40</td><td>Al activar</td></tr><tr><td>Instalación gratis en la web</td><td>Alteración</td><td>−100 % sobre la instalación</td><td>Al activar</td></tr><tr><td>Llamadas a fijos locales</td><td>Uso</td><td>Incluidas</td><td>—</td></tr><tr><td>Llamadas a celulares</td><td>Uso</td><td>US$0,05 por minuto</td><td>Por mes vencido</td></tr><tr><td>Larga distancia nacional</td><td>Uso</td><td>US$0,03 por minuto</td><td>Por mes vencido</td></tr><tr><td>ONT no devuelta</td><td>Único, condicional</td><td>US$60</td><td>Solo si en la baja no la devuelve</td></tr><tr><td>Salida anticipada</td><td>Único, condicional</td><td>US$40 × meses que faltan ÷ 12</td><td>Solo si se va antes de los 12 meses</td></tr></tbody></table></div><p>Todos los precios son de ejemplo y <b>llevan el impuesto incluido</b> (el de ejemplo de este curso es del 15 %), como exige la ley en muchos países de la región para lo que se anuncia al público. El catálogo guarda el precio final; qué parte de él es impuesto lo calcula la facturación con las reglas del país, que cambian más seguido que los planes y que el operador no decide (capítulo 7).</p></div><figure class="fig fig-comparacion" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="El primer año de Carmen en doce meses de servicio, con el impuesto incluido. Los tres primeros meses paga un cargo recurrente de US$39 por el descuento web; desde el cuarto, US$52. El primer mes lleva además un cargo único de instalación de US$40 que la alteración deja en cero. Desde el segundo mes aparece una franja pequeña de cargos por uso de voz. Suma del año: US$585 de cargos recurrentes y US$79 de beneficio de la promoción.">
+  <text x="20" y="24" class="t t-xs t-b t-m">US$ POR MES DE SERVICIO, IMPUESTO INCLUIDO</text>
+  <line x1="50" y1="340.0" x2="730" y2="340.0" class="ln" style="stroke-dasharray:2 4"/><text x="44" y="344.0" text-anchor="end" class="t t-s t-m">0</text>
+  <line x1="50" y1="276.0" x2="730" y2="276.0" class="ln" style="stroke-dasharray:2 4"/><text x="44" y="280.0" text-anchor="end" class="t t-s t-m">20</text>
+  <line x1="50" y1="212.0" x2="730" y2="212.0" class="ln" style="stroke-dasharray:2 4"/><text x="44" y="216.0" text-anchor="end" class="t t-s t-m">40</text>
+  <line x1="50" y1="148.0" x2="730" y2="148.0" class="ln" style="stroke-dasharray:2 4"/><text x="44" y="152.0" text-anchor="end" class="t t-s t-m">60</text>
+  <line x1="50" y1="84.0" x2="730" y2="84.0" class="ln" style="stroke-dasharray:2 4"/><text x="44" y="88.0" text-anchor="end" class="t t-s t-m">80</text>
+  <rect x="64" y="215.2" width="38" height="124.8" class="c-red"/>
+  <rect x="64" y="87.2" width="38" height="128.0" class="c-apl" style="fill-opacity:.35;stroke-dasharray:4 3"/>
+  <line x1="64" y1="215.2" x2="102" y2="87.2" class="ln s-apl" style="stroke-width:2"/>
+  <text x="110" y="106" class="t t-s k-apl">instalación US$40 → US$0</text>
+  <text x="83" y="237.2" text-anchor="middle" class="t t-b">39</text>
+  <text x="83" y="360" text-anchor="middle" class="t t-s">mes 1</text>
+  <rect x="120" y="215.2" width="38" height="124.8" class="c-red"/>
+  <rect x="120" y="209.2" width="38" height="6" class="c-enl"/>
+  <text x="139" y="201.2" text-anchor="middle" class="t t-b">39</text>
+  <text x="139" y="360" text-anchor="middle" class="t t-s">mes 2</text>
+  <rect x="176" y="215.2" width="38" height="124.8" class="c-red"/>
+  <rect x="176" y="209.2" width="38" height="6" class="c-enl"/>
+  <text x="195" y="201.2" text-anchor="middle" class="t t-b">39</text>
+  <text x="195" y="360" text-anchor="middle" class="t t-s">mes 3</text>
+  <rect x="232" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="232" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="251" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="251" y="360" text-anchor="middle" class="t t-s">mes 4</text>
+  <rect x="288" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="288" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="307" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="307" y="360" text-anchor="middle" class="t t-s">mes 5</text>
+  <rect x="344" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="344" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="363" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="363" y="360" text-anchor="middle" class="t t-s">mes 6</text>
+  <rect x="400" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="400" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="419" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="419" y="360" text-anchor="middle" class="t t-s">mes 7</text>
+  <rect x="456" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="456" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="475" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="475" y="360" text-anchor="middle" class="t t-s">mes 8</text>
+  <rect x="512" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="512" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="531" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="531" y="360" text-anchor="middle" class="t t-s">mes 9</text>
+  <rect x="568" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="568" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="587" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="587" y="360" text-anchor="middle" class="t t-s">mes 10</text>
+  <rect x="624" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="624" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="643" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="643" y="360" text-anchor="middle" class="t t-s">mes 11</text>
+  <rect x="680" y="173.6" width="38" height="166.4" class="c-red"/>
+  <rect x="680" y="167.6" width="38" height="6" class="c-enl"/>
+  <text x="699" y="159.6" text-anchor="middle" class="t t-b">52</text>
+  <text x="699" y="360" text-anchor="middle" class="t t-s">mes 12</text>
+  <line x1="50" y1="340" x2="730" y2="340" class="ln"/>
+  <g class="t t-s">
+    <rect x="64" y="380" width="14" height="14" class="c-red"/><text x="84" y="392">recurrente</text>
+    <rect x="184" y="380" width="14" height="14" class="c-apl" style="stroke-dasharray:4 3"/><text x="204" y="392">único (instalación), bonificado</text>
+    <rect x="404" y="380" width="14" height="14" class="c-enl"/><text x="424" y="392">uso de voz (por mes vencido)</text>
+  </g>
+  <rect x="752" y="60" width="190" height="230" rx="10" class="caja"/>
+  <text x="766" y="86" class="t t-xs t-b t-m">EL AÑO</text>
+  <text x="766" y="114" class="t t-b">US$585</text><text x="766" y="134" class="t t-s">recurrente: 3 × 39 + 9 × 52</text>
+  <text x="766" y="172" class="t t-b k-apl">US$79 de beneficio</text><text x="766" y="192" class="t t-s">US$39 de descuento</text><text x="766" y="210" class="t t-s">US$40 de instalación</text>
+  <text x="766" y="246" class="t t-s t-m">+ el uso de voz</text><text x="766" y="264" class="t t-s t-m">impuesto de ejemplo del</text><text x="766" y="282" class="t t-s t-m">15 %, ya incluido</text>
+</svg></div><figcaption><b>El primer año de Carmen, cargo por cargo.</b> Doce columnas, una por mes de servicio, del primero al duodécimo (sin los tres días prorrateados de la primera factura, que explica el capítulo 7). Cada columna apila los cargos de ese mes con un color por tipo: en azul, el cargo recurrente (US$39 los tres primeros meses, con el descuento, y US$52 desde el cuarto); en rosado y punteado, el cargo único de instalación del primer mes, tachado porque la alteración lo deja en cero; en verde, una franja delgada de cargos por uso de voz, que llega un mes después. Arriba de cada columna, el total con el impuesto incluido y sin uso. A la derecha, la suma del año: US$585 de cargos recurrentes, US$79 de beneficio que la promoción le regaló (US$39 de descuento y US$40 de instalación).</figcaption></figure><div class="prose"><p>¿Quién lee estos precios? Tres sistemas distintos, y por eso viven en un solo lugar. La web y el pedido los leen para mostrar lo que el cliente va a pagar. La <b>tarificación</b> (<i>rating</i>) lee los cargos por uso para ponerle precio a cada llamada (capítulo 6). Y la facturación lee los recurrentes, los únicos y las alteraciones para armar cada factura (capítulo 7). Si cada uno tuviera su propia copia de la lista de precios, bastaría con que alguien olvidara actualizar una para que la web prometa un precio y la factura cobre otro.</p></div></section>
+<section><h2>Paquetes y convergencia: Internet, TV y voz en una sola oferta</h2><div class="prose"><p>Un <b>paquete</b> (<i>bundle</i>) es una oferta hecha de otras ofertas. «Hogar 500 + Voz» es el paquete más simple de Fibra Ejemplo: junta el Internet y la línea fija. Cuando un paquete junta servicios de tecnologías distintas (Internet fijo, televisión, telefonía fija, telefonía móvil), la industria habla de <b>convergencia</b> (<i>convergence</i>), y a esos paquetes los suele llamar <i>double play</i>, <i>triple play</i> o <i>quad play</i> según cuántos servicios juntan.</p><p>¿Para qué sirve un paquete si se puede comprar cada cosa por separado? Para el cliente, una sola factura y a veces un precio mejor. Para el operador, menos bajas: a un cliente con tres servicios le cuesta mucho más irse que a uno con uno. Por eso los paquetes suelen llevar un <b>descuento por paquete</b> (<i>bundle discount</i>): el total es menor que la suma de las partes. En Fibra Ejemplo, «Hogar 500 + Voz» cuesta exactamente la suma, US$45 + US$7, porque la línea fija ya es barata; un operador que vende también televisión o móvil suele premiar con un descuento al que junta más servicios.</p><p>En el catálogo, un paquete declara tres cosas:</p><ul><li><b>Sus componentes</b>, y cuáles son obligatorios y cuáles opcionales. En «Hogar 500 + Voz», los dos son obligatorios. En un paquete de televisión, los canales premium serían opcionales, con un mínimo y un máximo.</li><li><b>Su precio</b>: la suma de los componentes, un precio propio del paquete o la suma menos un descuento.</li><li><b>Qué pasa si se rompe</b>: si el cliente da de baja un componente obligatorio, ¿pierde el descuento?, ¿pasa a otra oferta?, ¿hay penalidad? Esta regla es la que más llamadas genera y la que más se olvida escribir.</li></ul></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="Un paquete por dentro. Arriba, la oferta de paquete Hogar 500 más Voz web, con permanencia de 12 meses y promoción de menos 25 por ciento por tres meses. Debajo, dos componentes obligatorios: Hogar 500 a US$45 y Voz a US$7 con sus cargos por uso. Cada componente apunta a su especificación, Internet residencial por fibra y Línea fija, y cada especificación al servicio técnico del OSS, Internet 500/250 y telefonía fija. A la derecha, la regla de ruptura: si Carmen da de baja la voz, el paquete pasa a Hogar 500 y la promoción sigue sobre lo que queda.">
+  <defs>
+    <marker id="c4d3-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">CATÁLOGO DE PRODUCTOS (BSS)</text>
+  <rect x="160" y="36" width="420" height="68" rx="10" class="d-sis" style="stroke-width:2.5"/>
+  <text x="370" y="60" text-anchor="middle" class="t t-b">Paquete «Hogar 500 + Voz (web)»</text>
+  <text x="370" y="82" text-anchor="middle" class="t">permanencia 12 meses · −25 % por 3 meses</text>
+  <text x="370" y="98" text-anchor="middle" class="t t-s t-m">instalación gratis</text>
+  <line x1="290" y1="104" x2="230" y2="138" class="ln" marker-end="url(#c4d3-fl)"/>
+  <line x1="450" y1="104" x2="510" y2="138" class="ln" marker-end="url(#c4d3-fl)"/>
+  <text x="370" y="132" text-anchor="middle" class="t t-s t-m">dos componentes obligatorios</text>
+
+  <rect x="100" y="140" width="250" height="62" rx="10" class="d-sis"/>
+  <text x="114" y="164" class="t t-b">Oferta «Hogar 500»</text>
+  <text x="114" y="186" class="t">recurrente US$45</text>
+  <rect x="390" y="140" width="250" height="62" rx="10" class="d-sis"/>
+  <text x="404" y="164" class="t t-b">Oferta «Voz»</text>
+  <text x="404" y="186" class="t">US$7 + uso (US$0,05/min celular)</text>
+  <line x1="225" y1="202" x2="225" y2="228" class="ln" marker-end="url(#c4d3-fl)"/>
+  <line x1="515" y1="202" x2="515" y2="228" class="ln" marker-end="url(#c4d3-fl)"/>
+
+  <rect x="100" y="230" width="250" height="52" rx="10" class="c-tra"/>
+  <text x="114" y="252" class="t t-b k-tra">Especificación</text>
+  <text x="114" y="272" class="t">Internet por fibra · 500/250</text>
+  <rect x="390" y="230" width="250" height="52" rx="10" class="c-tra"/>
+  <text x="404" y="252" class="t t-b k-tra">Especificación</text>
+  <text x="404" y="272" class="t">Línea fija</text>
+
+  <line x1="20" y1="306" x2="660" y2="306" class="ln ln-d"/>
+  <text x="20" y="326" class="t t-xs t-b t-m">CATÁLOGO DE SERVICIOS (OSS) · OTRO CURSO</text>
+  <line x1="225" y1="282" x2="225" y2="340" class="ln ln-d" marker-end="url(#c4d3-fl)"/>
+  <line x1="515" y1="282" x2="515" y2="340" class="ln ln-d" marker-end="url(#c4d3-fl)"/>
+  <rect x="100" y="342" width="250" height="48" rx="10" class="caja"/>
+  <text x="225" y="371" text-anchor="middle" class="t">servicio Internet 500/250</text>
+  <rect x="390" y="342" width="250" height="48" rx="10" class="caja"/>
+  <text x="515" y="371" text-anchor="middle" class="t">servicio de telefonía fija</text>
+  <text x="370" y="410" text-anchor="middle" class="t t-s t-m">Los dos servicios comparten la misma fibra y la misma ONT: eso lo resuelve el OSS.</text>
+
+  <rect x="690" y="36" width="250" height="250" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="706" y="62" class="t t-xs t-b" style="fill:var(--warm)">REGLA DE RUPTURA</text>
+  <text x="706" y="90" class="t">Si Carmen da de baja</text>
+  <text x="706" y="110" class="t">la voz:</text>
+  <text x="706" y="140" class="t">· el paquete pasa a</text>
+  <text x="706" y="160" class="t">  «Hogar 500»</text>
+  <text x="706" y="188" class="t">· la promoción sigue</text>
+  <text x="706" y="208" class="t">  sobre lo que queda</text>
+  <text x="706" y="236" class="t">· la permanencia</text>
+  <text x="706" y="256" class="t">  no cambia</text>
+  <line x1="640" y1="171" x2="688" y2="150" class="ln ln-d" style="stroke:var(--warm)"/>
+</svg></div><figcaption><b>Un paquete por dentro.</b> Arriba, la oferta de paquete «Hogar 500 + Voz (web)» con su permanencia y su promoción. Debajo, sus dos componentes obligatorios, cada uno una oferta con su precio: «Hogar 500» (US$45) y «Voz» (US$7, con sus cargos por uso). Cada componente apunta a su especificación, y cada especificación al servicio técnico que el OSS (<i>Operations Support Systems</i>, los sistemas que operan la red) sabe configurar (Internet 500/250 y telefonía fija). A la derecha, la regla de ruptura: si Carmen da de baja la voz, el paquete se convierte en «Hogar 500» y la promoción sigue sobre lo que queda.</figcaption></figure><div class="prose"><p>Una advertencia que vale para todo el capítulo: un paquete no es una suma de servicios técnicos. Para la red, «Hogar 500 + Voz» son un servicio de Internet y uno de telefonía que comparten la misma fibra y la misma ONT; para el catálogo, es una oferta con un precio, una permanencia y una regla de ruptura. Las dos miradas existen a la vez y cada una tiene su dueño.</p></div></section>
+<section><h2>Reglas de elegibilidad y compatibilidad: quién puede comprar qué y con qué</h2><div class="prose"><p>No todas las ofertas se le pueden vender a todos. El catálogo guarda dos familias de reglas.</p><p>Las <b>reglas de elegibilidad</b> (<i>eligibility rules</i>) dicen <b>quién</b> puede comprar una oferta:</p><ul><li><b>Dónde</b>: solo en direcciones con cobertura de fibra y con puertos libres. Esto no lo sabe el catálogo: se lo pregunta al OSS, los sistemas que operan la red; a esa pregunta se le dice <b>factibilidad</b> (<i>feasibility</i>).</li><li><b>Quién</b>: «Hogar 500» es para hogares; los enlaces de empresa, para clientes con número fiscal de empresa.</li><li><b>Por dónde</b>: «Hogar 500 + Voz (web)» solo se vende en la web.</li><li><b>En qué situación</b>: un cliente con una factura vencida no puede subir de plan hasta pagar; un cliente en riesgo alto de crédito solo puede comprar prepago (capítulo 3).</li><li><b>Cuándo</b>: la oferta web solo del 1 al 31 de diciembre.</li></ul><p>Las <b>reglas de compatibilidad</b> (<i>compatibility rules</i>) dicen <b>con qué</b> se puede combinar:</p><ul><li><b>Dependencia</b>: la IP fija solo se vende sobre un plan de Internet postpago; la voz requiere el Internet, porque viaja por la misma ONT.</li><li><b>Exclusión</b>: un servicio de Internet tiene un solo plan a la vez; no se puede tener «Hogar 200» y «Hogar 500» en la misma casa.</li><li><b>Incompatibilidad</b>: la IP fija no se vende con el plan prepago, porque el prepago se corta solo cuando se acaba el saldo y la IP fija se usa para servicios que no pueden caerse.</li></ul><p>Antes de mostrarle ofertas a un cliente, el canal le pregunta al catálogo «¿qué puede comprar esta persona, en esta dirección, por este canal, hoy?». A esa pregunta se le dice <b>calificación de la oferta</b> (<i>product offering qualification</i>), y TM Forum tiene una <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones: la puerta por la que un programa le pide algo a otro) para ella, la TMF679. La respuesta es la lista de ofertas que pasan todas las reglas, a veces con el motivo de las que no pasan.</p></div><figure class="fig fig-flujo" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 520" style="min-width:780px" role="img" aria-label="Flujo de la calificación de la oferta con cuatro participantes: web, catálogo, OSS y CRM. 1: la web pide al catálogo las ofertas para la casa 214 de Las Acacias, canal web, hoy. 2: el catálogo pregunta al OSS por la factibilidad en esa dirección. 3: el OSS responde fibra GPON, puertos libres, hasta 1.000 megas. 4: el catálogo pregunta al CRM si la persona tiene deuda o restricciones. 5: el CRM responde sin deuda. 6: el catálogo aplica sus reglas y descarta las ofertas de tienda, las de empresa y la IP fija sola. 7: el catálogo devuelve a la web la lista de ofertas que pasan, con Hogar 500 más Voz web entre ellas.">
+  <defs>
+    <marker id="c4d4-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <g class="t">
+    <rect x="20" y="16" width="120" height="50" rx="10" class="caja"/>
+    <text x="80" y="38" text-anchor="middle" class="t-b">Web</text><text x="80" y="56" text-anchor="middle" class="t-s t-m">canal</text>
+    <rect x="265" y="16" width="130" height="50" rx="10" class="d-sis"/>
+    <text x="330" y="38" text-anchor="middle" class="t-b k-sis">Catálogo</text><text x="330" y="56" text-anchor="middle" class="t-s">TMF679</text>
+    <rect x="520" y="16" width="120" height="50" rx="10" class="caja"/>
+    <text x="580" y="38" text-anchor="middle" class="t-b">OSS</text><text x="580" y="56" text-anchor="middle" class="t-s t-m">factibilidad</text>
+    <rect x="740" y="16" width="120" height="50" rx="10" class="d-sis"/>
+    <text x="800" y="38" text-anchor="middle" class="t-b k-sis">CRM</text><text x="800" y="56" text-anchor="middle" class="t-s">crédito y deuda</text>
+  </g>
+  <line x1="80" y1="66" x2="80" y2="480" class="vida"/>
+  <line x1="330" y1="66" x2="330" y2="480" class="vida"/>
+  <line x1="580" y1="66" x2="580" y2="480" class="vida"/>
+  <line x1="800" y1="66" x2="800" y2="480" class="vida"/>
+
+  <line x1="80" y1="120" x2="328" y2="120" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c4d4-fl)"/>
+  <text x="88" y="110" class="t">① ofertas: casa 214, web, hoy</text>
+
+  <line x1="330" y1="180" x2="578" y2="180" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c4d4-fl)"/>
+  <text x="338" y="170" class="t">② ¿factibilidad en la casa 214?</text>
+  <line x1="580" y1="222" x2="332" y2="222" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c4d4-fl)"/>
+  <text x="338" y="212" class="t">③ GPON, puertos libres, 1.000</text>
+
+  <line x1="330" y1="278" x2="798" y2="278" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#c4d4-fl)"/>
+  <text x="338" y="268" class="t">④ ¿deuda o restricciones de esta persona?</text>
+  <line x1="800" y1="320" x2="332" y2="320" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#c4d4-fl)"/>
+  <text x="600" y="310" class="t">⑤ «sin deuda»</text>
+
+  <rect x="230" y="342" width="300" height="62" rx="8" class="d-sis"/>
+  <text x="244" y="364" class="t">⑥ aplica sus reglas: descarta</text>
+  <text x="244" y="384" class="t">tienda, empresa e IP fija sola</text>
+
+  <line x1="330" y1="440" x2="82" y2="440" class="ln s-apl ln-d" style="stroke-width:2.2" marker-end="url(#c4d4-fl)"/>
+  <text x="88" y="430" class="t">⑦ las que pasan, con</text>
+  <text x="88" y="462" class="t t-b">«Hogar 500 + Voz (web)»</text>
+
+  <g class="t t-xs t-b">
+    <path d="M900 100v34" class="ln s-apl" style="stroke-width:3"/><text x="910" y="116" class="k-apl">PREGUNTA</text>
+    <path d="M900 160v172" class="ln s-apl" style="stroke-width:3"/><text x="910" y="240" class="k-apl">CONSULTAS</text><text x="910" y="256" class="t-m">en paralelo</text>
+    <path d="M900 342v62" class="ln s-apl" style="stroke-width:3"/><text x="910" y="376" class="k-apl">REGLAS</text>
+    <path d="M900 420v50" class="ln s-apl" style="stroke-width:3"/><text x="910" y="446" class="k-apl">RESPUESTA</text>
+  </g>
+  <text x="440" y="506" text-anchor="middle" class="t t-s t-m">Todo tarda menos de un segundo. Flechas continuas: preguntas; punteadas: respuestas.</text>
+</svg></div><figcaption><b>Qué puede comprar Carmen: la calificación de la oferta, mensaje por mensaje.</b> Cuatro participantes: la web, el catálogo, el OSS y el CRM (<i>Customer Relationship Management</i>, el sistema con los datos de cada cliente). El tiempo corre hacia abajo. En la pregunta (①), la web le pide al catálogo las ofertas para la casa 214 de Las Acacias, canal web, hoy. En las consultas (② a ⑤), el catálogo le pregunta al OSS si hay factibilidad en esa dirección y recibe «fibra GPON, puertos libres, hasta 1.000 megas» (GPON, <i>Gigabit-capable Passive Optical Network</i>, es la tecnología de la red de fibra); y le pregunta al CRM si la persona tiene deuda o restricciones y recibe «sin deuda». En las reglas (⑥), el catálogo aplica sus reglas: descarta las ofertas de tienda y de empresa y la IP fija sola. En la respuesta (⑦), devuelve la lista de ofertas que pasan todas las reglas, con «Hogar 500 + Voz (web)» entre ellas. A la derecha, las fases y cuánto tardan: menos de un segundo en total.</figcaption></figure><div class="prose"><p>Las reglas tienen un costo escondido: cada regla nueva es una condición más que hay que probar y que puede chocar con otra. Por eso un buen catálogo las escribe <b>una vez</b>, en un lugar, en lugar de repetirlas en la web, en la app y en el sistema de los vendedores. Si la regla «IP fija solo en postpago» está en tres lugares, el día que cambie se actualizará en dos.</p></div></section>
+<section><h2>Promociones, descuentos y permanencia, siempre con fecha de fin</h2><div class="prose"><p>Una <b>promoción</b> (<i>promotion</i>) es un beneficio temporal que se suma a una oferta: un descuento, un mes gratis, la instalación sin costo, más velocidad por un tiempo. TM Forum tiene una API propia para ellas, la TMF671. La promoción de diciembre tiene <b>dos fechas distintas</b>, y confundirlas es el error más caro de este capítulo:</p><ul><li><b>La fecha de venta</b>: hasta cuándo se puede contratar la promoción. La de diciembre se vende del 1 al 31 de diciembre. El 1 de enero desaparece de la web.</li><li><b>La duración del beneficio</b>: cuánto dura para cada cliente que la contrató. Para Carmen, tres meses desde su alta: sus facturas de diciembre, enero y febrero llevan el descuento, y la de marzo ya cobra US$52.</li></ul><p>Una promoción sin la primera fecha se sigue vendiendo para siempre. Una sin la segunda le da el descuento al cliente para siempre: es el <b>descuento eterno</b> (<i>perpetual discount</i>), una de las fugas de ingresos más comunes, que el <a href="11-aseguramiento-de-ingresos.html">capítulo 11</a> persigue. Por eso la regla de Fibra Ejemplo es simple: <b>ninguna promoción se guarda sin las dos fechas.</b></p><p>La <b>permanencia</b> (<i>minimum term</i> o <i>commitment</i>) es el compromiso del cliente de quedarse un tiempo mínimo a cambio de un beneficio. En la oferta web, Carmen se compromete a doce meses porque le regalaron una instalación de US$40. Si se va antes, paga la parte proporcional de lo que le regalaron: <b>US$40 × meses que faltan ÷ 12</b>. Si se fuera después de cinco meses, faltarían siete: US$40 × 7 ÷ 12 = US$23,33. Si se fuera en el mes doce, nada. La penalidad baja mes a mes porque el beneficio se va «pagando» con el tiempo. Cada país regula cuánto puede durar una permanencia y cómo se calcula la salida; el ejemplo es de Fibra Ejemplo, no de ninguna ley.</p></div><div class="ml"><b>En la práctica</b><p>Cuando una promoción se diseña, la pregunta que casi nadie hace es la del día después: ¿qué ve el cliente en la cuarta factura? Si el precio sube de US$39 a US$52 sin aviso, una parte de los clientes llama y otra se va. Muchos operadores avisan un mes antes («desde tu próxima factura, tu plan vuelve a su precio normal de US$52») y aprovechan para ofrecer algo. El aviso no es una cortesía: es parte del diseño de la promoción, y en algunos países es obligatorio.</p></div><div class="prose"><p>Combina las piezas y mira qué oferta sale y con qué reglas choca.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diseña un plan</h3></div><p class="hint">Elige la velocidad, el precio mensual, si lleva voz, la permanencia, el descuento, cuántos meses dura, si la instalación es gratis y si la promoción tiene fecha de fin. Mira la oferta que resulta, lo que paga un cliente mes a mes en su primer año y las reglas del catálogo con las que choca. Empieza por la oferta de Carmen, que pasa todas, y rompe una regla por vez.</p><style>
+[id="04-lab-1"] .c4a-tarjeta{border:2px solid var(--accent);border-radius:10px;padding:10px 14px;background:var(--card);margin-top:10px}
+[id="04-lab-1"] .c4a-tarjeta b{font:700 1rem var(--f-display)}
+[id="04-lab-1"] .c4a-tarjeta p{margin:.2rem 0;font-size:.92rem}
+[id="04-lab-1"] .c4a-reglas{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+[id="04-lab-1"] .c4a-reglas li{padding:6px 10px;border-radius:8px;font-size:.9rem;border-left:4px solid var(--line);background:var(--paper)}
+[id="04-lab-1"] .c4a-reglas li.bloquea{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="04-lab-1"] .c4a-reglas li.aviso{border-left-color:var(--accent);background:var(--accent-soft)}
+[id="04-lab-1"] .c4a-reglas li.bien{border-left-color:var(--good);background:var(--good-soft)}
+[id="04-lab-1"] .c4a-grupo{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] svg{width:100%;min-width:520px;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="04-lab-1"] svg .ej{stroke:var(--line);stroke-width:1}
+[id="04-lab-1"] svg .tx{fill:var(--muted);font-size:12px}
+[id="04-lab-1"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="04-lab-1"] svg .rec{fill:var(--c-red)}
+[id="04-lab-1"] svg .uni{fill:var(--c-apl)}
+</style>
+<div class="opciones">
+  <div class="c4a-grupo">Velocidad (Mbps)
+    <span class="btns" role="group" aria-label="Velocidad">
+      <button type="button" data-g="vel" data-v="200" aria-pressed="false">200</button>
+      <button type="button" data-g="vel" data-v="300" aria-pressed="false">300</button>
+      <button type="button" data-g="vel" data-v="500" aria-pressed="true">500</button>
+      <button type="button" data-g="vel" data-v="800" aria-pressed="false">800</button>
+      <button type="button" data-g="vel" data-v="1000" aria-pressed="false">1.000</button>
+    </span></div>
+  <div class="c4a-grupo">Permanencia (meses)
+    <span class="btns" role="group" aria-label="Permanencia">
+      <button type="button" data-g="perm" data-v="0" aria-pressed="false">sin</button>
+      <button type="button" data-g="perm" data-v="6" aria-pressed="false">6</button>
+      <button type="button" data-g="perm" data-v="12" aria-pressed="true">12</button>
+      <button type="button" data-g="perm" data-v="18" aria-pressed="false">18</button>
+      <button type="button" data-g="perm" data-v="24" aria-pressed="false">24</button>
+    </span></div>
+  <div class="c4a-grupo">Extras
+    <span class="btns">
+      <button type="button" id="c4a-voz" aria-pressed="true">+ Voz (US$7)</button>
+      <button type="button" id="c4a-inst" aria-pressed="true">Instalación gratis</button>
+      <button type="button" id="c4a-fin" aria-pressed="true">Se vende hasta el 31 dic</button>
+    </span></div>
+</div>
+<div class="ctls" style="margin-top:12px">
+  <label class="ctl">Precio del Internet <output id="c4a-pv">US$45</output><input type="range" id="c4a-p" min="20" max="90" step="1" value="45" aria-label="Precio mensual del Internet"></label>
+  <label class="ctl">Descuento <output id="c4a-dv">25 %</output><input type="range" id="c4a-d" min="0" max="60" step="5" value="25" aria-label="Descuento de la promoción"></label>
+  <label class="ctl">El descuento dura <output id="c4a-mv">3 meses</output><input type="range" id="c4a-m" min="1" max="13" step="1" value="3" aria-label="Meses que dura el descuento; el último valor es para siempre"></label>
+</div>
+<div class="c4a-tarjeta" id="c4a-oferta" aria-live="polite"></div>
+<div class="lab-desliza" style="overflow-x:auto;margin-top:10px"><svg id="c4a-fig" viewBox="0 0 600 210" role="img" aria-label="Lo que paga un cliente mes a mes en el primer año, con el impuesto incluido"></svg></div>
+<ul class="c4a-reglas" id="c4a-reglas" aria-live="polite"></ul>
+<p class="hint">Reglas de ejemplo de Fibra Ejemplo. Catálogo vigente: Hogar 200 a US$30, Hogar 500 a US$45 y Hogar 1000 a US$65; las velocidades que la red sabe configurar son 200, 500 y 1.000. Precios con el impuesto de ejemplo del 15 % incluido.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Desarma una oferta real</h3></div><p>Vas a leer la página de planes de un operador de tu país con los ojos del catálogo. Solo se lee: no hace falta registrarse ni contratar nada.</p><ol class="steps"><li><span>Abre la página de planes de Internet hogar de cualquier operador de tu país y elige un plan con promoción.</span></li><li><span>Busca la <b>letra chica</b> (a veces dice «términos y condiciones», «condiciones de la promoción» o «ver más») y anota: el precio base, el precio con promoción, cuántos meses dura el descuento, hasta qué fecha se puede contratar, si hay instalación y cuánto cuesta, y si hay permanencia y qué pasa si te vas antes.</span></li><li><span>Clasifica cada dato como cargo recurrente, cargo único, cargo por uso, alteración de precio o permanencia.</span></li><li><span>Busca una regla de elegibilidad (zona, canal, tipo de cliente) y una de compatibilidad (qué no se puede combinar con qué).</span></li></ol><p><b>Qué observar:</b> casi siempre encontrarás las dos fechas de este capítulo, la de venta («válido para contrataciones hasta el…») y la duración del beneficio («los primeros tres meses»). Si alguna falta, la promoción está mal escrita o la página no la muestra. También verás que el precio publicado casi nunca es lo que se paga el primer mes, por la instalación, el prorrateo o los impuestos, y por qué la primera factura genera tantas llamadas. Las condiciones y los nombres cambian de un país a otro y de un operador a otro.</p></div></section>
+<section><h2>Versiones y ciclo de vida: lanzar, vender, dejar de vender y los planes viejos</h2><div class="prose"><p>Las ofertas nacen, se venden, dejan de venderse y, mucho después, desaparecen. El catálogo lleva ese recorrido en el <b>estado de ciclo de vida</b> (<i>lifecycle status</i>) de cada oferta. Los nombres cambian de un sistema a otro, pero las etapas son estas:</p><ol class="steps"><li><span><b>En diseño</b>: mercadeo la arma; nadie la ve fuera del catálogo.</span></li><li><span><b>En prueba</b>: se simula su venta y se emite una factura de muestra; los canales todavía no la muestran.</span></li><li><span><b>Lanzada</b> (<i>launched</i>): está a la venta en los canales elegidos, dentro de sus fechas.</span></li><li><span><b>Retirada de la venta</b> (<i>retired</i>): ya no se vende a clientes nuevos, pero los que la tienen la conservan, con sus precios y sus reglas.</span></li><li><span><b>Terminada</b> (<i>obsolete</i>): ya no queda ningún cliente en ella y se puede archivar.</span></li></ol><p>La etapa que da más trabajo es la cuarta, y puede durar años. A los planes que ya no se venden pero siguen teniendo clientes se les dice <b>planes heredados</b> (<i>legacy plans</i>), y a la práctica de dejar que esos clientes conserven sus condiciones se le dice en inglés <i>grandfathering</i>. Cada plan heredado es una oferta más que la facturación sabe cobrar, que la red sabe configurar y que atención sabe explicar. Fibra Ejemplo, por ejemplo, todavía tiene unos 3.000 clientes en «Fibra 50» (50 megas, US$22), que dejó de venderse hace cuatro años, y unos 9.000 en «Fibra 100» (100 megas, US$25), retirado hace dos.</p></div><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:760px" role="img" aria-label="El ciclo de vida de una oferta en cinco etapas: en diseño, la ve nadie; en prueba, el equipo de pruebas; lanzada, los canales; retirada de la venta, solo los clientes que ya la tienen; terminada, nadie. Debajo, dos versiones de Hogar 200: la versión 1 a US$27 se retira el día que se lanza la versión 2 a US$30; los clientes de la versión 1 siguen en ella en una franja que se angosta a medida que migran o se van. Regla: una versión no pasa a terminada mientras le quede un cliente.">
+  <defs>
+    <marker id="c4d5-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <g class="t">
+    <rect x="20" y="30" width="170" height="70" rx="10" class="caja"/><text x="105" y="58" text-anchor="middle" class="t-b">1 · En diseño</text><text x="105" y="82" text-anchor="middle" class="t-s t-m">la ve: nadie</text>
+    <rect x="206" y="30" width="170" height="70" rx="10" class="caja"/><text x="291" y="58" text-anchor="middle" class="t-b">2 · En prueba</text><text x="291" y="82" text-anchor="middle" class="t-s t-m">la ve: pruebas</text>
+    <rect x="392" y="30" width="170" height="70" rx="10" class="d-sis"/><text x="477" y="58" text-anchor="middle" class="t-b">3 · Lanzada</text><text x="477" y="82" text-anchor="middle" class="t-s">la ven: los canales</text>
+    <rect x="578" y="30" width="170" height="70" rx="10" class="c-red"/><text x="663" y="58" text-anchor="middle" class="t-b">4 · Retirada</text><text x="663" y="82" text-anchor="middle" class="t-s">solo quien ya la tiene</text>
+    <rect x="764" y="30" width="170" height="70" rx="10" class="caja"/><text x="849" y="58" text-anchor="middle" class="t-b">5 · Terminada</text><text x="849" y="82" text-anchor="middle" class="t-s t-m">la ve: nadie</text>
+  </g>
+  <line x1="190" y1="65" x2="204" y2="65" class="ln" marker-end="url(#c4d5-fl)"/>
+  <line x1="376" y1="65" x2="390" y2="65" class="ln" marker-end="url(#c4d5-fl)"/>
+  <line x1="562" y1="65" x2="576" y2="65" class="ln" marker-end="url(#c4d5-fl)"/>
+  <line x1="748" y1="65" x2="762" y2="65" class="ln" marker-end="url(#c4d5-fl)"/>
+
+  <text x="20" y="146" class="t t-xs t-b t-m">DOS VERSIONES DE «HOGAR 200» EN EL TIEMPO</text>
+  <line x1="40" y1="330" x2="930" y2="330" class="ln"/>
+  <text x="40" y="350" class="t t-s t-m">tiempo →</text>
+  
+  <path d="M110 170 H500 C620 172 760 196 920 206 V214 C760 222 620 240 500 250 H110 Z" class="d-sis"/>
+  <text x="124" y="200" class="t t-b">Versión 1 · US$27</text>
+  <text x="124" y="222" class="t t-s">se vende a clientes nuevos</text>
+  <text x="540" y="200" class="t t-s">ya no se vende: los clientes</text>
+  <text x="540" y="218" class="t t-s">que la tienen siguen en ella</text>
+  
+  <rect x="500" y="266" width="420" height="44" rx="4" class="c-enl"/>
+  <text x="514" y="293" class="t t-b">Versión 2 · US$30 · ventas nuevas</text>
+  <line x1="500" y1="158" x2="500" y2="322" class="ln ln-d" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="496" y="350" text-anchor="end" class="t t-s" style="fill:var(--warm)">el día del cambio de precio</text>
+  <text x="920" y="350" text-anchor="end" class="t t-s t-m">la franja se angosta: migran o se van</text>
+
+  <rect x="20" y="372" width="920" height="52" rx="10" class="caja"/>
+  <text x="36" y="396" class="t t-b">Regla: una versión no pasa a «terminada» mientras le quede un cliente.</text>
+  <text x="36" y="414" class="t t-s t-m">Mientras tanto, la facturación tiene que saber cobrarla, la red configurarla y atención explicarla.</text>
+</svg></div><figcaption><b>El ciclo de vida de una oferta y sus versiones.</b> Arriba, las cinco etapas como una línea de tiempo: en diseño, en prueba, lanzada, retirada de la venta y terminada; debajo de cada una, quién la ve (nadie, el equipo de pruebas, los canales, solo los clientes que ya la tienen, nadie). En el medio, dos versiones de «Hogar 200»: la versión 1, a US$27, se retira el día que se lanza la versión 2, a US$30; los clientes de la versión 1 siguen en ella (la franja que se angosta con el tiempo, a medida que migran o se van). Abajo, la regla: una versión no pasa a terminada mientras le quede un cliente.</figcaption></figure><div class="prose"><p>Las <b>versiones</b> (<i>versions</i>) son la otra herramienta. Cuando el precio de «Hogar 200» sube de US$27 a US$30, el catálogo no edita la oferta: crea una versión nueva con el precio nuevo y una fecha de inicio, y deja la vieja con su fecha de fin. Las ventas nuevas usan la versión nueva. Los clientes que ya estaban siguen en la vieja hasta que el operador decida migrarlos (y les avise, como pide la ley en muchos países). Así, cualquier factura se puede reconstruir años después: dice qué versión de qué oferta se cobró, con qué precio y desde cuándo.</p><p>¿Qué se hace con un plan heredado? Hay cuatro caminos, y cada uno tiene su costo:</p><ul><li><b>Dejarlo vivir</b>: los clientes conservan sus condiciones y el plan se extingue solo con las bajas naturales. No molesta a nadie, pero el catálogo arrastra el plan por años.</li><li><b>Migración forzada al precio nuevo</b>: todos pasan al plan vigente equivalente, con aviso. Ordena el catálogo de un golpe y sube el ingreso, pero algunos clientes se van.</li><li><b>Migración forzada al mismo precio</b>: todos pasan al plan vigente más cercano sin pagar más; por ejemplo, de 100 a 200 megas al mismo precio. Nadie se queja, el catálogo se ordena, pero el ingreso no sube.</li><li><b>Invitar a migrar</b>: se ofrece un beneficio para mudarse por voluntad propia. Lento, pero sin bajas extra.</li></ul><p>Prueba los cuatro con los planes de Fibra Ejemplo.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Planes viejos</h3></div><p class="hint">Elige un plan para dejar de vender, o uno de los dos planes heredados de Fibra Ejemplo, y una forma de tratar a sus clientes. Mueve los meses y mira cuántos clientes quedan en el plan viejo, cuántos se fueron, cuánto ingreso representan y cuánto tiempo más el catálogo tiene que seguir sabiendo cobrarlo.</p><style>
+[id="04-lab-2"] .c4b-grupo{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] svg{width:100%;min-width:520px;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="04-lab-2"] svg .ej{stroke:var(--line);stroke-width:1}
+[id="04-lab-2"] svg .tx{fill:var(--muted);font-size:12px}
+[id="04-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="04-lab-2"] svg .viejo{stroke:var(--accent);stroke-width:3;fill:none}
+[id="04-lab-2"] svg .nuevo{stroke:var(--good);stroke-width:3;fill:none}
+[id="04-lab-2"] svg .ido{stroke:var(--warm);stroke-width:3;fill:none;stroke-dasharray:6 4}
+[id="04-lab-2"] svg .hoy{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+</style>
+<div class="opciones">
+  <div class="c4b-grupo">Plan
+    <span class="btns" role="group" aria-label="Plan">
+      <button type="button" data-g="plan" data-v="0" aria-pressed="false">Fibra 50 (heredado)</button>
+      <button type="button" data-g="plan" data-v="1" aria-pressed="true">Fibra 100 (heredado)</button>
+      <button type="button" data-g="plan" data-v="2" aria-pressed="false">Hogar 200</button>
+      <button type="button" data-g="plan" data-v="3" aria-pressed="false">Hogar 500</button>
+    </span></div>
+  <div class="c4b-grupo">Qué hacer con sus clientes
+    <span class="btns" role="group" aria-label="Estrategia">
+      <button type="button" data-g="est" data-v="vivir" aria-pressed="true">dejarlo vivir</button>
+      <button type="button" data-g="est" data-v="subir" aria-pressed="false">migrar al precio nuevo</button>
+      <button type="button" data-g="est" data-v="igual" aria-pressed="false">migrar al mismo precio</button>
+      <button type="button" data-g="est" data-v="invitar" aria-pressed="false">invitar a migrar</button>
+    </span></div>
+</div>
+<div class="ctls" style="margin-top:12px">
+  <label class="ctl">Mirar el mes <output id="c4b-tv">12</output><input type="range" id="c4b-t" min="0" max="36" step="1" value="12" aria-label="Mes que se mira"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto;margin-top:10px"><svg id="c4b-fig" viewBox="0 0 600 250" role="img" aria-label="Clientes que quedan en el plan viejo, que pasaron al plan nuevo y que se fueron, mes a mes durante tres años"></svg></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>en el plan viejo</span><span><i style="background:var(--good)"></i>en el plan nuevo</span><span><i style="background:var(--warm)"></i>se fueron (acumulado)</span></div>
+<div class="readout texto" id="c4b-out" aria-live="polite"></div>
+<p class="hint">Números de ejemplo: el 1,2 % de los clientes se va cada mes por causas naturales; si se deja vivir el plan, un 0,5 % se cambia solo cada mes; en la migración al precio nuevo, un 10 % extra se va el mes del cambio; en la invitación, un 8 % de los que quedan acepta cada mes y paga el precio viejo seis meses más. El cambio se avisa en el mes 1 y se aplica en el 2.</p></div><div class="prose"><p>Las mismas ideas están en la interfaz pública de catálogo. Mira los campos que guardan los precios, las permanencias y las versiones.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira cómo guarda el catálogo un precio, una permanencia y una versión</h3></div><p>Vas a descargar la especificación pública del catálogo de productos de TM Forum (TMF620) y listar los campos de una oferta, de un precio y de una permanencia. Solo descargas un archivo de texto a tu carpeta actual.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL -o tmf620.json https://raw.githubusercontent.com/tmforum-apis/TMF620_ProductCatalog/main/TMF620-ProductCatalog-v4.1.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf620.json -Raw | ConvertFrom-Json).definitions.ProductOffering.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf620.json -Raw | ConvertFrom-Json).definitions.ProductOfferingPrice.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf620.json -Raw | ConvertFrom-Json).definitions.ProductOfferingTerm.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf620.json -Raw | ConvertFrom-Json).definitions.ProductOfferingPrice.properties.priceType.description</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL -o tmf620.json https://raw.githubusercontent.com/tmforum-apis/TMF620_ProductCatalog/main/TMF620-ProductCatalog-v4.1.0.swagger.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf620.json'))['definitions']['ProductOffering']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf620.json'))['definitions']['ProductOfferingPrice']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(list(json.load(open('tmf620.json'))['definitions']['ProductOfferingTerm']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; print(json.load(open('tmf620.json'))['definitions']['ProductOfferingPrice']['properties']['priceType']['description'])"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la oferta (<code>ProductOffering</code>) busca <code>version</code>, <code>lifecycleStatus</code>, <code>validFor</code>, <code>isSellable</code>, <code>channel</code>, <code>isBundle</code>, <code>bundledProductOffering</code> y <code>productOfferingTerm</code>.</span></li><li><span>En el precio (<code>ProductOfferingPrice</code>) busca <code>priceType</code>, <code>recurringChargePeriodType</code>, <code>recurringChargePeriodLength</code>, <code>unitOfMeasure</code>, <code>percentage</code> y <code>validFor</code>.</span></li><li><span>En la permanencia (<code>ProductOfferingTerm</code>) busca <code>duration</code>.</span></li><li><span>Lee la descripción de <code>priceType</code>. Borra el archivo al terminar.</span></li></ol><p><b>Qué observar:</b> el precio no es un número sino un objeto con su tipo (<code>priceType</code>, que la norma ejemplifica como recurrente, descuento, bonificación o penalidad), su período si es recurrente, su unidad si es por uso y su propio <code>validFor</code>: <b>el precio también tiene fecha de inicio y de fin</b>, igual que la oferta. El campo <code>percentage</code> es el que guarda un descuento como el 25 % de diciembre. La oferta lleva <code>version</code> y <code>lifecycleStatus</code>, que son las versiones y el ciclo de vida de esta sección. Si los nombres cambian, TM Forum pudo publicar una versión nueva de la API; esta sigue en el mismo repositorio.</p></div></section>
+<section><h2>Del producto comercial al servicio técnico</h2><div class="prose"><p>El catálogo de productos dice <b>qué se vende</b>. No dice <b>cómo se configura la red</b> para cumplirlo: eso lo dice el <b>catálogo de servicios</b> (<i>service catalog</i>) del OSS, el recetario técnico que estudia el curso <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS: los sistemas que operan la red</a>.</p><p>La unión entre los dos es un apuntador. La especificación de producto «Internet residencial por fibra» no guarda comandos de la <b>OLT</b> (<i>Optical Line Terminal</i>, el equipo de la central de donde salen las fibras) ni perfiles del <b>BNG</b> (<i>Broadband Network Gateway</i>, el equipo que abre las sesiones de Internet): guarda una referencia al servicio técnico que la realiza (en la TMF620, el campo <code>serviceSpecification</code>), y le pasa las características que el cliente eligió, como la velocidad. Cuando Carmen compra «Hogar 500 + Voz», el pedido lleva dos cosas al OSS: el servicio de Internet con bajada de 500 y subida de 250, y el servicio de telefonía con su línea. Cómo el OSS lo descompone en puertos, <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual: una etiqueta que separa el tráfico de cada servicio), perfiles y números es tema de ese curso.</p><p>Esa separación tiene una consecuencia muy práctica para mercadeo. <b>Mientras la oferta nueva use características que el catálogo de servicios ya conoce, no hay que pedirle nada a la red</b>: una promoción, un paquete o un precio nuevo con las velocidades de siempre se configura en el catálogo de productos y listo. Pero si la oferta inventa una característica técnica nueva, por ejemplo un plan de 800 megas que la red nunca configuró, alguien tiene que crear antes la receta en el catálogo de servicios, probarla en la red y recién entonces vender. El laboratorio «Diseña un plan» te avisa cuando eso pasa.</p></div></section>
+<section><h2>Tiempo de lanzamiento: lo que cuesta un plan nuevo con un buen catálogo y con uno malo</h2><div class="prose"><p>El <b>tiempo de lanzamiento</b> (<i>time to market</i>) es lo que tarda una idea comercial en estar a la venta. En un operador con un buen catálogo, la promoción de diciembre de Fibra Ejemplo recorre este camino:</p><ol class="steps"><li><span>Mercadeo arma la oferta en el catálogo, reutilizando las especificaciones y los precios que ya existen: un día.</span></li><li><span>Se configuran las reglas (canal web, fechas, permanencia) y las alteraciones de precio: un día.</span></li><li><span>Se simulan ventas y se emiten facturas de muestra para revisar que la cuarta factura suba a US$52 y que la salida anticipada se calcule bien: dos días.</span></li><li><span>Se publica y los canales la leen del catálogo: un día.</span></li></ol><p>Cinco días hábiles. Ahora el mismo pedido en un operador donde los precios están <b>escritos dentro de los programas</b>: el precio en el código de la facturación, las reglas en el de la web, la permanencia en una planilla de atención. Mercadeo pide un desarrollo; sistemas lo estima, lo pone en la fila de proyectos, lo programa en tres sistemas, lo prueba junto y lo instala en una ventana de cambios. Seis a diez semanas, si nada se cruza. Para cuando sale, diciembre ya pasó.</p></div><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:760px" role="img" aria-label="Lanzar la promoción de diciembre con dos catálogos, con tiempos de ejemplo. Con un buen catálogo: armar la oferta, reglas y precios, factura de muestra y publicar suman una semana y la venta empieza el 1 de diciembre. Con los precios en el código: pedido de desarrollo, espera en la fila de proyectos, programación en facturación, web y CRM, pruebas integradas y ventana de cambios suman unas ocho semanas, y la venta empieza en enero con la promoción vencida.">
+  <text x="20" y="24" class="t t-xs t-b t-m">SEMANAS DESDE LA REUNIÓN DE MERCADEO (TIEMPOS DE EJEMPLO)</text>
+  <g class="t t-s t-m">
+    <text x="170" y="60" text-anchor="middle">0</text><text x="254" y="60" text-anchor="middle">1</text><text x="338" y="60" text-anchor="middle">2</text><text x="422" y="60" text-anchor="middle">3</text><text x="506" y="60" text-anchor="middle">4</text><text x="590" y="60" text-anchor="middle">5</text><text x="674" y="60" text-anchor="middle">6</text><text x="758" y="60" text-anchor="middle">7</text><text x="842" y="60" text-anchor="middle">8</text>
+  </g>
+  <line x1="170" y1="68" x2="920" y2="68" class="ln"/>
+
+  <text x="20" y="112" class="t t-b">Buen catálogo</text>
+  <text x="20" y="130" class="t t-s t-m">configuración</text>
+  <rect x="170" y="92" width="17" height="36" class="d-sis"/>
+  <rect x="187" y="92" width="17" height="36" class="d-sis"/>
+  <rect x="204" y="92" width="33" height="36" class="c-tra"/>
+  <rect x="237" y="92" width="17" height="36" class="c-enl"/>
+  <text x="266" y="108" class="t">armar · reglas y precios · factura de muestra · publicar</text>
+  <text x="266" y="126" class="t t-b k-sis">1 semana: a la venta el 1 de diciembre</text>
+
+  <text x="20" y="200" class="t t-b">Precios en</text>
+  <text x="20" y="218" class="t t-b">el código</text>
+  <text x="20" y="236" class="t t-s t-m">proyecto</text>
+  <rect x="170" y="196" width="42" height="40" class="d-sis"/>
+  <rect x="212" y="196" width="210" height="40" class="caja"/>
+  <rect x="422" y="196" width="210" height="40" class="c-red"/>
+  <rect x="632" y="196" width="126" height="40" class="c-tra"/>
+  <rect x="758" y="196" width="84" height="40" class="c-enl"/>
+  <text x="191" y="186" text-anchor="middle" class="t t-s">pedido</text>
+  <text x="317" y="221" text-anchor="middle" class="t">fila de proyectos</text>
+  <text x="527" y="214" text-anchor="middle" class="t t-s">programar facturación,</text>
+  <text x="527" y="229" text-anchor="middle" class="t t-s">web y CRM</text>
+  <text x="695" y="221" text-anchor="middle" class="t t-s">pruebas</text>
+  <text x="800" y="214" text-anchor="middle" class="t t-s">ventana</text>
+  <text x="800" y="229" text-anchor="middle" class="t t-s">de cambios</text>
+  <text x="842" y="262" text-anchor="end" class="t t-b" style="fill:var(--warm)">8 semanas: a la venta en enero, con diciembre ya vencido</text>
+
+  <line x1="254" y1="72" x2="254" y2="280" class="ln ln-d" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="258" y="298" class="t t-s" style="fill:var(--warm)">1 de diciembre: empieza la promoción</text>
+  <text x="20" y="322" class="t t-s t-m">Un buen catálogo reutiliza especificaciones y precios; con los precios en el código, cada oferta es un desarrollo en tres sistemas.</text>
+</svg></div><figcaption><b>Lanzar la promoción de diciembre con dos catálogos (tiempos de ejemplo).</b> Dos líneas de tiempo horizontales en semanas. Arriba, con un buen catálogo: cuatro tramos cortos (armar la oferta, reglas y precios, factura de muestra, publicar) que suman una semana, y la venta empieza el 1 de diciembre. Abajo, con los precios en el código: pedido de desarrollo, espera en la fila de proyectos, programación en facturación, web y CRM, pruebas integradas y ventana de cambios, que suman unas ocho semanas; la venta empieza en enero, con la promoción de diciembre vencida. Una línea vertical marca el 1 de diciembre.</figcaption></figure><div class="prose"><p>El tiempo no es el único costo. Un catálogo malo empuja a <b>copiar en vez de reutilizar</b>: como crear una oferta es caro, se clona una parecida y se la cambia un poco. Así nacen los catálogos con cientos de planes casi iguales que nadie se anima a borrar, cada uno con sus reglas, sus clientes y su manera de facturarse.</p><p>En el mercado hay catálogos que vienen dentro de las suites de BSS de la industria y otros que se venden como un componente aparte; las plataformas de gestión para proveedores de Internet pequeños suelen traer uno sencillo, a veces solo una lista de planes con su precio. Ninguno es mejor en abstracto: lo que importa es si separa especificación, oferta y precio, si guarda versiones y fechas, y si los demás sistemas lo leen en vez de copiarlo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región revisó su catálogo después de varios años de crecer rápido y encontró más de cuatrocientas ofertas activas para menos de una docena de velocidades reales. La mayoría eran copias de una campaña con un detalle cambiado: otro nombre, otra fecha, otro canal. Muchas no tenían fecha de fin, y algunas seguían vendiéndose por un canal que nadie recordaba haber habilitado. Cada cambio de precio exigía tocar decenas de ofertas, y siempre se escapaba alguna. El proyecto de limpieza tardó un año: definir pocas especificaciones, rearmar las ofertas como combinación de piezas reutilizables, retirar de la venta las copias, migrar a sus clientes por grupos con aviso y prohibir que se guarde una promoción sin las dos fechas. La lección: el catálogo se ensucia de a una oferta por vez, y se limpia mucho más caro de lo que costó ensuciarlo.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que ordena todo el catálogo: <b>un catálogo bien hecho convierte un plan nuevo en configuración, no en un proyecto.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre una especificación de producto y una oferta?</summary><p>La especificación es qué se vende y qué características tiene (Internet por fibra, con velocidad 200, 500 o 1.000); la oferta es cómo se vende: nombre comercial, precio, canales, fechas y condiciones. Una especificación puede estar en muchas ofertas.</p></details><details><summary>Clasifica estos cargos de la oferta de Carmen: la mensualidad, la instalación, los minutos a celulares y la ONT no devuelta.</summary><p>La mensualidad es un cargo recurrente; la instalación, un cargo único (con una alteración de −100 % en la web); los minutos a celulares, un cargo por uso (US$0,05 el minuto); la ONT no devuelta, un cargo único condicional de US$60.</p></details><details><summary>¿Cuáles son las dos fechas de una promoción y qué pasa si falta cada una?</summary><p>La fecha de venta (hasta cuándo se puede contratar) y la duración del beneficio para cada cliente (cuántos meses dura el descuento). Sin la primera, la promoción se vende para siempre; sin la segunda, el cliente tiene un descuento eterno.</p></details><details><summary>Carmen se va de Fibra Ejemplo después de ocho meses. ¿Cuánto paga por la instalación que le regalaron?</summary><p>US$40 × 4 ÷ 12 = US$13,33, porque le faltan cuatro meses para cumplir la permanencia de doce.</p></details><details><summary>El precio de «Hogar 200» sube de US$27 a US$30. ¿Por qué el catálogo crea una versión nueva en lugar de cambiar el precio?</summary><p>Para que las ventas nuevas usen el precio nuevo sin cambiarles el precio sin aviso a los clientes que ya estaban, y para que cualquier factura vieja se pueda reconstruir con la versión y el precio que tenía.</p></details><details><summary>Mercadeo quiere lanzar un plan de 800 megas. ¿Alcanza con configurarlo en el catálogo de productos?</summary><p>No: 800 megas es una característica técnica que la red nunca configuró. Primero el OSS tiene que crear la receta en su catálogo de servicios y probarla en la red; después se arma la oferta comercial.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la canibalización de productos y cómo se mide cuando un plan nuevo le quita clientes a otro del mismo operador?<small>Pista: busca «canibalización de productos telecomunicaciones».</small></li><li>¿Qué dice la ley de tu país sobre la permanencia mínima en los contratos de telecomunicaciones y sobre cómo se calcula la salida anticipada?<small>Pista: busca en el sitio de tu regulador de telecomunicaciones o de protección al consumidor.</small></li><li>¿Qué es un motor de reglas de negocio (<i>business rules engine</i>) y por qué algunos catálogos lo usan para las reglas de elegibilidad?<small>Pista: busca «business rules engine Drools».</small></li><li>¿Qué es el ARPU y cómo cambia cuando un operador vende más paquetes con descuento?<small>Pista: búscalo en el informe trimestral de un operador que cotice en bolsa.</small></li><li>¿Qué son los precios psicológicos (US$44,99 en lugar de US$45) y por qué casi todos los operadores los usan?<small>Pista: busca «precios psicológicos» o «charm pricing».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">BSS: del producto a la factura, capítulo 34 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF620_ProductCatalog" target="_blank" rel="noopener">TMF620 Product Catalog Management API, especificación pública de TM Forum (inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF679_ProductOfferingQualification" target="_blank" rel="noopener">TMF679 Product Offering Qualification API, especificación pública de TM Forum (inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF671_Promotion" target="_blank" rel="noopener">TMF671 Promotion API, especificación pública de TM Forum (inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Product_bundling" target="_blank" rel="noopener">Product bundling (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const root=document.getElementById('04-lab-1');
+  const VIG={200:30,500:45,1000:65};
+  const st={vel:500,perm:12,voz:true,inst:true,fin:true};
+  const f=x=>'US$'+(Math.round(x*100)/100).toFixed(2).replace('.',',');
+  const f0=x=>'US$'+(Number.isInteger(x)?x:x.toFixed(2).replace('.',','));
+  root.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{
+    st[b.dataset.g]=+b.dataset.v;
+    root.querySelectorAll('[data-g="'+b.dataset.g+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();}));
+  [['#c4a-voz','voz'],['#c4a-inst','inst'],['#c4a-fin','fin']].forEach(([id,k])=>$(id).addEventListener('click',()=>{st[k]=!st[k];$(id).setAttribute('aria-pressed',st[k]);calc();}));
+  ['#c4a-p','#c4a-d','#c4a-m'].forEach(s=>$(s).addEventListener('input',calc));
+  function calc(){
+    const p=+$('#c4a-p').value, d=+$('#c4a-d').value, mRaw=+$('#c4a-m').value, eterno=mRaw===13, m=eterno?12:mRaw;
+    $('#c4a-pv').textContent='US$'+p; $('#c4a-dv').textContent=d+' %'; $('#c4a-mv').textContent=eterno?'para siempre':(m+(m===1?' mes':' meses'));
+    const base=p+(st.voz?7:0), conD=base*(1-d/100);
+    const meses=[];let anio=0;
+    for(let i=0;i<12;i++){const r=(d>0&&i<m)?conD:base, u=(i===0&&!st.inst)?40:0;meses.push({r,u});anio+=r+u;}
+    const beneficio=12*base-meses.reduce((a,x)=>a+x.r,0)+(st.inst?40:0);
+    // reglas
+    const R=[];
+    if(st.vel===300||st.vel===800)R.push(['bloquea','La red no sabe configurar '+st.vel+' megas: no hay receta en el catálogo de servicios del OSS. Primero hay que crearla y probarla; después se vende.']);
+    for(const v in VIG){const pv=VIG[v];
+      if(+v<st.vel&&p<=pv)R.push(['aviso','Cuesta lo mismo o menos que «Hogar '+v+'» (US$'+pv+'), que es más lento: le quitará clientes a ese plan.']);
+      if(+v>st.vel&&p>=pv)R.push(['aviso','Cuesta lo mismo o más que «Hogar '+v+'» (US$'+pv+'), que es más rápido: casi nadie lo comprará.']);}
+    if(!st.fin&&(d>0||st.inst))R.push(['bloquea','La promoción no tiene fecha de fin de venta: se vendería para siempre. Ninguna promoción se guarda sin sus dos fechas.']);
+    if(eterno&&d>0)R.push(['bloquea','El descuento no tiene duración: es un descuento eterno, una fuga de ingresos (capítulo 11).']);
+    if(d>30)R.push(['aviso','Un descuento de más del 30 % necesita la aprobación de finanzas.']);
+    if(st.perm>12)R.push(['bloquea','La permanencia máxima que acepta Fibra Ejemplo es de 12 meses (cada país tiene su propia regla).']);
+    if(st.inst&&st.perm===0)R.push(['aviso','Regalas la instalación de US$40 sin permanencia: el cliente puede irse al mes y el operador no recupera nada.']);
+    if(d>0&&st.perm>0&&!eterno&&m>st.perm)R.push(['aviso','El descuento dura más que la permanencia: el cliente puede irse antes de que termine el beneficio.']);
+    const bloq=R.filter(x=>x[0]==='bloquea').length;
+    const esCarmen=st.vel===500&&p===45&&st.voz&&st.inst&&st.fin&&d===25&&m===3&&!eterno&&st.perm===12;
+    if(!R.length)R.push(['bien',esCarmen?'Pasa todas las reglas: es la oferta «Hogar 500 + Voz (web)» que compró Carmen.':'Pasa todas las reglas del catálogo: se puede probar con una factura de muestra y lanzar.']);
+    $('#c4a-reglas').innerHTML=R.map(x=>'<li class="'+x[0]+'">'+(x[0]==='bloquea'?'<b>Bloquea:</b> ':x[0]==='aviso'?'<b>Aviso:</b> ':'<b>Lista:</b> ')+x[1]+'</li>').join('');
+    // tarjeta
+    let nom='«Hogar '+(st.vel===1000?'1000':st.vel)+(st.voz?' + Voz':'')+' (web)»';
+    let pen=st.inst&&st.perm>0?'Si se va antes: US$40 × meses que faltan ÷ '+st.perm+' (en el mes 5, '+f(40*Math.max(st.perm-5,0)/st.perm)+').':(st.perm>0?'Permanencia sin beneficio que devolver: no hay penalidad que cobrar.':'Sin permanencia.');
+    $('#c4a-oferta').innerHTML='<b>'+nom+(bloq?' · no se puede lanzar':'')+'</b>'+
+      '<p>'+f0(base)+' al mes'+(d>0?', '+d+' % de descuento '+(eterno?'para siempre':'los '+(m===1?'primer mes':m+' primeros meses'))+' ('+f(conD)+')':'')+'; instalación '+(st.inst?'gratis':'US$40')+'; permanencia '+(st.perm?st.perm+' meses':'ninguna')+'.</p>'+
+      '<p>Primer año por cliente: <b>'+f(anio)+'</b> con impuesto · beneficio regalado: '+f(beneficio)+' · precio promedio: '+f(anio/12)+' al mes.</p><p>'+pen+'</p>';
+    // gráfico
+    const mx=Math.max(100,...meses.map(x=>x.r+x.u)), y=v=>180-v/mx*150;
+    let h='<line x1="40" y1="180" x2="590" y2="180" class="ej"/>';
+    [0,25,50,75,100].filter(v=>v<=mx).forEach(v=>{h+='<line x1="40" y1="'+y(v)+'" x2="590" y2="'+y(v)+'" class="ej" style="stroke-dasharray:2 4"/><text x="34" y="'+(y(v)+4)+'" text-anchor="end" class="tx">'+v+'</text>';});
+    meses.forEach((x,i)=>{const X=50+i*45;
+      h+='<rect x="'+X+'" y="'+y(x.r)+'" width="32" height="'+(180-y(x.r))+'" class="rec"/>';
+      if(x.u)h+='<rect x="'+X+'" y="'+y(x.r+x.u)+'" width="32" height="'+(y(x.r)-y(x.r+x.u))+'" class="uni"/>';
+      h+='<text x="'+(X+16)+'" y="'+(y(x.r+x.u)-5)+'" text-anchor="middle" class="tv">'+(Math.round((x.r+x.u)*10)/10).toString().replace('.',',')+'</text>';
+      h+='<text x="'+(X+16)+'" y="198" text-anchor="middle" class="tx">'+(i+1)+'</text>';});
+    h+='<text x="40" y="14" class="tx">US$ por mes, con impuesto y sin uso · azul: mensualidad · rosado: instalación</text>';
+    $('#c4a-fig').innerHTML=h;
+  }
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const root=document.getElementById('04-lab-2');
+  const P=[
+    {n:'Fibra 50',c:3000,p:22,dest:'Hogar 200',pd:30,ret:'dejó de venderse hace 4 años'},
+    {n:'Fibra 100',c:9000,p:25,dest:'Hogar 200',pd:30,ret:'dejó de venderse hace 2 años'},
+    {n:'Hogar 200',c:38000,p:30,dest:'Hogar 500',pd:45,ret:'se deja de vender hoy'},
+    {n:'Hogar 500',c:36000,p:45,dest:'Hogar 1000',pd:65,ret:'se deja de vender hoy'}
+  ];
+  const st={plan:1,est:'vivir'};
+  const CH=0.012, EXTRA=0.10, ACEPTA=0.08, N=36;
+  const fn=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const fu=x=>'US$'+fn(x);
+  root.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{
+    st[b.dataset.g]=b.dataset.g==='plan'?+b.dataset.v:b.dataset.v;
+    root.querySelectorAll('[data-g="'+b.dataset.g+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();}));
+  $('#c4b-t').addEventListener('input',calc);
+  function simular(pl,est){
+    let viejo=pl.c, nuevo=[], ido=0, extra=0; const S=[];
+    // nuevo: lista de cohortes {n, mes}
+    for(let t=0;t<=N;t++){
+      const nNuevo=nuevo.reduce((a,x)=>a+x.n,0);
+      let ing=viejo*pl.p;
+      nuevo.forEach(x=>{const pr=(est==='igual')?pl.p:(est==='invitar'&&t-x.mes<6)?pl.p:pl.pd;ing+=x.n*pr;});
+      S.push({t,viejo,nuevo:nNuevo,ido,extra,ing});
+      // paso al mes siguiente
+      const sale=viejo*CH; viejo-=sale; ido+=sale;
+      nuevo.forEach(x=>{const s=x.n*CH;x.n-=s;ido+=s;});
+      if(est==='vivir'){const m=viejo*0.005;viejo-=m;nuevo.push({n:m,mes:t+1});}
+      if((est==='subir'||est==='igual')&&t+1===2){
+        let m=viejo; viejo=0;
+        if(est==='subir'){const e=m*EXTRA;m-=e;ido+=e;extra+=e;}
+        nuevo.push({n:m,mes:t+1});
+      }
+      if(est==='invitar'&&t+1>=2){const m=viejo*ACEPTA;viejo-=m;nuevo.push({n:m,mes:t+1});}
+    }
+    return S;
+  }
+  function calc(){
+    const pl=P[st.plan], T=+$('#c4b-t').value; $('#c4b-tv').textContent=T;
+    const S=simular(pl,st.est), s=S[T], s0=S[0];
+    const X=t=>50+t/N*530, Y=v=>200-v/pl.c*170;
+    let h='<line x1="50" y1="200" x2="580" y2="200" class="ej"/>';
+    [0,0.5,1].forEach(r=>{h+='<line x1="50" y1="'+Y(pl.c*r)+'" x2="580" y2="'+Y(pl.c*r)+'" class="ej" style="stroke-dasharray:2 4"/><text x="44" y="'+(Y(pl.c*r)+4)+'" text-anchor="end" class="tx">'+fn(pl.c*r)+'</text>';});
+    [0,12,24,36].forEach(t=>{h+='<text x="'+X(t)+'" y="218" text-anchor="middle" class="tx">mes '+t+'</text>';});
+    const linea=(k,cls)=>'<polyline points="'+S.map(x=>X(x.t).toFixed(1)+','+Y(x[k]).toFixed(1)).join(' ')+'" class="'+cls+'"/>';
+    h+=linea('viejo','viejo')+linea('nuevo','nuevo')+linea('ido','ido');
+    h+='<line x1="'+X(T)+'" y1="24" x2="'+X(T)+'" y2="200" class="hoy"/>';
+    h+='<text x="'+Math.min(Math.max(X(T)-60,50),420)+'" y="242" class="tv">mes '+T+': '+fn(s.viejo)+' en '+pl.n+'</text>';
+    h+='<text x="50" y="14" class="tx">clientes de «'+pl.n+'» ('+pl.ret+')</text>';
+    $('#c4b-fig').innerHTML=h;
+    // meses hasta que no quede nadie
+    let resto='';
+    if(s.viejo<1)resto='El plan viejo ya no tiene clientes: puede pasar a «terminado».';
+    else{
+      const tasa=st.est==='vivir'?CH+0.005*(1-CH):st.est==='invitar'?1-(1-CH)*(1-ACEPTA):0;
+      const meses=tasa?Math.log(s.viejo)/-Math.log(1-tasa):0;
+      resto='Al ritmo actual, al plan viejo le quedan clientes por '+(meses>120?'más de diez años':'unos '+Math.ceil(meses)+' meses más')+': todo ese tiempo el catálogo, la facturación y atención tienen que seguir sabiendo cobrarlo y explicarlo.';
+    }
+    const dIng=s.ing-s0.ing;
+    let o='<span class="big">Mes '+T+': '+fn(s.viejo)+' en «'+pl.n+'», '+fn(s.nuevo)+' en «'+pl.dest+'» y '+fn(s.ido)+' que se fueron.</span>';
+    o+='<span>Ingreso mensual del grupo: '+fu(s.ing)+' (hoy, '+fu(s0.ing)+'; '+(dIng>=0?'+':'−')+fu(Math.abs(dIng)).replace('US$','US$')+').</span>';
+    if(s.extra>0)o+='<span class="warn">La subida de precio hizo irse a '+fn(s.extra)+' clientes de más el mes del cambio.</span>';
+    if(st.est==='igual')o+='<span>Nadie paga más y nadie se va de más: el catálogo se ordena, pero el ingreso no sube y la red entrega '+pl.dest.replace('Hogar ','')+' megas al precio de «'+pl.n+'» ('+fu(pl.p)+').</span>';
+    if(st.est==='invitar')o+='<span>Los que aceptan pagan '+fu(pl.p)+' seis meses más y después '+fu(pl.pd)+': el ingreso sube despacio y sin bajas extra.</span>';
+    o+='<span>'+resto+'</span>';
+    $('#c4b-out').innerHTML=o;
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagos y conciliación · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="pagos-y-conciliacion">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 13</span><h1>Pagos y conciliación: que cada pago llegue a su cliente</h1><p class="lede">Cobrar no termina cuando el cliente paga: hay que saber quién pagó, aplicarlo a la factura correcta, cuadrarlo con el banco y, si estaba suspendido, devolverle el servicio. Este capítulo sigue el dinero desde el agente de la esquina hasta el sistema contable.</p></header>
+<section><div class="prose"><p>Son las 20:15 del 1 de agosto. Carmen Díaz abre la app de Fibra Ejemplo en el sillón de su casa, en Las Acacias, para resolver lo que le avisó un WhatsApp el 30 de julio: su factura de julio, de US$54,00, venció el 23 y sigue impaga. No es que se haya olvidado. Tiene débito automático, pero la tarjeta asociada venció en junio y el banco rechazó el cobro. Carmen carga la tarjeta nueva, aprieta «Pagar» y en dos segundos la app dice «Pago recibido. Tu cuenta está al día».</p><p>Para Carmen, el asunto terminó. Para Fibra Ejemplo, ese «pago recibido» abre una cadena de trabajo que sigue hasta el día siguiente: registrar el pago, aplicarlo a la factura correcta, apagar los avisos de cobranza que estaban por salir, esperar a que la pasarela le liquide el dinero, cuadrar el extracto del banco contra lo registrado y pasarle el resumen al sistema contable. Cien mil clientes pagan por siete u ocho caminos distintos, y cada camino trae el dinero con otra velocidad, otro costo y otra forma de decir quién pagó.</p><p>Este capítulo recorre esa cadena. Al final, vuelve un vecino de Carmen, Marcos Ibáñez, que pagó en efectivo en un agente y quiere saber por qué sigue sin Internet.</p></div><figure class="fig fig-arquitectura" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 540" style="min-width:760px" role="img" aria-label="El camino del dinero. Arriba, cinco canales de pago fuera del operador: agente de cobro, banca en línea, pasarela de la web y la app, débito automático, y billeteras y QR. Todos avisan al BSS, que en el centro hace tres tareas con cada pago: registrarlo, aplicarlo a una factura y conciliarlo con el extracto del banco, que entra por la derecha. Abajo, lo que dispara el pago: la cobranza deja de perseguir al cliente, el CRM muestra la cuenta al día, el OSS reconecta al cliente si estaba suspendido y el sistema contable recibe el resumen del día.">
+  <defs>
+    <marker id="b91-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b91-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b91-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+
+  
+  <rect x="10" y="10" width="940" height="110" rx="12" class="d-inet" style="stroke-width:1"/>
+  <text x="24" y="32" class="t t-xs t-b k-inet">CANALES DE PAGO · FUERA DEL OPERADOR</text>
+  <g class="t" text-anchor="middle">
+    <rect x="30" y="44" width="160" height="60" rx="9" class="caja"/><text x="110" y="70" class="t-b">Agente de cobro</text><text x="110" y="90" class="t-s t-m">en línea o por archivo</text>
+    <rect x="212" y="44" width="160" height="60" rx="9" class="caja"/><text x="292" y="70" class="t-b">Banca en línea</text><text x="292" y="90" class="t-s t-m">servicios o transferencia</text>
+    <rect x="394" y="44" width="160" height="60" rx="9" class="caja"/><text x="474" y="70" class="t-b">Pasarela</text><text x="474" y="90" class="t-s t-m">tarjeta en la web y la app</text>
+    <rect x="576" y="44" width="160" height="60" rx="9" class="caja"/><text x="656" y="70" class="t-b">Débito automático</text><text x="656" y="90" class="t-s t-m">cuenta o tarjeta guardada</text>
+    <rect x="758" y="44" width="170" height="60" rx="9" class="caja"/><text x="843" y="70" class="t-b">Billeteras y QR</text><text x="843" y="90" class="t-s t-m">confirmación inmediata</text>
+  </g>
+  <g class="ln" style="stroke-width:1.6">
+    <path d="M110 104 V140 H330 V170" marker-end="url(#b91-m)"/>
+    <path d="M292 104 V140"/><path d="M474 104 V140"/><path d="M656 104 V140"/><path d="M843 104 V140 H330"/>
+  </g>
+  <text x="560" y="158" class="t t-s t-m">cada canal avisa: cuenta, monto, medio e identificador de la operación</text>
+
+  
+  <rect x="10" y="176" width="720" height="160" rx="12" class="d-sis" style="stroke-width:1;fill-opacity:.5"/>
+  <text x="24" y="198" class="t t-xs t-b k-sis">BSS · PAGOS</text>
+  <g class="t" text-anchor="middle">
+    <rect x="40" y="214" width="190" height="100" rx="10" class="d-sis"/><text x="135" y="244" class="t-b">① Registrar</text><text x="135" y="266">quién, cuánto, cuándo,</text><text x="135" y="284">canal y medio</text><text x="135" y="302" class="t-s t-m">TMF676 · payment</text>
+    <rect x="270" y="214" width="190" height="100" rx="10" class="d-sis"/><text x="365" y="244" class="t-b">② Aplicar</text><text x="365" y="266">a qué factura va:</text><text x="365" y="284">la más vieja primero</text><text x="365" y="302" class="t-s t-m">TMF678 · appliedPayment</text>
+    <rect x="500" y="214" width="200" height="100" rx="10" class="d-sis"/><text x="600" y="244" class="t-b">③ Conciliar</text><text x="600" y="266">lo registrado contra</text><text x="600" y="284">lo que entró al banco</text><text x="600" y="302" class="t-s t-m">cada mañana</text>
+  </g>
+  <path d="M230 264 H266" class="ln s-warm" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b91-s)"/>
+  <path d="M460 264 H496" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b91-s)"/>
+
+  
+  <rect x="770" y="214" width="170" height="100" rx="10" class="caja"/>
+  <text x="855" y="248" text-anchor="middle" class="t t-b">Banco</text>
+  <text x="855" y="270" text-anchor="middle" class="t">extracto diario</text>
+  <text x="855" y="290" text-anchor="middle" class="t t-s t-m">camt.053 o formato propio</text>
+  <path d="M770 264 H704" class="ln" style="stroke-width:2" marker-end="url(#b91-m)"/>
+
+  
+  <g class="ln" style="stroke:var(--d-sis);stroke-width:1.8">
+    <path d="M365 314 V360 H120 V392" marker-end="url(#b91-s)"/>
+    <path d="M365 360 H350 V392" marker-end="url(#b91-s)"/>
+  </g>
+  <path d="M365 360 H580 V392" class="ln" style="stroke:var(--d-oper);stroke-width:1.8" marker-end="url(#b91-o)"/>
+  <path d="M600 314 V340 H820 V392" class="ln" style="stroke-width:1.8" marker-end="url(#b91-m)"/>
+  <text x="380" y="352" class="t t-s t-m">evento: «pago registrado»</text>
+
+  <g class="t" text-anchor="middle">
+    <rect x="30" y="396" width="180" height="86" rx="10" class="d-sis"/><text x="120" y="424" class="t-b">Cobranza</text><text x="120" y="446">cierra el caso de mora</text><text x="120" y="464">y cancela los avisos</text>
+    <rect x="260" y="396" width="180" height="86" rx="10" class="d-sis"/><text x="350" y="424" class="t-b">CRM</text><text x="350" y="446">la vista del cliente</text><text x="350" y="464">muestra «al día»</text>
+    <rect x="490" y="396" width="180" height="86" rx="10" class="d-oper"/><text x="580" y="424" class="t-b">OSS → BNG</text><text x="580" y="446">reconecta si estaba</text><text x="580" y="464">suspendido (CoA)</text>
+    <rect x="730" y="396" width="180" height="86" rx="10" class="caja"/><text x="820" y="424" class="t-b">Sistema contable</text><text x="820" y="446">resumen del día</text><text x="820" y="464">(curso Sistemas ERP)</text>
+  </g>
+  <text x="480" y="518" text-anchor="middle" class="t t-s t-m">En color tierra, lo que hace el BSS (este capítulo). En azul, la red. En gris, lo que está fuera del operador o en otro curso.</text>
+</svg></div><figcaption><b>El camino del dinero.</b> Arriba, los canales por donde paga el cliente: el agente de cobro de la esquina, la banca en línea, la pasarela de la web y la app, el débito automático y las billeteras. En el centro, en color tierra, las tres tareas del BSS con cada pago: registrarlo, aplicarlo a una factura y conciliarlo con el banco. A la derecha, el extracto del banco entra a la conciliación. Abajo, lo que el pago dispara: la cobranza deja de perseguir al cliente; el <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que operan la red) lo reconecta si estaba suspendido, con un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización) al <b>BNG</b> (<i>Broadband Network Gateway</i>, el equipo que controla la navegación de cada cliente), y el sistema contable, el <b>ERP</b> (<i>Enterprise Resource Planning</i>, planificación de recursos empresariales), recibe el resumen del día. Este capítulo vive en la franja de color tierra; la pasarela y el ERP tienen sus propios cursos.</figcaption></figure></section>
+<section><h2>Medios de pago: efectivo en agentes, transferencias, tarjetas, débito automático y billeteras</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en el tesorero de un club de barrio. Los socios le pagan la cuota de mil maneras: algunos le dan billetes en la cancha, otros le transfieren, otros dejan el dinero en el kiosco de la esquina para que se lo pase el fin de semana, y unos pocos tienen la cuota descontada del sueldo. El tesorero tiene que anotar cada pago en la ficha del socio correcto, aunque el del kiosco le llegue tres días tarde y con un papelito ilegible, y a fin de mes cuadrar su cuaderno con lo que de verdad hay en la cuenta del club.</p></div><div class="prose"><p>Un operador de fibra tiene el mismo problema, multiplicado. Estos son los <b>medios de pago</b> (<i>payment methods</i>) más comunes en la región, cada uno con su forma de avisar:</p><ul><li><b>Efectivo en agentes de cobro.</b> Farmacias, kioscos, supermercados o redes de cobranza que reciben el pago en caja. En inglés se habla de <i>cash collection agents</i> o <i>payment agents</i>. Es el medio de quien no usa banco, y en muchos barrios es el principal. El agente avisa de dos maneras: en línea, consultando y confirmando cada pago contra el sistema del operador, o con un <b>archivo de rendición</b> que manda una vez al día con todos los pagos que recibió.</li><li><b>Banca en línea y transferencias.</b> El cliente paga desde la app de su banco, en la sección de «pago de servicios», o hace una <b>transferencia</b> (<i>bank transfer</i>) a la cuenta del operador. Con «pago de servicios» el banco tiene un convenio con el operador y conoce sus deudas; con una transferencia común, el operador recibe dinero con la referencia que el cliente haya escrito, si escribió alguna.</li><li><b>Tarjeta de crédito o débito.</b> En la web, en la app o en el portal de pago, a través de una <b>pasarela de pago</b> (<i>payment gateway</i>), el servicio que habla con las redes de tarjetas y con los bancos. La respuesta llega en segundos, pero el dinero llega uno o varios días después, descontada la comisión.</li><li><b>Débito automático</b> (<i>direct debit</i> o <i>recurring payment</i>). El cliente autoriza una vez y el operador cobra cada mes sin que nadie haga nada: contra una cuenta bancaria o contra una tarjeta guardada. Es el medio que menos mora genera, hasta que la tarjeta vence, como le pasó a Carmen.</li><li><b>Billeteras digitales</b> (<i>digital wallets</i>) y pagos con código <b>QR</b> (<i>Quick Response</i>, el cuadrado que se lee con la cámara). Aplicaciones de pago del celular, cada vez más usadas para pagos chicos. Para el BSS se parecen a una tarjeta: confirmación inmediata y liquidación posterior.</li></ul><p>Cada medio difiere en cuatro cosas que el BSS tiene que manejar:</p><div class="tbl"><table><thead><tr><th>Medio</th><th>Confirmación</th><th>El dinero llega</th><th>Quién dice qué cliente pagó</th></tr></thead><tbody><tr><td>Agente en línea</td><td>Segundos</td><td>Al día siguiente o en la semana, según el contrato con la red de cobro</td><td>El sistema del operador, que el agente consultó</td></tr><tr><td>Agente por archivo</td><td>Al día siguiente</td><td>Al día siguiente o después</td><td>El archivo de rendición</td></tr><tr><td>Pago de servicios del banco</td><td>Segundos u horas</td><td>Al día siguiente</td><td>El banco, con el número de cliente</td></tr><tr><td>Transferencia común</td><td>Cuando aparece en el extracto</td><td>En horas</td><td>La referencia escrita por el cliente, si la hay</td></tr><tr><td>Tarjeta o billetera</td><td>Segundos</td><td>Días después, sin la comisión</td><td>La pasarela, con el número de cuenta</td></tr><tr><td>Débito automático</td><td>Al procesar el lote</td><td>Al día siguiente</td><td>El propio operador, que inició el cobro</td></tr></tbody></table></div><p>La columna de la derecha es la que más importa en este capítulo. Un pago del que no se sabe quién lo hizo es dinero en el banco y deuda en la ficha del cliente al mismo tiempo.</p></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 980 640" style="min-width:780px" role="img" aria-label="Flujo del débito rechazado de Carmen y su pago por la app. Participantes: Carmen, la mensajería del operador, el BSS, la pasarela y el banco emisor de la tarjeta. Uno: el 20 de julio la mensajería avisa a Carmen que el 23 se debitarán 54,00 dólares. Dos: el 23 el BSS manda el cobro del débito a la pasarela. Tres: la pasarela lo pasa al banco. Cuatro: el banco lo rechaza por tarjeta vencida. Cinco: el 24 de julio, día más uno, sale el SMS. Seis: el 30 de julio, día más siete, sale el WhatsApp. Siete: el 1 de agosto Carmen paga por la app con la tarjeta nueva. Ocho: el banco autoriza. Nueve: la pasarela avisa al BSS, que aplica el pago, deja la factura saldada y cancela los avisos pendientes. La suspensión del día más quince nunca llega.">
+  <defs>
+    <marker id="b92-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b92-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="b92-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="110" y="14" width="130" height="52" rx="10" class="d-casa"/><text x="175" y="37" class="t-b">Carmen</text><text x="175" y="55" class="t-s">CF-48214</text>
+    <rect x="285" y="14" width="130" height="52" rx="10" class="d-sis"/><text x="350" y="37" class="t-b">Mensajería</text><text x="350" y="55" class="t-s">SMS, WhatsApp, correo</text>
+    <rect x="460" y="14" width="140" height="52" rx="10" class="d-sis"/><text x="530" y="37" class="t-b">BSS</text><text x="530" y="55" class="t-s">factura, pagos, cobranza</text>
+    <rect x="645" y="14" width="130" height="52" rx="10" class="caja"/><text x="710" y="37" class="t-b">Pasarela</text><text x="710" y="55" class="t-s t-m">curso Pasarelas</text>
+    <rect x="820" y="14" width="140" height="52" rx="10" class="caja"/><text x="890" y="37" class="t-b">Banco emisor</text><text x="890" y="55" class="t-s t-m">de la tarjeta</text>
+  </g>
+  <g class="vida"><line x1="175" y1="66" x2="175" y2="600"/><line x1="350" y1="66" x2="350" y2="600"/><line x1="530" y1="66" x2="530" y2="600"/><line x1="710" y1="66" x2="710" y2="600"/><line x1="890" y1="66" x2="890" y2="600"/></g>
+
+  
+  <g class="t t-s t-b t-m">
+    <text x="10" y="104">20 jul · −3</text>
+    <text x="10" y="164">23 jul · vence</text>
+    <text x="10" y="300">24 jul · +1</text>
+    <text x="10" y="350">30 jul · +7</text>
+    <text x="10" y="420">1 ago · +9</text>
+  </g>
+
+  
+  <path d="M530 110 H350" class="ln" style="stroke:var(--d-sis);stroke-width:1.6" marker-end="url(#b92-s)"/>
+  <path d="M350 110 H178" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b92-s)"/>
+  <text x="186" y="102" class="t t-s">① «el 23 se debitarán US$54,00»</text>
+
+  
+  <path d="M530 166 H706" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b92-s)"/>
+  <text x="540" y="158" class="t t-s">② cobro del débito</text>
+  <path d="M710 196 H886" class="ln" style="stroke-width:2" marker-end="url(#b92-m)"/>
+  <text x="720" y="188" class="t t-s">③ autorizar</text>
+  <path d="M890 230 H714" class="ln s-warm" style="stroke-width:2" marker-end="url(#b92-w)"/>
+  <text x="726" y="222" class="t t-s k-warm t-b">④ rechazado: vencida</text>
+  <path d="M710 256 H534" class="ln s-warm" style="stroke-width:2" marker-end="url(#b92-w)"/>
+  <rect x="440" y="262" width="180" height="22" rx="5" class="caja"/>
+  <text x="530" y="277" text-anchor="middle" class="t t-s">factura abierta: US$54,00</text>
+
+  
+  <path d="M530 302 H178" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b92-s)"/>
+  <text x="186" y="294" class="t t-s">⑤ SMS: «tu pago no pasó»</text>
+  <path d="M530 352 H178" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b92-s)"/>
+  <text x="186" y="344" class="t t-s">⑥ WhatsApp con enlace de pago</text>
+
+  
+  <path d="M175 422 H706" class="ln" style="stroke:var(--d-casa);stroke-width:2.4" marker-end="url(#b92-m)"/>
+  <text x="186" y="414" class="t t-s">⑦ paga en la app, tarjeta nueva · 20:15</text>
+  <path d="M710 448 H886" class="ln" style="stroke-width:2" marker-end="url(#b92-m)"/>
+  <path d="M890 470 H714" class="ln" style="stroke-width:2" marker-end="url(#b92-m)"/>
+  <text x="726" y="464" class="t t-s">⑧ autorizado</text>
+  <path d="M710 498 H534" class="ln" style="stroke:var(--d-sis);stroke-width:2.4" marker-end="url(#b92-s)"/>
+  <text x="560" y="490" class="t t-s">⑨ pago aprobado</text>
+  <rect x="380" y="512" width="300" height="56" rx="8" class="d-sis"/>
+  <text x="530" y="534" text-anchor="middle" class="t t-s t-b">registra, aplica: factura saldada</text>
+  <text x="530" y="554" text-anchor="middle" class="t t-s">cancela los avisos pendientes</text>
+  <path d="M380 540 H178" class="ln" style="stroke:var(--d-sis);stroke-width:1.6" marker-end="url(#b92-s)"/>
+  <text x="186" y="532" class="t t-s">«tu cuenta está al día»</text>
+
+  <text x="490" y="626" text-anchor="middle" class="t t-s t-m">La suspensión del día +15 (7 de agosto) nunca llega. Naranja: el rechazo que abre la mora.</text>
+</svg></div><figcaption><b>El débito rechazado de Carmen y su pago por la app.</b> Cinco participantes: Carmen, la mensajería del operador, el BSS (facturación, pagos y cobranza), la pasarela y el banco emisor de la tarjeta; el tiempo corre hacia abajo. ① El 20 de julio sale el aviso «el 23 se debitarán US$54,00». ② El 23 el BSS manda el cobro del débito a la pasarela, ③ la pasarela lo pasa al banco y ④ vuelve rechazado: tarjeta vencida. ⑤ La factura sigue abierta y la cobranza manda el <b>SMS</b> (<i>Short Message Service</i>, mensaje de texto) del día +1 (24 de julio) y ⑥ el WhatsApp del día +7 (30 de julio). ⑦ El 1 de agosto Carmen paga por la app con la tarjeta nueva, ⑧ la pasarela la autoriza y ⑨ avisa al BSS, que aplica el pago, deja la factura saldada y cancela los avisos pendientes. A la izquierda, la fecha y los días desde el vencimiento. La suspensión, prevista para el día +15, nunca llega.</figcaption></figure></section>
+<section><h2>Las pasarelas a fondo están en «Pasarelas de pago»; aquí, lo que el BSS hace con el pago</h2><div class="prose"><p>Cómo una pasarela autoriza una tarjeta, qué es la <b>tokenización</b> (<i>tokenization</i>, cambiar el número de la tarjeta por un código que no sirve fuera de ese comercio) o cómo se protege un pago en línea es tema del curso <a href="https://aaramirez.github.io/pasarelas-de-pago/" target="_blank" rel="noopener">Pasarelas de pago</a>. Para el BSS, la pasarela es una caja negra que en algún momento dice «la cuenta <code>CF-48214</code> pagó US$54,00 con tarjeta, autorización número tal». Lo que pasa después es trabajo del BSS, y son tres tareas:</p><ol class="steps"><li><span><b>Registrar el pago.</b> Crear un registro con quién pagó (la cuenta de facturación), cuánto, cuándo, por qué canal, con qué medio y con qué identificador de la operación en el canal. Ese registro es la prueba de que el dinero existe, aunque todavía no haya llegado al banco.</span></li><li><span><b>Aplicarlo.</b> Decidir a qué factura o facturas va ese dinero, y qué hacer con lo que sobre o falte. Es la sección siguiente.</span></li><li><span><b>Avisar a los demás.</b> Publicar un <b>evento</b> (<i>event</i>), un mensaje del tipo «se registró un pago en la cuenta tal», para que la cobranza deje de perseguir al cliente, el OSS lo reconecte si hace falta y el <b>CRM</b> (<i>Customer Relationship Management</i>, el sistema de gestión de clientes) muestre la cuenta al día.</span></li></ol><p>TM Forum, la asociación de la industria que publica los marcos del capítulo 2, tiene una <b>Open API</b> (interfaz abierta de la industria) para cada pieza de este trabajo. La <b>TMF676</b> (<i>Payment Management</i>, gestión de pagos) define el recurso <code>payment</code>: un pago con su cuenta (<code>account</code>), su medio (<code>paymentMethod</code>), su monto total (<code>totalAmount</code>), su canal (<code>channel</code>), las facturas a las que se aplica (<code>paymentItem</code>) y un identificador del canal (<code>correlatorId</code>); también define las devoluciones (<code>refund</code>) y eventos como <code>paymentCreateEvent</code>. La <b>TMF670</b> (<i>Payment Methods</i>, medios de pago) guarda los medios registrados de cada cliente, como la tarjeta del débito de Carmen. La <b>TMF678</b> (<i>Customer Bill Management</i>, gestión de facturas del cliente) muestra cada factura con su monto adeudado (<code>amountDue</code>), su saldo pendiente (<code>remainingAmount</code>), los pagos aplicados (<code>appliedPayment</code>) y un estado que pasa, entre otros, por <code>sent</code> (enviada), <code>partiallyPaid</code> (pagada en parte) y <code>settled</code> (saldada). Y la <b>TMF666</b> (<i>Account Management</i>, gestión de cuentas) maneja la cuenta de facturación, como la <code>CF-48214</code> de Carmen.</p><p>En el mapa de procesos de TM Forum, <b>eTOM</b> (<i>enhanced Telecom Operations Map</i>), todo esto vive en el proceso de cuentas por cobrar del cliente: una parte recibe los pagos y los concilia con las facturas, y otra cobra lo vencido, que es el capítulo siguiente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mira qué campos tiene un pago según TM Forum</h3></div><p>Vas a descargar la definición pública de la API TMF676 desde el repositorio de TM Forum en GitHub y listar los campos de un pago. Es un archivo de texto; no se conecta a ningún sistema. En macOS y Linux necesitas Python 3, que suele venir instalado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>curl.exe -sL https://raw.githubusercontent.com/tmforum-apis/TMF676_PaymentManagement/master/TMF676-Payment-v4.0.0.swagger.json -o tmf676.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf676.json -Raw | ConvertFrom-Json).definitions.Payment.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf676.json -Raw | ConvertFrom-Json).definitions.Payment.required</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Get-Content tmf676.json -Raw | ConvertFrom-Json).paths.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -sL https://raw.githubusercontent.com/tmforum-apis/TMF676_PaymentManagement/master/TMF676-Payment-v4.0.0.swagger.json -o tmf676.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf676.json')); print(list(d['definitions']['Payment']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf676.json')); print(d['definitions']['Payment']['required'])"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf676.json')); print(list(d['paths']))"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera lista, busca los campos que este capítulo nombra: <code>account</code>, <code>paymentMethod</code>, <code>totalAmount</code>, <code>channel</code>, <code>paymentItem</code> y <code>correlatorId</code>.</span></li><li><span>En la segunda, mira cuáles son obligatorios.</span></li><li><span>En la tercera, mira las rutas: las que terminan en <code>Event</code> son los avisos que la API puede mandar a otros sistemas.</span></li></ol><p><b>Qué observar:</b> solo dos campos son obligatorios, la cuenta y el medio de pago: un pago sin cuenta no se puede aplicar a nadie, y por eso los pagos sin referencia son un problema. <code>paymentItem</code> es la lista de facturas a las que se aplica el pago, y <code>correlatorId</code> es el identificador de la operación en el canal, que sirve para reconocer un aviso repetido. Las rutas <code>/refund</code> son las devoluciones, y <code>paymentCreateEvent</code> es el evento que avisa «llegó un pago». Al terminar, borra el archivo <code>tmf676.json</code>.</p></div></section>
+<section><h2>Aplicar el pago: la factura más vieja primero, pagos parciales y anticipos</h2><div class="prose"><p>Registrar un pago no es lo mismo que <b>aplicarlo</b> (<i>payment allocation</i> o <i>cash application</i>), es decir, decidir qué deuda cancela. Con Carmen es fácil: tenía una sola factura abierta, de US$54,00, y pagó exactamente eso. La factura pasa a saldada y la cuenta queda en cero. Pero muchas veces el pago no coincide con nada.</p><p><b>La factura más vieja primero.</b> La regla más común se llama en inglés <i>oldest first</i> o <b>FIFO</b> (<i>First In, First Out</i>, lo primero que entra es lo primero que sale): el dinero cancela primero la factura más antigua. Tiene una razón práctica: la cobranza mira la antigüedad de la deuda (capítulo 10), y lo que más preocupa es lo más viejo. Si un cliente debe marzo y abril y paga el monto de abril, con FIFO se cancela marzo y queda abril pendiente, que todavía no está tan atrasado.</p><p>Hay excepciones que el sistema debe conocer:</p><ul><li><b>Facturas en disputa.</b> Si el cliente reclamó un cargo, ese monto se aparta y el pago no se aplica ahí hasta que se resuelva el reclamo.</li><li><b>Pago con destino explícito.</b> Si el cliente pagó una factura determinada, por ejemplo con el código de barras de esa factura, se respeta su elección.</li><li><b>Orden dentro de la factura.</b> Algunos operadores cancelan primero los impuestos o los cargos de terceros, por reglas contables o del país.</li></ul><p><b>Pagos parciales.</b> Un cliente que debe US$45 y paga US$30 deja US$15 pendientes. La factura pasa a «pagada en parte» y el saldo sigue venciendo. La pregunta delicada es si un pago parcial alcanza para no suspender o para reconectar. Cada operador lo decide con una regla escrita, por ejemplo «se reconecta si la deuda vencida que queda es menor que US$5» o «si el pago cubre la factura más vieja». Lo importante es que la regla esté en el sistema y que atención la conozca, porque es la pregunta que hará el cliente.</p><p><b>Anticipos y saldos a favor.</b> Si el cliente paga más de lo que debe, o paga antes de que salga la factura, el sobrante queda como <b>saldo a favor</b> (<i>credit balance</i>) en la cuenta y se descuenta de la próxima factura. Para el operador ese dinero no es un ingreso todavía: es una deuda con el cliente, y así se registra en la contabilidad.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 940 470" style="min-width:740px" role="img" aria-label="Cómo se aplica un pago, en tres casos. Primero, Carmen: un pago de 54,00 dólares cubre justo su factura de julio y la deja saldada. Segundo, un pago parcial: el cliente debe marzo, 45,00, y abril, 45,00, y paga 60; con la regla de la factura más vieja primero se cancela marzo completa, se aplican 15,00 a abril y quedan 30,00 de abril pendientes. Tercero, un anticipo: el cliente paga 60 con una factura de 45,00; el sobrante de 15,00 queda como saldo a favor. Una factura en disputa, en gris, queda fuera de la regla.">
+  <defs>
+    <marker id="b93-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+  </defs>
+  <text x="20" y="26" class="t t-xs t-b t-m">EL PAGO</text>
+  <text x="250" y="26" class="t t-xs t-b t-m">LAS FACTURAS ABIERTAS, DE LA MÁS VIEJA A LA MÁS NUEVA</text>
+
+  
+  <rect x="20" y="50" width="170" height="70" rx="10" class="d-casa"/>
+  <text x="105" y="78" text-anchor="middle" class="t t-b">Carmen</text><text x="105" y="100" text-anchor="middle" class="t t-mono">US$54,00</text>
+  <path d="M190 85 H242" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b93-s)"/>
+  <rect x="250" y="60" width="300" height="50" rx="6" class="d-sis"/>
+  <text x="400" y="82" text-anchor="middle" class="t t-b">julio · US$54,00</text><text x="400" y="100" text-anchor="middle" class="t t-s">cubierta 100 %</text>
+  <text x="580" y="80" class="t t-b">Saldada</text><text x="580" y="100" class="t t-s t-m">la cuenta queda en cero</text>
+
+  
+  <rect x="20" y="180" width="170" height="70" rx="10" class="caja"/>
+  <text x="105" y="208" text-anchor="middle" class="t t-b">Pago parcial</text><text x="105" y="230" text-anchor="middle" class="t t-mono">US$60,00</text>
+  <path d="M190 215 H242" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b93-s)"/>
+  <rect x="250" y="190" width="200" height="50" rx="6" class="d-sis"/>
+  <text x="350" y="212" text-anchor="middle" class="t t-b">marzo · 45,00</text><text x="350" y="230" text-anchor="middle" class="t t-s">cubierta 100 %</text>
+  <rect x="460" y="190" width="200" height="50" rx="6" class="caja"/>
+  <rect x="460" y="190" width="67" height="50" rx="6" class="d-sis"/>
+  <text x="600" y="212" text-anchor="middle" class="t t-b">abril · 45,00</text><text x="600" y="230" text-anchor="middle" class="t t-s">quedan 30,00</text>
+  <text x="494" y="262" text-anchor="middle" class="t t-s t-m">15,00 aplicados</text>
+  <rect x="680" y="190" width="160" height="50" rx="6" class="caja apagado" style="stroke-dasharray:4 3"/>
+  <text x="760" y="212" text-anchor="middle" class="t t-b t-m">mayo · en disputa</text><text x="760" y="230" text-anchor="middle" class="t t-s t-m">la regla la salta</text>
+
+  
+  <rect x="20" y="310" width="170" height="70" rx="10" class="caja"/>
+  <text x="105" y="338" text-anchor="middle" class="t t-b">Anticipo</text><text x="105" y="360" text-anchor="middle" class="t t-mono">US$60,00</text>
+  <path d="M190 345 H242" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b93-s)"/>
+  <rect x="250" y="320" width="260" height="50" rx="6" class="d-sis"/>
+  <text x="380" y="342" text-anchor="middle" class="t t-b">factura · 45,00</text><text x="380" y="360" text-anchor="middle" class="t t-s">cubierta 100 %</text>
+  <rect x="530" y="320" width="130" height="50" rx="6" class="d-casa" style="stroke-dasharray:5 3"/>
+  <text x="595" y="342" text-anchor="middle" class="t t-b">+15,00</text><text x="595" y="360" text-anchor="middle" class="t t-s">saldo a favor</text>
+  <text x="680" y="342" class="t t-s">se descuenta de la próxima</text><text x="680" y="360" class="t t-s">factura o se devuelve</text>
+
+  <text x="470" y="430" text-anchor="middle" class="t t-s t-m">Color tierra: lo que el pago cubre. Punteado turquesa: dinero que es del cliente. Gris: fuera de la regla.</text>
+  <text x="470" y="450" text-anchor="middle" class="t t-s t-m">Montos de ejemplo en dólares, con el impuesto incluido.</text>
+</svg></div><figcaption><b>Cómo se aplica un pago.</b> Tres casos, uno por fila, con las facturas abiertas como barras ordenadas de la más vieja a la más nueva. Arriba, Carmen: un pago de US$54,00 cubre justo su factura de julio y la deja saldada. En el medio, un pago parcial: un cliente que debe marzo (US$45) y abril (US$45) paga US$60; la regla de la más vieja primero cancela marzo completa, aplica US$15 a abril y deja US$30 pendientes. Abajo, un anticipo: el cliente paga US$60 con una factura de US$45; el sobrante de US$15 queda como saldo a favor para la próxima. En gris, la factura en disputa, que la regla salta.</figcaption></figure></section>
+<section><h2>Conciliar con el banco: archivos, referencias y diferencias</h2><div class="prose"><p>Que el BSS haya registrado un pago no prueba que el dinero esté en el banco. La pasarela puede haber dicho «aprobado» y después revertirlo; el agente puede haber rendido menos de lo que cobró; una transferencia puede no haber llegado nunca. La <b>conciliación bancaria</b> (<i>bank reconciliation</i>) es comparar, todos los días, dos listas que deberían coincidir: los pagos que el BSS registró y los movimientos que el banco dice que entraron.</p><p>El banco entrega su lista como un <b>extracto</b> (<i>bank statement</i>) en un archivo. Muchos bancos de la región usan formatos propios, de texto con columnas de ancho fijo o separadas por comas. La norma internacional es <b>ISO 20022</b>, una familia de mensajes financieros en <b>XML</b> (<i>Extensible Markup Language</i>, lenguaje de marcado extensible); su mensaje de extracto diario se llama <code>camt.053</code> y cada movimiento trae el monto, la fecha de acreditación y los datos de referencia que vinieron con el pago. Sea cual sea el formato, cada línea responde a lo mismo: cuánto entró, cuándo y con qué referencia.</p><p>La conciliación compara en tres pasadas, de la más segura a la más dudosa:</p><ol class="steps"><li><span><b>Por referencia y monto.</b> El movimiento dice <code>CF-48122</code> y US$45,00, un pago en efectivo en un agente, y el BSS tiene un pago de esa cuenta por ese monto. Coincide, y se marca.</span></li><li><span><b>Por lote.</b> La pasarela o la red de agentes no depositan cada pago por separado: depositan un total por día. Ese total se compara con la suma de los pagos de ese canal ese día, con ayuda del <b>reporte de liquidación</b> (<i>settlement report</i>) que manda el canal, línea por línea.</span></li><li><span><b>Por monto y fecha.</b> Lo que sobra se busca con reglas más flojas: mismo monto, fecha cercana, referencia parecida. Lo que encuentra esta pasada no se aplica solo: lo revisa una persona.</span></li></ol><p>Lo que queda sin pareja son las <b>diferencias</b>, y casi siempre tienen una de cuatro causas:</p><ul><li><b>Comisiones.</b> La pasarela deposita US$1.293,60 por pagos que suman US$1.320: descontó un 2 % de comisión. No es un error, pero hay que registrarlo como gasto, o la cuenta por cobrar nunca cuadra.</li><li><b>Tiempos.</b> El pago con tarjeta del viernes se liquida el lunes. El BSS lo tiene y el banco todavía no. Se espera y se vuelve a mirar.</li><li><b>Referencias equivocadas.</b> El cliente escribió mal su número, o no escribió nada.</li><li><b>Errores del canal.</b> Un agente rindió dos veces el mismo pago, o rindió de menos.</li></ul></div><figure class="fig fig-flujo" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 600" style="min-width:780px" role="img" aria-label="Flujo de la conciliación de un día. Participantes: los canales, el BSS, el banco, el motor de conciliación y el analista. Durante el día, uno, los canales avisan cada pago al BSS, que lo registra y lo aplica. Por la noche, dos, llegan los reportes de liquidación de cada canal al motor. A la madrugada, tres, el banco entrega el extracto. Cuatro, el motor cruza las listas en tres pasadas: referencia y monto, lote por canal, y monto y fecha. Cinco, lo que coincide queda conciliado en el BSS. Seis, las diferencias van a la bandeja del analista: comisiones, pagos que todavía no llegan, huérfanos y dobles. Siete, el analista resuelve cada una en el BSS. Ocho, el resultado del día pasa a la contabilidad.">
+  <defs>
+    <marker id="b94-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b94-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="b94-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="20" y="14" width="140" height="52" rx="10" class="caja"/><text x="90" y="37" class="t-b">Canales</text><text x="90" y="55" class="t-s t-m">agentes, pasarela, débito</text>
+    <rect x="200" y="14" width="140" height="52" rx="10" class="d-sis"/><text x="270" y="37" class="t-b">BSS</text><text x="270" y="55" class="t-s">pagos registrados</text>
+    <rect x="380" y="14" width="140" height="52" rx="10" class="caja"/><text x="450" y="37" class="t-b">Banco</text><text x="450" y="55" class="t-s t-m">extracto diario</text>
+    <rect x="560" y="14" width="150" height="52" rx="10" class="d-sis"/><text x="635" y="37" class="t-b">Conciliación</text><text x="635" y="55" class="t-s">motor de cruce</text>
+    <rect x="750" y="14" width="120" height="52" rx="10" class="d-sis"/><text x="810" y="37" class="t-b">Analista</text><text x="810" y="55" class="t-s">la bandeja</text>
+  </g>
+  <g class="vida"><line x1="90" y1="66" x2="90" y2="560"/><line x1="270" y1="66" x2="270" y2="560"/><line x1="450" y1="66" x2="450" y2="560"/><line x1="635" y1="66" x2="635" y2="560"/><line x1="810" y1="66" x2="810" y2="560"/></g>
+
+  
+  <path d="M90 110 H266" class="ln" style="stroke-width:2" marker-end="url(#b94-m)"/>
+  <path d="M90 130 H266" class="ln" style="stroke-width:2" marker-end="url(#b94-m)"/>
+  <text x="100" y="102" class="t t-s">① cada pago, al momento</text>
+  <rect x="200" y="142" width="140" height="24" rx="5" class="d-sis"/><text x="270" y="158" text-anchor="middle" class="t t-s">registra y aplica</text>
+
+  
+  <path d="M90 210 H631" class="ln" style="stroke-width:2" marker-end="url(#b94-m)"/>
+  <text x="100" y="202" class="t t-s">② reportes de liquidación (un total por canal y su detalle)</text>
+  
+  <path d="M450 256 H631" class="ln" style="stroke-width:2" marker-end="url(#b94-m)"/>
+  <text x="460" y="248" class="t t-s">③ extracto</text>
+  <path d="M270 282 H631" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b94-s)"/>
+  <text x="280" y="276" class="t t-s">pagos registrados del día</text>
+
+  
+  <rect x="560" y="296" width="150" height="80" rx="8" class="d-sis"/>
+  <text x="635" y="316" text-anchor="middle" class="t t-s t-b">④ tres pasadas</text>
+  <text x="635" y="334" text-anchor="middle" class="t t-s">referencia y monto</text>
+  <text x="635" y="350" text-anchor="middle" class="t t-s">lote por canal</text>
+  <text x="635" y="366" text-anchor="middle" class="t t-s">monto y fecha</text>
+
+  
+  <path d="M560 400 H274" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b94-s)"/>
+  <text x="290" y="392" class="t t-s">⑤ conciliado (la mayoría)</text>
+  <path d="M635 430 H806" class="ln s-warm" style="stroke-width:2" marker-end="url(#b94-w)"/>
+  <text x="645" y="422" class="t t-s k-warm t-b">⑥ diferencias</text>
+  <rect x="740" y="440" width="140" height="56" rx="6" class="caja"/>
+  <text x="810" y="458" text-anchor="middle" class="t t-s">comisiones, tiempos,</text><text x="810" y="474" text-anchor="middle" class="t t-s">huérfanos, dobles</text>
+  
+  <path d="M740 510 H274" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b94-s)"/>
+  <text x="290" y="502" class="t t-s">⑦ aplica, anula, devuelve o deja para mañana</text>
+  <path d="M270 540 H94" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b94-s)"/>
+  <text x="100" y="532" class="t t-s">⑧ al ERP</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M920 90 V170" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="930" y="120" class="k-sis">EL DÍA</text><text x="930" y="136" class="t-m">segundos</text>
+    <path d="M920 196 V290" class="ln" style="stroke-width:3"/><text x="930" y="236" class="t-m">LA NOCHE</text><text x="930" y="252" class="t-m">archivos</text>
+    <path d="M920 300 V550" class="ln s-warm" style="stroke-width:3"/><text x="930" y="420" class="k-warm">LA</text><text x="930" y="436" class="k-warm">MAÑANA</text>
+  </g>
+  <text x="480" y="588" text-anchor="middle" class="t t-s t-m">Tierra: el BSS. Gris: lo que viene de afuera. Naranja: lo que no cuadra y necesita una persona.</text>
+</svg></div><figcaption><b>La conciliación de un día.</b> Cinco participantes: los canales (agentes, pasarela, débito), el BSS, el banco, el motor de conciliación y el analista de conciliación; el tiempo corre hacia abajo. Durante el día, ① los canales avisan cada pago al BSS, que lo registra y lo aplica. ② Por la noche llegan los reportes de liquidación de cada canal. ③ A la madrugada el banco entrega el extracto. ④ El motor cruza las tres listas en tres pasadas: referencia y monto, lote por canal y, al final, monto y fecha. ⑤ Lo que coincide queda conciliado. ⑥ Las diferencias van a una bandeja: comisiones, pagos que todavía no llegan, huérfanos y dobles. ⑦ El analista resuelve cada una y ⑧ el resultado del día pasa a la contabilidad. A la derecha, las fases: el día, la noche y la mañana siguiente.</figcaption></figure><div class="prose"><p>Pruébalo con un día de Fibra Ejemplo: el extracto del 2 de agosto, donde está la liquidación del pago de Carmen.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Concilia el día</h3></div><p class="hint">A la izquierda, el extracto del banco del 2 de agosto; a la derecha, los pagos que el BSS registró. Aprieta «Cruzar automático» y mira qué se concilia solo. Después, elige qué hacer con cada diferencia que queda y mira cuánto dinero queda sin explicar y cuántos clientes siguen apareciendo como deudores aunque pagaron.</p><style>
+[id="09-lab-1"] .b9a-listas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+[id="09-lab-1"] .b9a-lista h4{margin:0 0 6px;font:700 .85rem var(--f-display);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+[id="09-lab-1"] .b9a-fila{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:6px 8px;margin-bottom:4px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;background:var(--card);font-size:.86rem;transition:border-color .25s,background .25s}
+[id="09-lab-1"] .b9a-fila .b9a-id{font:700 .78rem var(--f-mono);color:var(--muted)}
+[id="09-lab-1"] .b9a-fila .b9a-ref{font-family:var(--f-mono);font-size:.8rem;overflow-wrap:anywhere}
+[id="09-lab-1"] .b9a-fila .b9a-mto{font:600 .86rem var(--f-mono);text-align:right;white-space:nowrap}
+[id="09-lab-1"] .b9a-fila .b9a-det{grid-column:2/-1;color:var(--muted);font-size:.78rem}
+[id="09-lab-1"] .b9a-fila.ok{border-left-color:var(--good);background:var(--good-soft)}
+[id="09-lab-1"] .b9a-fila.exc{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="09-lab-1"] .b9a-exc{display:grid;gap:8px}
+[id="09-lab-1"] .b9a-caso{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);display:grid;gap:6px}
+[id="09-lab-1"] .b9a-caso b{font-family:var(--f-display)}
+[id="09-lab-1"] .b9a-caso p{margin:0;font-size:.86rem}
+[id="09-lab-1"] .b9a-res{font-size:.84rem;margin:0}
+[id="09-lab-1"] .b9a-res.bien{color:var(--good);font-weight:600}
+[id="09-lab-1"] .b9a-res.mal{color:var(--warm);font-weight:600}
+@media (prefers-reduced-motion: reduce){[id="09-lab-1"] .b9a-fila{transition:none}}
+</style>
+<div class="btns">
+  <button type="button" id="b9a-cruzar" class="primary">Cruzar automático</button>
+  <button type="button" id="b9a-reset">Empezar de nuevo</button>
+</div>
+<div class="b9a-listas">
+  <div class="b9a-lista"><h4>Extracto del banco · 2 de agosto</h4><div id="b9a-banco"></div></div>
+  <div class="b9a-lista"><h4>Pagos registrados en el BSS</h4><div id="b9a-bss"></div></div>
+</div>
+<div class="b9a-exc" id="b9a-exc"></div>
+<div class="readout texto" id="b9a-out" aria-live="polite"></div>
+<p class="hint">Datos inventados. Los montos llevan el impuesto de ejemplo incluido; la comisión de la pasarela, del 2 %, es un valor de ejemplo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Concilia dos listas en una hoja de cálculo</h3></div><p>Abre una hoja de cálculo en línea (Google Sheets o Excel para la web) o la que tengas en la computadora. Vas a cruzar dos listas inventadas.</p><ol class="steps"><li><span>En la hoja 1 escribe el «extracto»: en la fila 1, los títulos «Referencia» y «Monto»; desde la fila 2, la referencia en la columna A y el monto en la B. Cinco filas: <code>CF-48133</code> 45,00; <code>CF-48226</code> 52,00; <code>CF-48572</code> 30,00; <code>PAGO INTERNET</code> 65,00; <code>CF-48365</code> 45,00.</span></li><li><span>En la hoja 2 escribe los «pagos del BSS» con el mismo formato: <code>CF-48133</code> 45,00; <code>CF-48226</code> 52,00; <code>CF-48527</code> 30,00; <code>CF-48365</code> 45,00; <code>CF-48365</code> 45,00.</span></li><li><span>En la hoja 1, en C2, busca la referencia en la hoja 2: <code>=BUSCARX(A2;Hoja2!A:A;Hoja2!B:B;"NO ESTÁ")</code> (en inglés, <code>=XLOOKUP(A2,Sheet2!A:A,Sheet2!B:B,"NO ESTÁ")</code>; según tu configuración, el separador es punto y coma o coma). Cópiala hasta C6.</span></li><li><span>En D2 compara: <code>=SI(C2=B2;"conciliado";"revisar")</code>, y cópiala hasta D6.</span></li><li><span>En la hoja 2, en C2, cuenta cuántas veces aparece cada referencia: <code>=CONTAR.SI(A:A;A2)</code> (en inglés, <code>=COUNTIF(A:A,A2)</code>), y cópiala hasta C6.</span></li></ol><p><b>Qué observar:</b> tres filas salen «conciliado»: <code>CF-48133</code>, <code>CF-48226</code> y también <code>CF-48365</code>, porque BUSCARX se queda con la primera coincidencia y no ve que hay dos. <code>CF-48572</code> no existe en el BSS, pero hay un pago de <code>CF-48527</code> por el mismo monto: dos dígitos invertidos, el error de tipeo más común. <code>PAGO INTERNET</code> no tiene referencia y no se puede aplicar a nadie: es un pago huérfano. El doble solo aparece con el CONTAR.SI de la hoja 2: <code>CF-48365</code> cuenta 2, y el extracto trae un solo pago. La fórmula encuentra las coincidencias exactas; las diferencias siempre las resuelve una persona con reglas.</p></div></section>
+<section><h2>Pagos huérfanos y pagos dobles</h2><div class="prose"><p>Las dos diferencias que más le cuestan al operador, en dinero y en reclamos, son opuestas.</p><p>Un <b>pago huérfano</b> (<i>unidentified payment</i> o <i>unapplied cash</i>) es dinero que entró al banco y no se sabe de quién es: una transferencia con la referencia «PAGO INTERNET», un número de cliente con dos dígitos invertidos, un depósito en ventanilla sin datos. Mientras nadie lo identifique, el cliente que pagó sigue apareciendo como deudor, recibe avisos de cobranza y puede terminar suspendido. El dinero no se pierde: va a una <b>cuenta transitoria</b> (<i>suspense account</i>), que los contadores llaman «partidas por identificar», y queda ahí hasta que alguien lo reclame o lo encuentre.</p><p>Se buscan con pistas: el mismo monto que una factura abierta, la fecha, el nombre del titular de la cuenta de origen si el banco lo informa, y sobre todo el reclamo del cliente, que llama con su comprobante. Por eso es tan importante que atención pueda consultar la bandeja de partidas por identificar: el cliente que dice «pagué el 3 por transferencia» casi siempre tiene razón.</p><p>La mejor defensa es que el error no pueda pasar:</p><ul><li><b>Referencias con dígito verificador.</b> Un número de cuenta con un dígito de control al final, calculado con una fórmula a partir de los demás, hace que un error de tipeo produzca un número inválido, y el banco o el agente lo rechazan en el momento.</li><li><b>Pago con la referencia ya escrita.</b> El código de barras de la factura, el código QR o el enlace de pago del WhatsApp llevan la cuenta y el monto: el cliente no escribe nada.</li><li><b>Consulta en línea en el agente.</b> Si el agente consulta la deuda antes de cobrar, ve el nombre del titular y no puede cobrarle a una cuenta que no existe.</li></ul><p>Un <b>pago doble</b> (<i>duplicate payment</i>) es lo contrario: dinero aplicado dos veces. Tiene dos orígenes muy distintos.</p><p><b>El cliente pagó dos veces.</b> Pagó en la app y, por las dudas, también en el agente. El dinero existe dos veces. El sobrante queda como saldo a favor, y el cliente elige: que se descuente de la próxima factura o que se lo devuelvan. La <b>devolución</b> (<i>refund</i>) es otro movimiento de dinero, con su propio registro en el BSS y en la contabilidad.</p><p><b>El canal avisó dos veces.</b> El dinero existe una sola vez, pero el BSS lo registró dos. Pasa cuando un aviso se repite: la pasarela no recibió el «recibido» del BSS y reintentó, o el agente reenvió el archivo de ayer. Si el BSS no se da cuenta, la cuenta del cliente queda con un saldo a favor que no existe, y la conciliación del banco no cuadra. La defensa técnica es la <b>idempotencia</b> (<i>idempotency</i>): procesar dos veces el mismo aviso debe dar el mismo resultado que procesarlo una. Se logra guardando el identificador de la operación en el canal, el <code>correlatorId</code> de la práctica anterior, y rechazando el segundo aviso que llegue con el mismo número.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región conectó su BSS a una pasarela nueva. La pasarela avisaba cada pago con una llamada al BSS y, si no recibía respuesta en pocos segundos, la repetía. Un día de mucho tráfico, el BSS respondía lento y muchas llamadas se repitieron. El BSS registró cada aviso como un pago nuevo. Los clientes afectados quedaron con saldos a favor que no existían, y algunos ni siquiera recibieron la factura siguiente, porque el sistema creyó que ya estaba pagada. Lo descubrió la conciliación: la pasarela había depositado bastante menos de lo que el BSS decía haber cobrado. La corrección fue doble: rechazar todo aviso con un identificador de operación ya registrado, y conciliar cada día la suma del canal antes de dar por buenos sus pagos. La lección: un aviso de pago se va a repetir alguna vez, y el sistema tiene que estar preparado.</p></div></section>
+<section><h2>Del pago a la reconexión: el evento que dispara la orden al OSS</h2><div class="prose"><p>Volvamos a Marcos Ibáñez, de la casa 37 de Las Acacias. Su factura de marzo, de US$45,00 (el «Hogar 500», con el impuesto incluido), venció el 16 de marzo. El 31, el día +15, el BSS lo suspendió: su conexión quedó en 1 Mbps y con portal cautivo, una página que solo le deja pagar. El 5 de abril, día +20, a las 17:40, Marcos paga en efectivo en el kiosco de la esquina, que es agente de cobro de Fibra Ejemplo. Guarda el comprobante, vuelve a casa y prueba. Sigue en 1 Mbps.</p><p>Lo que pasa entre el kiosco y la red es una cadena de cinco eslabones:</p><ol class="steps"><li><span><b>El agente informa el pago.</b> En línea, en el momento; o en el archivo de rendición de la noche.</span></li><li><span><b>El BSS registra y aplica el pago.</b> La factura de marzo queda saldada.</span></li><li><span><b>El BSS publica el evento</b> «pago registrado en la cuenta <code>CF-48037</code>».</span></li><li><span><b>La cobranza evalúa la cuenta.</b> ¿Le queda deuda vencida que justifique seguir suspendido? Si no, cierra el caso de mora y genera una <b>orden de reconexión</b> (<i>reconnection order</i> o <i>resume order</i>).</span></li><li><span><b>El OSS ejecuta la orden.</b> El OSS la convierte en una orden de servicio y actualiza la ficha del cliente en el <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, el servidor que guarda el perfil de cada cliente). Su servicio de órdenes, el único que manda CoA, le pide al BNG que devuelva el perfil normal: un mensaje del protocolo RADIUS que cambia la sesión abierta sin cortarla. Cómo funciona eso por dentro está en el capítulo <a href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">«Cambiar en caliente»</a> del curso BNG; el servicio de órdenes, en <a href="https://aaramirez.github.io/automatizacion-del-bng/08-el-servicio-de-ordenes.html" target="_blank" rel="noopener">Automatizar el BNG</a>, y el proceso técnico de la orden, en el curso <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS</a>.</span></li></ol><p>Los eslabones 2 a 5 duran segundos si están automatizados. El que decide la espera de Marcos es el primero.</p><p><b>Con integración en línea</b>, el sistema del kiosco le pregunta al BSS la deuda de Marcos, cobra, confirma el pago con una llamada a la API y le imprime el comprobante. A las 17:43 la sesión de Marcos ya tiene otra vez su perfil <code>PLAN-500</code>. Para cuando llega a casa, navega.</p><p><b>Con integración por archivo</b>, el kiosco cobra sin consultar a nadie. A las 23:00 la red de cobro le manda a Fibra Ejemplo el archivo con todos los pagos del día. El BSS lo procesa en el lote de la madrugada, aplica los pagos hacia las 5:00, y el lote de reconexiones sale a las 6:00. Marcos pasa la noche en 1 Mbps, después de haber pagado. Lo más probable es que llame, enojado, y con razón.</p><p>Hay una tercera cosa que puede salir mal, aunque todo lo anterior funcione: que la orden llegue al BNG y el BNG la rechace con un <b>NAK</b> (<i>negative acknowledgement</i>, respuesta negativa) en lugar del <b>ACK</b> (<i>acknowledgement</i>, acuse de recibo), y nadie lo note. Un BSS bien hecho no da la reconexión por cumplida cuando manda la orden, sino cuando el OSS confirma que la red contestó «hecho». Y cada noche compara la lista de cuentas al día con la lista de sesiones suspendidas: cualquiera que esté en las dos es un cliente que pagó y sigue cortado.</p></div><figure class="fig fig-flujo" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 1000 640" style="min-width:780px" role="img" aria-label="Flujo del pago a la reconexión de Marcos, en línea y por archivo. Participantes: Marcos y el agente de cobro, el BSS, el OSS, el BNG y la casa 37. En línea: uno, a las 17:40 el agente consulta la deuda y confirma el pago al BSS; dos, el BSS aplica el pago y publica el evento; tres, la cobranza manda la orden de reconexión al OSS; cuatro, el servicio de órdenes del OSS manda el CoA con PLAN-500 al BNG; cinco, el BNG contesta ACK; seis, a las 17:43 la casa navega. Por archivo: siete, el archivo de rendición sale a las 23:00; ocho, el lote aplica los pagos a las 5:00; nueve, la reconexión sale en el lote de las 6:00 y la casa navega a las 6:03. La espera es de tres minutos en línea y de más de doce horas por archivo.">
+  <defs>
+    <marker id="b95-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b95-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b95-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="b95-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="20" y="14" width="150" height="52" rx="10" class="caja"/><text x="95" y="37" class="t-b">Agente de cobro</text><text x="95" y="55" class="t-s t-m">Marcos paga US$45,00</text>
+    <rect x="210" y="14" width="140" height="52" rx="10" class="d-sis"/><text x="280" y="37" class="t-b">BSS</text><text x="280" y="55" class="t-s">pagos y cobranza</text>
+    <rect x="390" y="14" width="130" height="52" rx="10" class="d-oper"/><text x="455" y="37" class="t-b">OSS</text><text x="455" y="55" class="t-s">orden de servicio</text>
+    <rect x="560" y="14" width="140" height="52" rx="10" class="d-oper"/><text x="630" y="37" class="t-b">BNG-NORTE-1</text><text x="630" y="55" class="t-s">sesión de la casa</text>
+    <rect x="740" y="14" width="120" height="52" rx="10" class="d-casa"/><text x="800" y="37" class="t-b">Casa 37</text><text x="800" y="55" class="t-s">1 Mbps y portal</text>
+  </g>
+  <g class="vida"><line x1="95" y1="66" x2="95" y2="600"/><line x1="280" y1="66" x2="280" y2="600"/><line x1="455" y1="66" x2="455" y2="600"/><line x1="630" y1="66" x2="630" y2="600"/><line x1="800" y1="66" x2="800" y2="600"/></g>
+
+  <text x="20" y="96" class="t t-xs t-b k-sis">EN LÍNEA</text>
+  <path d="M95 120 H276" class="ln" style="stroke-width:2" marker-end="url(#b95-m)"/>
+  <text x="104" y="112" class="t t-s">① 17:40 consulta y confirma</text>
+  <rect x="215" y="130" width="130" height="24" rx="5" class="d-sis"/><text x="280" y="146" text-anchor="middle" class="t t-s">② aplica y publica</text>
+  <path d="M280 176 H451" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b95-s)"/>
+  <text x="290" y="168" class="t t-s">③ orden de reconexión</text>
+  <path d="M455 206 H626" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b95-o)"/>
+  <text x="465" y="198" class="t t-s">④ CoA · <tspan class="t-mono">PLAN-500</tspan></text>
+  <path d="M630 236 H459" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b95-o)"/>
+  <text x="470" y="230" class="t t-s">⑤ ACK</text>
+  <path d="M630 262 H796" class="ln" style="stroke:var(--d-oper);stroke-width:2.4" marker-end="url(#b95-o)"/>
+  <text x="640" y="254" class="t t-s t-b">⑥ 17:43 navega</text>
+
+  <line x1="20" y1="300" x2="880" y2="300" class="ln ln-d"/>
+  <text x="20" y="330" class="t t-xs t-b k-warm">POR ARCHIVO</text>
+  <rect x="18" y="344" width="156" height="24" rx="5" class="caja"/><text x="95" y="360" text-anchor="middle" class="t t-s">17:40 cobra sin consultar</text>
+  <path d="M95 400 H276" class="ln s-warm" style="stroke-width:2" marker-end="url(#b95-w)"/>
+  <text x="104" y="392" class="t t-s">⑦ 23:00 archivo del día</text>
+  <rect x="200" y="420" width="160" height="40" rx="5" class="d-sis"/><text x="280" y="436" text-anchor="middle" class="t t-s">⑧ lote de la madrugada:</text><text x="280" y="452" text-anchor="middle" class="t t-s">aplica a las 5:00</text>
+  <path d="M280 490 H451" class="ln s-warm" style="stroke-width:2" marker-end="url(#b95-w)"/>
+  <text x="290" y="482" class="t t-s">⑨ lote de reconexión 6:00</text>
+  <path d="M455 516 H626" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b95-o)"/>
+  <path d="M630 540 H459" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b95-o)"/>
+  <text x="470" y="534" class="t t-s">CoA y ACK</text>
+  <path d="M630 566 H796" class="ln" style="stroke:var(--d-oper);stroke-width:2.4" marker-end="url(#b95-o)"/>
+  <text x="640" y="558" class="t t-s t-b">6:03 navega</text>
+
+  <g class="t t-xs t-b">
+    <path d="M905 100 V270" class="ln" style="stroke:var(--good);stroke-width:4"/><text x="915" y="170">ESPERA</text><text x="915" y="186" class="t-m">3 min</text>
+    <path d="M905 340 V570" class="ln s-warm" style="stroke-width:4"/><text x="915" y="440" class="k-warm">ESPERA</text><text x="915" y="456" class="k-warm">12 h 23 min</text>
+  </g>
+  <text x="480" y="626" text-anchor="middle" class="t t-s t-m">Los eslabones 2 a 6 son los mismos en los dos casos y duran segundos; lo que cambia es cuándo se entera el BSS.</text>
+</svg></div><figcaption><b>Del pago a la reconexión de Marcos, en línea y por archivo.</b> Cinco participantes: Marcos y el agente de cobro, el BSS (pagos y cobranza), el OSS, el BNG y la casa 37; el tiempo corre hacia abajo. Arriba, en línea: ① a las 17:40 el agente consulta la deuda y confirma el pago al BSS, ② el BSS aplica el pago y publica el evento, ③ la cobranza manda la orden de reconexión al OSS, ④ el OSS manda el CoA con <code>PLAN-500</code> al BNG, ⑤ el BNG contesta ACK y ⑥ a las 17:43 la casa navega. Abajo, por archivo: ⑦ el archivo de rendición sale a las 23:00, ⑧ el lote aplica los pagos a las 5:00 y ⑨ la reconexión sale en el lote de las 6:00. A la derecha, la espera de Marcos en cada caso: tres minutos o más de doce horas.</figcaption></figure><div class="prose"><p>Mueve el canal y la hora del pago, y mira cuánto espera Marcos.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del pago a la reconexión</h3></div><p class="hint">Elige por dónde paga Marcos, a qué hora y si el BNG contesta bien. Mira en la línea de tiempo cada eslabón de la cadena, cuánto espera Marcos desde que paga hasta que navega y qué probabilidad hay de que llame a atención mientras tanto.</p><style>
+[id="09-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-2"] svg .b9b-tx{fill:var(--muted);font-size:12px}
+[id="09-lab-2"] svg .b9b-tv{fill:var(--ink);font:600 12px var(--f-mono)}
+[id="09-lab-2"] svg .b9b-eje{stroke:var(--line);stroke-width:1}
+[id="09-lab-2"] svg .b9b-s0{fill:var(--warm)}
+[id="09-lab-2"] svg .b9b-s1{fill:var(--c-tra)}
+[id="09-lab-2"] svg .b9b-s2{fill:var(--muted)}
+[id="09-lab-2"] svg .b9b-s3{fill:var(--c-enl)}
+[id="09-lab-2"] svg .b9b-noche{fill:var(--grid);opacity:.55}
+[id="09-lab-2"] .b9b-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px;font:500 .84rem var(--f-display)}
+[id="09-lab-2"] .b9b-ley span{display:flex;align-items:center;gap:8px}
+[id="09-lab-2"] .b9b-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+[id="09-lab-2"] .b9b-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+</style>
+<div class="opciones">
+  <label>Por dónde paga Marcos
+    <select id="b9b-canal">
+      <option value="portal">Portal cautivo, con tarjeta</option>
+      <option value="agl" selected>Agente de cobro, integrado en línea</option>
+      <option value="banco">App del banco, pago de servicios</option>
+      <option value="arch">Agente de cobro, archivo nocturno</option>
+      <option value="trf">Transferencia con su número de cuenta</option>
+      <option value="sinref">Transferencia sin referencia</option>
+    </select></label>
+  <label>Cómo sale la orden de reconexión
+    <select id="b9b-orden">
+      <option value="ev" selected>Por evento, al aplicar el pago</option>
+      <option value="lote">En el lote de reconexiones de las 6:00</option>
+    </select></label>
+  <label>Qué contesta el BNG
+    <select id="b9b-bng">
+      <option value="ack" selected>ACK: cambio aplicado</option>
+      <option value="nakr">NAK, y el OSS reintenta solo</option>
+      <option value="nakx">NAK, y nadie lo mira</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Hora del pago (día +20) <output id="b9b-hv">17:40</output><input type="range" id="b9b-h" min="480" max="1320" step="10" value="1060" aria-label="Hora a la que paga Marcos"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b9b-svg" viewBox="0 0 620 150" role="img" aria-label="Línea de tiempo desde que Marcos paga hasta que vuelve a navegar, con cada eslabón de la cadena en un color"></svg></div>
+<div class="b9b-ley" id="b9b-ley"></div>
+<div class="readout texto" id="b9b-out" aria-live="polite"></div>
+<p class="hint">Los horarios de los lotes y la probabilidad de llamada son de un modelo didáctico, no de un operador real.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un cliente llama y dice «pagué y sigo sin Internet», Lucía, en atención, sigue un orden que ahorra tiempo. ¿El pago está registrado en la cuenta? Si no, ¿por qué canal pagó? Si fue por un agente con archivo, el pago aparece a la mañana siguiente, y lo honesto es decirlo; si fue por transferencia, puede estar en la bandeja de partidas por identificar, y su comprobante sirve para encontrarlo. Si el pago está y la cuenta está al día, ¿salió la orden de reconexión y volvió confirmada? Si no volvió, el caso es para el área técnica. Lo que nunca conviene es pedirle al cliente que pague otra vez «por las dudas»: es fabricar un pago doble.</p></div></section>
+<section><h2>Cuentas por cobrar y el sistema contable (el ERP, en «Sistemas ERP»)</h2><div class="prose"><p>Para finanzas, cada factura emitida y cada pago recibido son movimientos de las <b>cuentas por cobrar</b> (<i>accounts receivable</i>), lo que los clientes le deben al operador. El BSS lleva el detalle cliente por cliente, factura por factura: es un <b>libro auxiliar</b> (<i>subledger</i>), y por eso se dice que la facturación es el auxiliar de cuentas por cobrar. El <b>sistema contable</b> del operador, que suele ser parte del ERP, lleva el <b>libro mayor</b> (<i>general ledger</i>), con los totales de toda la empresa. Cómo funciona un ERP por dentro es tema del curso <a href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">Sistemas ERP</a>.</p><p>El BSS no le manda al ERP cien mil facturas y cien mil pagos: le manda un resumen diario en forma de <b>asientos contables</b> (<i>journal entries</i>), agrupado por concepto. En términos simples, sin entrar en reglas contables:</p><div class="tbl"><table><thead><tr><th>Hecho del día</th><th>Qué sube</th><th>Qué baja o se compensa</th></tr></thead><tbody><tr><td>Se emite el ciclo del día 8</td><td>Lo que los clientes deben (cuentas por cobrar)</td><td>Se reconoce el ingreso y el impuesto que se le debe al fisco</td></tr><tr><td>Los clientes pagan</td><td>El dinero en el banco</td><td>Lo que los clientes deben</td></tr><tr><td>La pasarela cobra su comisión</td><td>Un gasto de comisiones</td><td>El dinero que se esperaba recibir</td></tr><tr><td>Un cliente paga de más</td><td>El dinero en el banco</td><td>Se registra una deuda con el cliente (saldo a favor)</td></tr><tr><td>Entra un pago huérfano</td><td>El dinero en el banco</td><td>La cuenta transitoria, hasta identificarlo</td></tr></tbody></table></div><p>Al cierre de cada mes, finanzas compara los dos libros: la suma de todas las deudas cliente por cliente en el BSS tiene que ser igual al saldo de cuentas por cobrar en el mayor. Si no lo es, hay un pago, una factura o un ajuste que llegó a un lado y no al otro. Es la misma lógica del capítulo 1: el dinero se escapa entre los sistemas, y se encuentra cruzándolos.</p><p>Las cuentas por cobrar también son la entrada de la cobranza. La pregunta «¿cuánto nos deben y desde cuándo?» se responde ordenando ese libro auxiliar por antigüedad, y ese es el punto de partida del capítulo 10.</p><p>La idea con la que cierra este capítulo es simple de decir y difícil de cumplir: <b>un pago que no se concilia es un cliente que pagó y sigue cortado.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres cosas hace el BSS con cada pago que recibe?</summary><p>Lo registra (quién, cuánto, cuándo, por qué canal y con qué identificador), lo aplica a una o varias facturas y publica un evento para que la cobranza, el OSS y el CRM se enteren.</p></details><details><summary>Un cliente debe marzo y abril, de US$45 cada una, y paga US$60. ¿Qué queda pendiente con la regla de la factura más vieja primero?</summary><p>Marzo queda saldada, a abril se aplican US$15 y quedan US$30 pendientes.</p></details><details><summary>La pasarela depositó menos de lo que el BSS dice que se cobró con tarjeta ese día. ¿Cuáles son las dos causas más probables?</summary><p>La comisión de la pasarela, que se descuenta del depósito, y pagos que todavía no se liquidaron por los tiempos del canal. También puede haber avisos duplicados registrados como pagos nuevos.</p></details><details><summary>¿Qué es un pago huérfano y qué le pasa al cliente que lo hizo?</summary><p>Dinero que entró al banco sin que se sepa de quién es. Va a una cuenta transitoria y, mientras nadie lo identifique, el cliente sigue apareciendo como deudor, recibe avisos y puede ser suspendido.</p></details><details><summary>¿Por qué la idempotencia evita pagos dobles?</summary><p>Porque el BSS guarda el identificador de cada operación del canal y rechaza un segundo aviso con el mismo número: procesar dos veces el mismo aviso da el mismo resultado que procesarlo una.</p></details><details><summary>Marcos pagó a las 17:40 en un agente. ¿Por qué con integración por archivo sigue suspendido hasta la mañana?</summary><p>Porque el BSS se entera del pago recién cuando llega el archivo de la noche y lo procesa en el lote de la madrugada; la reconexión sale en el lote de la mañana.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se calcula un dígito verificador con el algoritmo de módulo 10 (Luhn) y qué errores de tipeo detecta y cuáles no?<small>Pista: busca «algoritmo de Luhn» y «dígito verificador módulo 11».</small></li><li>¿Qué otros mensajes de la familia ISO 20022 usan las empresas para conciliar, además del <code>camt.053</code>?<small>Pista: busca «camt.052 camt.054 diferencia».</small></li><li>¿Qué es un contracargo (<i>chargeback</i>) y qué le pasa al pago de un cliente que lo pide a su banco después de pagar con tarjeta?<small>Pista: busca «contracargo tarjeta de crédito plazo».</small></li><li>¿Cómo reparte la NIIF 15 el descuento de una promoción de tres meses entre todos los meses de un contrato con permanencia de 12?<small>Pista: busca «NIIF 15 asignación del precio de la transacción descuentos».</small></li><li>¿Cómo firma una pasarela sus avisos de pago con HMAC y cómo comprueba el BSS que un aviso no fue falsificado?<small>Pista: busca «webhook firma HMAC verificación».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/44-corte-y-reconexion.html" target="_blank" rel="noopener">Corte y reconexión, capítulo 44 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">Cambiar en caliente: el CoA y el portal de pago, del curso BNG <small>curso</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF676_PaymentManagement" target="_blank" rel="noopener">TMF676 Payment Management API (TM Forum en GitHub, inglés) <small>referencia</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF678_CustomerBill" target="_blank" rel="noopener">TMF678 Customer Bill Management API (TM Forum en GitHub, inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bank_reconciliation" target="_blank" rel="noopener">Bank reconciliation (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/ISO_20022" target="_blank" rel="noopener">ISO 20022 (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.getElementById('09-lab-1');
+  const q=s=>raiz.querySelector(s);
+  const f=x=>{const s=x.toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1];};
+  const BANCO=[
+    {id:'B1',ref:'DEBITO LOTE 31-07',m:2415.00,det:'débito automático, 61 cuentas'},
+    {id:'B2',ref:'PASARELA LIQ 01-08',m:1293.60,det:'liquidación de tarjetas del 1 de agosto'},
+    {id:'B3',ref:'CF-48122',m:45.00,det:'agente de cobro'},
+    {id:'B4',ref:'CF-48491',m:52.00,det:'transferencia'},
+    {id:'B5',ref:'PAGO INTERNET',m:65.00,det:'transferencia'},
+    {id:'B6',ref:'CF-48388',m:30.00,det:'agente de cobro'},
+    {id:'B7',ref:'CF-48388',m:30.00,det:'billetera'},
+    {id:'B8',ref:'CF-48350',m:45.00,det:'agente de cobro'}
+  ];
+  const BSS=[
+    {id:'P1',ref:'Lote débito 31-07',m:2415.00,det:'61 cobros aprobados'},
+    {id:'P2',ref:'Pasarela 01-08',m:1320.00,det:'27 pagos con tarjeta, entre ellos CF-48214 (Carmen) por 54,00'},
+    {id:'P3',ref:'CF-48122',m:45.00,det:'agente · operación AG-77790'},
+    {id:'P4',ref:'CF-48388',m:30.00,det:'agente · 1 de agosto 10:12'},
+    {id:'P5',ref:'CF-48388',m:30.00,det:'billetera · 1 de agosto 18:40'},
+    {id:'P6',ref:'CF-48350',m:45.00,det:'agente · operación AG-77812'},
+    {id:'P7',ref:'CF-48350',m:45.00,det:'agente · operación AG-77812 (otra vez)'},
+    {id:'P8',ref:'CF-48501',m:55.00,det:'tarjeta · 1 de agosto 23:50'}
+  ];
+  const PARES=[['B1','P1'],['B3','P3'],['B6','P4'],['B7','P5'],['B8','P6']];
+  const OPC=['— elige qué hacer —','Registrar la comisión como gasto','Aplicar a la cuenta parecida','Dejar en partidas por identificar','Saldo a favor y avisar al cliente','Anular el registro duplicado','Esperar la liquidación de mañana','Aplicarlo igual y seguir'];
+  const EXC=[
+    {id:'E1',filas:['B2','P2'],t:'Lote de la pasarela: el banco trae 1.293,60 y el BSS registró 1.320,00',m:26.40,ok:1,deudor:0,
+     bien:'Bien: 26,40 es el 2 % de 1.320,00. Con la comisión registrada, el lote cuadra, y con él el pago de Carmen.',
+     mal:'La diferencia es exacta: 2 % de 1.320,00. No falta un pago; la pasarela descontó su comisión antes de depositar.'},
+    {id:'E2',filas:['B4'],t:'Transferencia de 52,00 con la referencia CF-48491, una cuenta que no existe',m:52.00,ok:2,deudor:1,
+     bien:'Bien: la cuenta CF-48419 tiene una factura abierta de 52,00; el cliente invirtió dos dígitos. Una persona lo confirmó antes de aplicarlo.',
+     mal:'Hay una pista: la cuenta CF-48419 tiene una factura abierta por exactamente 52,00. Mientras no se aplique, ese cliente sigue como deudor.'},
+    {id:'E3',filas:['B5'],t:'Transferencia de 65,00 con la referencia «PAGO INTERNET»',m:65.00,ok:3,deudor:1,
+     bien:'Bien: no hay cómo saber de quién es. Va a la cuenta transitoria hasta que el cliente llame con su comprobante o el banco informe el titular.',
+     mal:'No hay ningún dato para elegir una cuenta. Aplicarlo a ciegas es cobrarle a otro; lo correcto es apartarlo hasta identificarlo.'},
+    {id:'E4',filas:['B7','P5'],t:'CF-48388 pagó dos veces la misma factura de 30,00: en el agente y en la billetera',m:0,ok:4,deudor:0,
+     bien:'Bien: el dinero existe dos veces. El sobrante es del cliente: se descuenta de la próxima factura o se le devuelve si lo pide.',
+     mal:'Los dos pagos llegaron al banco: no es un error del canal. El cliente pagó de más y el sobrante es suyo.'},
+    {id:'E5',filas:['P7'],t:'CF-48350 aparece dos veces con la misma operación AG-77812, y el banco trae un solo pago',m:45.00,ok:5,deudor:0,
+     bien:'Bien: es el mismo aviso repetido. Con idempotencia, el segundo se habría rechazado al llegar.',
+     mal:'El identificador de la operación se repite y el banco tiene un solo depósito: el agente avisó dos veces el mismo pago.'},
+    {id:'E6',filas:['P8'],t:'CF-48501 pagó 55,00 con tarjeta a las 23:50, y el banco no lo trae',m:55.00,ok:6,deudor:0,
+     bien:'Bien: el pago entró después del corte del lote de la pasarela. Llegará en la liquidación de mañana.',
+     mal:'El pago se hizo a las 23:50, después del corte de la liquidación del día. No falta: viene en el depósito de mañana.'}
+  ];
+  let cruzado=false, elec={};
+  function fila(r,lado){
+    return '<div class="b9a-fila" data-id="'+r.id+'"><span class="b9a-id">'+r.id+'</span><span class="b9a-ref">'+r.ref+'</span><span class="b9a-mto">'+f(r.m)+'</span><span class="b9a-det">'+r.det+'</span></div>';
+  }
+  function pintar(){
+    q('#b9a-banco').innerHTML=BANCO.map(fila).join('');
+    q('#b9a-bss').innerHTML=BSS.map(fila).join('');
+    const ok=new Set(), exc=new Set();
+    if(cruzado){
+      PARES.forEach(p=>{ok.add(p[0]);ok.add(p[1]);});
+      EXC.forEach(e=>{const res=elec[e.id]===e.ok; e.filas.forEach(id=>{ if(res) ok.add(id); else {exc.add(id); ok.delete(id);} });});
+    }
+    raiz.querySelectorAll('.b9a-fila').forEach(el=>{const id=el.dataset.id;el.classList.toggle('ok',ok.has(id));el.classList.toggle('exc',exc.has(id));});
+    const cont=q('#b9a-exc');
+    if(!cruzado){cont.innerHTML='';}
+    else if(!cont.children.length){
+      cont.innerHTML='<p class="hint" style="margin:0">Quedan seis diferencias. Elige qué hacer con cada una:</p>'+EXC.map(e=>
+        '<div class="b9a-caso"><p><b>'+e.id+'</b> · '+e.t+'</p><label><span class="hint">Acción para '+e.id+'</span><select data-e="'+e.id+'" aria-label="Acción para la diferencia '+e.id+'">'+OPC.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('')+'</select></label><p class="b9a-res" id="b9a-r-'+e.id+'"></p></div>').join('');
+      cont.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{elec[s.dataset.e]=+s.value;pintar();}));
+    }
+    if(cruzado) EXC.forEach(e=>{const r=q('#b9a-r-'+e.id),v=elec[e.id];
+      if(!v){r.textContent='';r.className='b9a-res';}
+      else if(v===e.ok){r.textContent=e.bien;r.className='b9a-res bien';}
+      else{r.textContent=e.mal;r.className='b9a-res mal';}});
+    // lectura
+    const out=q('#b9a-out');
+    if(!cruzado){out.innerHTML='<span>Ocho movimientos en el banco y ocho pagos en el BSS. Aprieta «Cruzar automático» para la primera pasada: referencia y monto, y lotes por canal.</span>';return;}
+    const pend=EXC.filter(e=>elec[e.id]!==e.ok);
+    const sinExp=pend.reduce((a,e)=>a+e.m,0), deud=pend.reduce((a,e)=>a+e.deudor,0);
+    const nOk=raiz.querySelectorAll('.b9a-fila.ok').length;
+    const carmen=elec.E1===1;
+    out.innerHTML='<span class="'+(pend.length?'warn':'ok')+'">'+(pend.length?pend.length+' diferencias sin resolver':'Día conciliado: todo explicado')+'</span>'+
+      '<span>Filas conciliadas: '+nOk+' de 16. Dinero sin explicar: US$'+f(sinExp)+'.</span>'+
+      '<span>Clientes que pagaron y siguen apareciendo como deudores: '+deud+(deud?' (recibirán avisos de cobranza y podrían ser suspendidos).':'.')+'</span>'+
+      '<span>El pago de Carmen (54,00) va dentro del lote de la pasarela: '+(carmen?'conciliado.':'aplicado en su cuenta, pero el lote no cuadra hasta explicar la diferencia.')+'</span>';
+  }
+  q('#b9a-cruzar').addEventListener('click',()=>{cruzado=true;pintar();});
+  q('#b9a-reset').addEventListener('click',()=>{cruzado=false;elec={};q('#b9a-exc').innerHTML='';pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.getElementById('09-lab-2');
+  const q=s=>raiz.querySelector(s);
+  const DIAS=['5 de abril','6 de abril','7 de abril','8 de abril'];
+  const hh=m=>{const d=Math.floor(m/1440),r=Math.round(m-d*1440),h=Math.floor(r/60),mi=r%60;return h+':'+String(mi).padStart(2,'0')+(d?' del '+DIAS[Math.min(d,3)]:'');};
+  const dur=m=>m<1?'segundos':m<60?Math.round(m)+' min':Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0')+' min';
+  const sig=(t,hora)=>{let d=Math.floor(t/1440),x=d*1440+hora;if(x<t)x+=1440;return x;};
+  const COL=['var(--warm)','var(--c-tra)','var(--muted)','var(--c-enl)'];
+  const NOM=['El BSS se entera del pago','Aplicar el pago','Esperar la orden de reconexión','La red ejecuta (OSS, CoA, BNG)'];
+  function calc(){
+    const t0=+q('#b9b-h').value, canal=q('#b9b-canal').value, orden=q('#b9b-orden').value, bng=q('#b9b-bng').value;
+    q('#b9b-hv').textContent=hh(t0);
+    let t1,t2,nota='';
+    if(canal==='portal'){t1=t0+0.1;t2=t1+0.3;nota='La pasarela confirma en segundos y el portal ya sabe quién es Marcos.';}
+    else if(canal==='agl'){t1=t0+1;t2=t1+1;nota='El agente consultó la deuda y confirmó el pago contra la API del BSS.';}
+    else if(canal==='banco'){t1=t0+2;t2=t1+1;nota='El banco tiene convenio y avisa cada pago en línea con el número de cuenta.';}
+    else if(canal==='arch'){t1=t0<1380?Math.floor(t0/1440)*1440+1380:sig(t0,1380);t2=sig(t1,300);nota='El archivo del día sale a las 23:00 y el lote de la madrugada aplica los pagos a las 5:00. Con archivos, la reconexión suele salir en el lote de las 6:00: por eso este canal la elige sola.';}
+    else if(canal==='trf'){t1=sig(t0+1,420);t2=sig(t1,540);nota='El BSS ve la transferencia en el extracto de las 7:00 y la conciliación la aplica a las 9:00.';}
+    else {t1=sig(t0+1440,660);t2=t1+20;nota='Sin referencia, el pago queda en partidas por identificar hasta que Marcos llama con el comprobante, dos días después.';}
+    let t3=orden==='ev'?t2+0.2:sig(t2,360);
+    let red=orden==='ev'?1:3, t4=t3+red, nak='';
+    if(bng==='nakr'){t4+=5;nak='El primer CoA volvió con NAK; el OSS lo reintentó a los 5 minutos y entró.';}
+    if(bng==='nakx'){const cruce=sig(t3,120);t4=cruce+5;nak='El CoA volvió con NAK y nadie lo leyó: el BSS cree que Marcos está reconectado. Lo encuentra el cruce de las 2:00, que compara cuentas al día contra sesiones suspendidas.';}
+    const seg=[t1-t0,t2-t1,t3-t2,t4-t3], esp=t4-t0;
+    // dibujo
+    const X0=20,W=580,span=Math.max(esp,1);
+    let h='';
+    // noches (22:00 a 7:00) dentro del intervalo
+    for(let d=Math.floor(t0/1440)-1;d<=Math.floor(t4/1440);d++){const a=d*1440+1320,b=d*1440+1860;const xa=Math.max(a,t0),xb=Math.min(b,t4);if(xb>xa)h+='<rect x="'+(X0+(xa-t0)/span*W)+'" y="30" width="'+((xb-xa)/span*W)+'" height="70" class="b9b-noche"/>';}
+    let x=X0;
+    seg.forEach((s,i)=>{let w=s/span*W;if(w<3&&s>0)w=3;h+='<rect x="'+x+'" y="48" width="'+Math.max(w,0)+'" height="34" rx="3" class="b9b-s'+i+'"/>';x+=w;});
+    h+='<line x1="'+X0+'" y1="40" x2="'+X0+'" y2="92" class="b9b-eje" style="stroke:var(--ink);stroke-width:2"/><line x1="'+(X0+W)+'" y1="40" x2="'+(X0+W)+'" y2="92" class="b9b-eje" style="stroke:var(--ink);stroke-width:2"/>';
+    h+='<text x="'+X0+'" y="22" class="b9b-tx">paga: '+hh(t0)+'</text><text x="'+(X0+W)+'" y="22" text-anchor="end" class="b9b-tx">navega: '+hh(t4)+'</text>';
+    h+='<text x="'+(X0+W/2)+'" y="122" text-anchor="middle" class="b9b-tv">espera total: '+dur(esp)+'</text>';
+    h+='<text x="'+(X0+W/2)+'" y="142" text-anchor="middle" class="b9b-tx">sombreado: la noche (22:00 a 7:00)</text>';
+    q('#b9b-svg').innerHTML=h;
+    q('#b9b-ley').innerHTML=seg.map((s,i)=>'<span><i style="background:'+COL[i]+'"></i>'+NOM[i]+'<b>'+dur(s)+'</b></span>').join('');
+    const p=Math.min(0.95,1-Math.exp(-(esp/60)/3));
+    q('#b9b-out').innerHTML='<span class="'+(esp>60?'warn':'ok')+'">Marcos espera '+dur(esp)+' desde que paga hasta que navega a 500 Mbps.</span>'+
+      '<span>'+nota+'</span>'+(nak?'<span>'+nak+'</span>':'')+
+      '<span>Probabilidad de que llame a atención mientras espera: '+Math.round(p*100)+' %.'+(esp>600?' Ya pagó, así que la llamada será por un problema del operador, no suyo.':'')+'</span>'+
+      (orden==='lote'&&esp>60?'<span>Con la orden por evento, la reconexión saldría apenas se aplica el pago.</span>':'');
+  }
+  ['#b9b-canal','#b9b-orden','#b9b-bng','#b9b-h'].forEach(s=>q(s).addEventListener('input',calc));
+  q('#b9b-canal').addEventListener('change',()=>{if(q('#b9b-canal').value==='arch')q('#b9b-orden').value='lote';calc();});
+  ['#b9b-orden','#b9b-bng'].forEach(s=>q(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

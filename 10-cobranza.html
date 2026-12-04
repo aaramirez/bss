@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cobranza · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cobranza">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 13</span><h1>Cobranza y mora: recuperar sin perder al cliente</h1><p class="lede">La mayoría de los clientes que no pagan a tiempo se olvidaron, no se negaron. Este capítulo muestra cómo el BSS ordena la deuda por antigüedad, decide a quién avisar, cuándo suspender y cuándo dar una deuda por perdida, y cómo se mide si la cobranza recupera dinero sin espantar clientes.</p></header>
+<section><div class="prose"><p>El 16 de marzo vence la factura de marzo de Marcos Ibáñez, de la casa 37 de Las Acacias: US$45,00, el precio de su «Hogar 500», con el impuesto incluido. Marcos no paga. Tres días antes le llegó un aviso que no leyó, y al día siguiente del vencimiento, un <b>SMS</b> (<i>Short Message Service</i>, servicio de mensajes cortos), el mensaje de texto del celular. Una semana después, un WhatsApp con un enlace de pago. El 31 de marzo, día 15 de mora, su Internet baja a 1 Mbps y cualquier página que abre lo lleva a una pantalla que dice cuánto debe y cómo pagar. El 5 de abril, a las 17:40, paga en efectivo en el kiosco de la esquina, que es agente de cobro. Otras veces pagó con tarjeta en el portal o por teléfono, cuando lo llamaron del centro de contacto; esta vez se le pasó.</p><p>Ese mismo marzo, otras cinco mil cuentas de Fibra Ejemplo no pagaron a tiempo. Algunas se olvidaron, como Marcos. Otras tienen la tarjeta del débito vencida, como Carmen Díaz en julio (capítulo 9). Unas pocas no tienen con qué pagar este mes, y unas poquísimas nunca pensaron pagar. Tratarlas a todas igual es caro: o se molesta a quien solo se olvidó, o se le da tiempo de más a quien no va a pagar.</p><p>La <b>cobranza</b> (<i>collections</i>, también llamada <i>dunning</i> cuando se habla de los avisos escalonados) es el proceso que decide qué hacer con cada una. Este capítulo la abre pieza por pieza, desde cómo se ordena la deuda hasta cómo se mide.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una biblioteca de barrio con libros prestados que no vuelven. Al lector que se atrasó dos días le manda un recordatorio amable; al que lleva un mes, le bloquea el carné para nuevos préstamos, pero lo deja entrar a la sala a devolver el libro; al que lleva un año, le manda una carta formal y, al final, da el libro por perdido y lo saca del inventario. Y no trata igual al socio de veinte años que se atrasó por primera vez que al que se atrasa todos los meses.</p></div></section>
+<section><h2>La antigüedad de la deuda: 30, 60 y 90 días</h2><div class="prose"><p>La primera pregunta de la cobranza no es «¿cuánto nos deben?», sino «¿desde cuándo?». Una deuda de una semana casi siempre se cobra; una de seis meses, casi nunca. Por eso el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte al negocio) ordena las cuentas por cobrar del capítulo 9 por <b>antigüedad</b> (<i>aging</i>): cuántos días pasaron desde que venció cada factura. El resultado es el <b>reporte de antigüedad de saldos</b> (<i>aging report</i>), que agrupa la deuda en <b>tramos</b> (<i>aging buckets</i>):</p><ul><li><b>Corriente</b> (<i>current</i>): facturas emitidas que todavía no vencieron. No es mora: es lo normal.</li><li><b>1 a 30 días</b>: la mora temprana. La mayoría son olvidos, débitos rechazados y pagos que tardan en acreditarse.</li><li><b>31 a 60 días</b>: el cliente ya recibió todos los avisos y, en Fibra Ejemplo, ya está suspendido.</li><li><b>61 a 90 días</b>: con la política de Fibra Ejemplo, el servicio ya está cortado del todo.</li><li><b>Más de 90 días</b>: deuda difícil, que espera la gestión externa o el castigo.</li></ul><p>Cada mes, la deuda de un tramo hace una de dos cosas: se paga o pasa al tramo siguiente. El porcentaje que pasa se llama <b>tasa de rodamiento</b> (<i>roll rate</i>). Si de US$200.000 vencidos en el tramo de 1 a 30 días, US$80.000 siguen impagos un mes después, la tasa de rodamiento de ese tramo es del 40 %. Es el indicador que mejor muestra si la cobranza temprana funciona: una buena estrategia baja el rodamiento del primer tramo, y todo lo que no rueda ya no envejece.</p></div><figure class="fig fig-comparacion" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 940 420" style="min-width:740px" role="img" aria-label="La cartera de Fibra Ejemplo por antigüedad en un cierre de mes de ejemplo. Corriente: 4.300.000 dólares, una barra cortada porque es mucho más larga que las demás. De 1 a 30 días: 210.000. De 31 a 60: 84.000. De 61 a 90: 59.000. Más de 90: 135.000. Entre tramos, las tasas de rodamiento: 40 por ciento de 1 a 30 hacia 31 a 60, 70 por ciento de 31 a 60 hacia 61 a 90 y 80 por ciento de 61 a 90 hacia más de 90. A la derecha, cuánto se recupera de cada tramo: 60, 30, 20 y menos de 10 por ciento.">
+  <defs>
+    <marker id="b101-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <text x="20" y="28" class="t t-xs t-b t-m">TRAMO</text>
+  <text x="170" y="28" class="t t-xs t-b t-m">MONTO EN DÓLARES (ESCALA DE LOS TRAMOS DE MORA)</text>
+  <text x="790" y="28" class="t t-xs t-b t-m">SE RECUPERA</text>
+
+  
+  <text x="20" y="66" class="t t-b">Corriente</text><text x="20" y="84" class="t t-s t-m">no vencida</text>
+  <rect x="170" y="50" width="560" height="34" rx="4" class="d-casa"/>
+  <path d="M520 46 l12 0 -14 42 -12 0z" style="fill:var(--card)"/>
+  <text x="300" y="72" text-anchor="middle" class="t t-b">4.300.000</text>
+  <text x="650" y="72" text-anchor="middle" class="t t-s">barra cortada: no cabe</text>
+  <text x="790" y="72" class="t t-s t-m">no es mora</text>
+
+  
+  <text x="20" y="136" class="t t-b">1 a 30 días</text><text x="20" y="154" class="t t-s t-m">mora temprana</text>
+  <rect x="170" y="120" width="535" height="34" rx="4" class="d-sis"/>
+  <text x="190" y="142" class="t t-b">210.000</text>
+  <text x="790" y="142" class="t t-b">≈ 60 %</text>
+
+  <text x="20" y="206" class="t t-b">31 a 60 días</text><text x="20" y="224" class="t t-s t-m">suspendidos</text>
+  <rect x="170" y="190" width="214" height="34" rx="4" class="d-sis"/>
+  <text x="190" y="212" class="t t-b">84.000</text>
+  <text x="790" y="212" class="t t-b">≈ 30 %</text>
+
+  <text x="20" y="276" class="t t-b">61 a 90 días</text><text x="20" y="294" class="t t-s t-m">corte total</text>
+  <rect x="170" y="260" width="150" height="34" rx="4" class="d-sis"/>
+  <text x="190" y="282" class="t t-b">59.000</text>
+  <text x="790" y="282" class="t t-b">≈ 20 %</text>
+
+  <text x="20" y="346" class="t t-b">Más de 90</text><text x="20" y="364" class="t t-s t-m">gestión externa</text>
+  <rect x="170" y="330" width="344" height="34" rx="4" class="c-fis"/>
+  <text x="190" y="352" class="t t-b">135.000</text>
+  <text x="530" y="352" class="t t-s t-m">acumula varios meses</text>
+  <text x="790" y="352" class="t t-b">&lt; 10 %</text>
+
+  
+  <g class="t t-s t-b k-warm">
+    <path d="M712 140 C760 150 760 190 392 206" class="ln s-warm" style="stroke-width:1.8" marker-end="url(#b101-w)"/><text x="700" y="186">rueda 40 %</text>
+    <path d="M392 212 C440 230 440 262 328 276" class="ln s-warm" style="stroke-width:1.8" marker-end="url(#b101-w)"/><text x="440" y="252">rueda 70 %</text>
+    <path d="M328 282 C380 300 380 330 522 340" class="ln s-warm" style="stroke-width:1.8" marker-end="url(#b101-w)"/><text x="540" y="318">rueda 80 %</text>
+  </g>
+  <text x="470" y="404" text-anchor="middle" class="t t-s t-m">Montos de ejemplo. Naranja: la parte de cada tramo que pasa al siguiente en un mes sin pagarse.</text>
+</svg></div><figcaption><b>La cartera de Fibra Ejemplo por antigüedad, en un cierre de mes de ejemplo.</b> Cinco barras, una por tramo, con su monto en dólares: la corriente, mucho más alta que todas, y debajo los cuatro tramos de mora, cada vez más bajos. Entre cada par de tramos, una flecha con la tasa de rodamiento: 40 % de 1 a 30 hacia 31 a 60, 70 % de 31 a 60 hacia 61 a 90 y 80 % de 61 a 90 hacia más de 90. A la derecha, qué parte de cada tramo se suele recuperar: casi todo en el primero, muy poco en el último. Los números son de ejemplo.</figcaption></figure><div class="prose"><p>La política base de Fibra Ejemplo pone cada acción sobre esa regla de días. El BSS decide cada paso; los que tocan el servicio los ejecutan el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte a la operación), que opera la red, y el <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que le aplica a cada cliente la velocidad de su plan:</p><div class="tbl"><table><thead><tr><th>Día desde el vencimiento</th><th>Acción</th><th>Quién la ejecuta</th></tr></thead><tbody><tr><td>−3</td><td>Aviso: «tu factura vence el 16»</td><td>BSS y mensajería</td></tr><tr><td>+1</td><td>SMS: la factura venció</td><td>BSS y mensajería</td></tr><tr><td>+7</td><td>WhatsApp con enlace de pago</td><td>BSS y mensajería</td></tr><tr><td>+10</td><td>Campaña de llamadas preventivas, solo a la lista del día</td><td>BSS arma la lista, Contacto Uno llama</td></tr><tr><td>+15</td><td>Suspensión parcial: 1 Mbps y portal cautivo</td><td>BSS decide, OSS y BNG ejecutan</td></tr><tr><td>+60</td><td>Corte total</td><td>BSS decide, OSS ejecuta</td></tr><tr><td>+180</td><td>Castigo de la deuda</td><td>Finanzas, con datos del BSS</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:780px" role="img" aria-label="La escalera de cobranza de Fibra Ejemplo. Eje de días desde el vencimiento, de menos 3 a más 180, sobre los tramos corriente, 1 a 30, 31 a 60, 61 a 90 y más de 90. Escalones: día menos 3 aviso, día más 1 SMS, día más 7 WhatsApp, día más 10 llamada preventiva desde Contacto Uno solo a la lista del día, día más 15 suspensión parcial con 1 Mbps y portal cautivo, día más 60 corte total, día más 180 castigo. Abajo, el camino de Marcos: vence el 16 de marzo, aviso el 13, SMS el 17, WhatsApp el 23, suspendido el 31 de marzo y paga el 5 de abril, día más 20. En punteado, lo que le habría tocado si no pagaba: corte total el 15 de mayo y castigo el 12 de septiembre.">
+  
+  <g class="t" text-anchor="middle">
+    <rect x="92" y="196" width="76" height="40" rx="6" class="caja"/><text x="130" y="214" class="t-b t-s">−3</text><text x="130" y="229" class="t-s">aviso</text>
+    <rect x="172" y="178" width="76" height="58" rx="6" class="caja"/><text x="210" y="198" class="t-b t-s">+1</text><text x="210" y="214" class="t-s">SMS</text>
+    <rect x="252" y="160" width="86" height="76" rx="6" class="caja"/><text x="295" y="180" class="t-b t-s">+7</text><text x="295" y="196" class="t-s">WhatsApp</text><text x="295" y="211" class="t-s">con enlace</text>
+    <rect x="342" y="120" width="130" height="116" rx="6" class="d-sis"/><text x="407" y="142" class="t-b t-s">+15</text><text x="407" y="160" class="t-s t-b">suspensión</text><text x="407" y="175" class="t-s t-b">parcial</text><text x="407" y="194" class="t-s">1 Mbps y</text><text x="407" y="209" class="t-s">portal cautivo</text>
+    <rect x="530" y="80" width="130" height="156" rx="6" class="d-sis" style="stroke-width:2.5"/><text x="595" y="104" class="t-b t-s">+60</text><text x="595" y="122" class="t-s t-b">corte total</text><text x="595" y="140" class="t-s">baja y pedido</text><text x="595" y="155" class="t-s">de la ONT</text><text x="595" y="174" class="t-s">(US$60 si no</text><text x="595" y="189" class="t-s">la devuelve)</text>
+    <rect x="800" y="40" width="130" height="196" rx="6" class="c-fis"/><text x="865" y="64" class="t-b t-s">+180</text><text x="865" y="82" class="t-s t-b">castigo</text><text x="865" y="100" class="t-s">sale de las</text><text x="865" y="115" class="t-s">cuentas por</text><text x="865" y="130" class="t-s">cobrar</text>
+  </g>
+  <rect x="92" y="100" width="246" height="48" rx="6" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="215" y="119" text-anchor="middle" class="t t-s"><tspan class="t-b">+10 · llamada preventiva</tspan></text>
+  <text x="215" y="137" text-anchor="middle" class="t t-s">Contacto Uno, solo a la lista del día</text>
+  <text x="20" y="40" class="t t-xs t-b t-m">ACCIÓN</text>
+  <text x="20" y="56" class="t t-s t-m">del más suave</text>
+  <text x="20" y="72" class="t t-s t-m">al más duro</text>
+
+  
+  <line x1="90" y1="250" x2="940" y2="250" class="ln" style="stroke-width:2"/>
+  <g class="t t-s t-m" text-anchor="middle">
+    <text x="130" y="268">−3</text><text x="170" y="268">0</text><text x="210" y="268">+1</text><text x="270" y="268">+7</text><text x="300" y="268">+10</text><text x="350" y="268">+15</text><text x="440" y="268">+30</text><text x="530" y="268">+60</text><text x="690" y="268">+90</text><text x="865" y="268">+180</text>
+  </g>
+  <text x="20" y="268" class="t t-xs t-b t-m">DÍAS</text>
+  
+  <g class="t t-s" text-anchor="middle">
+    <rect x="90" y="280" width="80" height="26" class="d-casa"/><text x="130" y="297">corriente</text>
+    <rect x="170" y="280" width="270" height="26" class="d-sis" style="fill-opacity:.4"/><text x="305" y="297">1 a 30</text>
+    <rect x="440" y="280" width="90" height="26" class="d-sis" style="fill-opacity:.7"/><text x="485" y="297">31 a 60</text>
+    <rect x="530" y="280" width="160" height="26" class="d-sis"/><text x="610" y="297">61 a 90</text>
+    <rect x="690" y="280" width="250" height="26" class="c-fis"/><text x="815" y="297">más de 90</text>
+  </g>
+  <text x="20" y="297" class="t t-xs t-b t-m">TRAMO</text>
+  <text x="470" y="322" text-anchor="middle" class="t t-s t-m">Eje sin escala: los primeros días están estirados porque ahí pasa casi todo.</text>
+
+  
+  <text x="20" y="372" class="t t-xs t-b k-casa">MARCOS</text>
+  <line x1="130" y1="380" x2="400" y2="380" class="ln" style="stroke:var(--d-casa);stroke-width:3"/>
+  <line x1="400" y1="380" x2="865" y2="380" class="ln ln-d" style="stroke-width:2"/>
+  <g class="t t-s" text-anchor="middle">
+    <circle cx="130" cy="380" r="6" class="d-casa"/><text x="130" y="404">13 mar</text>
+    <circle cx="170" cy="380" r="6" class="d-casa"/><text x="170" y="420">16 mar</text><text x="170" y="436" class="t-m">vence</text>
+    <circle cx="210" cy="380" r="6" class="d-casa"/><text x="210" y="404">17 mar</text>
+    <circle cx="270" cy="380" r="6" class="d-casa"/><text x="270" y="404">23 mar</text>
+    <circle cx="350" cy="380" r="7" class="d-sis"/><text x="350" y="404" class="t-b">31 mar</text><text x="350" y="420" class="t-m">suspendido</text>
+    <circle cx="400" cy="380" r="9" style="fill:var(--good)"/><text x="410" y="362" class="t-b" text-anchor="start">5 abr · +20 · paga</text>
+    <circle cx="530" cy="380" r="6" class="caja"/><text x="530" y="404" class="t-m">15 may</text><text x="530" y="420" class="t-m">corte total</text>
+    <circle cx="865" cy="380" r="6" class="caja"/><text x="865" y="404" class="t-m">12 sep</text><text x="865" y="420" class="t-m">castigo</text>
+  </g>
+  <text x="470" y="480" text-anchor="middle" class="t t-s t-m">Línea llena: lo que vivió Marcos. Punteada: lo que le habría tocado si no pagaba.</text>
+</svg></div><figcaption><b>La escalera de cobranza de Fibra Ejemplo.</b> De izquierda a derecha, los días desde el vencimiento, de −3 a +180, sobre los tramos de antigüedad (corriente, 1 a 30, 31 a 60, 61 a 90 y más de 90). Arriba, cada escalón con su acción: aviso, SMS, WhatsApp, llamada preventiva (solo a la lista del día), suspensión parcial, corte total, con la devolución de la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), el equipo de fibra de la casa, y castigo; el color se endurece de izquierda a derecha. Abajo, el camino de Marcos con sus fechas: vence el 16 de marzo, recibe los avisos, queda suspendido el 31 y paga el 5 de abril, día +20; la línea punteada muestra lo que le habría tocado si no pagaba: corte total el 15 de mayo y castigo el 12 de septiembre.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Arma un reporte de antigüedad y mide el rodamiento</h3></div><p>Abre una hoja de cálculo en línea (Google Sheets o Excel para la web) o la que tengas en la computadora. Vas a usar datos inventados de dos cierres de mes.</p><ol class="steps"><li><span>En la fila 1 escribe los tramos: Corriente, 1-30, 31-60, 61-90, Más de 90.</span></li><li><span>En la fila 2, el cierre de marzo (en dólares): 4.300.000; 210.000; 70.000; 40.000; 90.000.</span></li><li><span>En la fila 3, el cierre de abril: 4.320.000; 205.000; 84.000; 49.000; 118.000.</span></li><li><span>Calcula la morosidad de cada mes: lo vencido (los cuatro tramos de mora) dividido entre el total. Para marzo: <code>=SUMA(B2:E2)/SUMA(A2:E2)</code>.</span></li><li><span>Calcula el rodamiento de cada tramo: lo que hay en abril en un tramo dividido entre lo que había en marzo en el tramo anterior. Para 1-30 → 31-60: <code>=C3/B2</code>. Repite para 31-60 → 61-90 y para 61-90 → más de 90 (este último es aproximado: «más de 90» acumula meses anteriores).</span></li></ol><p><b>Qué observar:</b> la morosidad total cambia poco de un mes al otro (de 8,7 % a 9,5 %), pero el rodamiento cuenta otra historia: el 40 % de lo que estaba en 1-30 pasó a 31-60, y el 70 % de lo que estaba en 31-60 siguió rodando. Cuanto más viejo el tramo, más alto el rodamiento: la deuda vieja casi no se cobra. Por eso la cobranza pone el esfuerzo en los primeros 30 días. Los números son inventados; en un operador real cambian por país, segmento y época del año.</p></div></section>
+<section><h2>Estrategias por segmento y por riesgo</h2><div class="prose"><p>No todos los morosos son iguales, y tratarlos igual cuesta dinero en las dos direcciones. Los equipos de cobranza suelen distinguir, a grandes rasgos, tres grupos:</p><ul><li><b>Los que se olvidaron o tuvieron un tropiezo técnico</b>: una tarjeta vencida, un débito rechazado, un viaje. Son la mayoría de la mora temprana, pagan con un recordatorio y se molestan si se los trata como deudores.</li><li><b>Los que no pueden pagar ahora</b>: un mes difícil. Quieren pagar, pero más tarde o en partes. Una promesa o un acuerdo de pago los recupera; un corte temprano los empuja a irse.</li><li><b>Los que no tienen intención de pagar</b>: incluido el fraude de suscripción, que contrata con datos falsos (lo trata el capítulo 11). Con ellos, cada día de espera es deuda nueva.</li></ul><p>Para saber en qué grupo está cada cuenta, el BSS combina dos ejes:</p><ul><li><b>El riesgo</b>: qué tan probable es que esa cuenta no pague. Se estima con el historial de pagos (¿se atrasó antes?, ¿cuánto tardó?), la antigüedad como cliente, el medio de pago, la evaluación de crédito que se hizo al vender (capítulo 3) y, cada vez más, un modelo estadístico (más abajo).</li><li><b>El valor</b>: cuánto pierde el operador si la cuenta se va. Un cliente de «Hogar 1000» con IP fija y diez años de antigüedad vale más que uno de dos meses, y una empresa con cien sucursales, mucho más que un hogar.</li></ul><p>Con esos dos ejes se arma una <b>estrategia de cobranza</b> (<i>collection strategy</i>) distinta por segmento: qué avisos, por qué canal, cuándo suspender y si se ofrece un acuerdo. Las reglas viven en el <b>motor de cobranza</b> (<i>collections engine</i> o <i>dunning engine</i>), la pieza del BSS que cada día recorre las cuentas vencidas, mira en qué paso está cada una y decide el siguiente. En el mapa de procesos de TM Forum, la asociación de la industria, que se llama <b>eTOM</b> (<i>enhanced Telecom Operations Map</i>, mapa mejorado de operaciones de telecomunicaciones), este trabajo es el proceso <i>Manage Customer Debt Collection</i>, dentro de las cuentas por cobrar del cliente; los datos con que trabaja vienen de las <b>API</b> (<i>Application Programming Interfaces</i>, interfaces de programación) del capítulo 9: la cuenta (<b>TMF666</b>, <i>Account Management</i>) y sus facturas con su saldo pendiente (<b>TMF678</b>, <i>Customer Bill Management</i>).</p></div><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:720px" role="img" aria-label="Matriz de cuatro segmentos de cobranza: riesgo de no pago en el eje horizontal, valor del cliente en el vertical. Valor alto y riesgo bajo: recordatorio amable, sin suspensión temprana, llamada personal si se atrasa; por ejemplo, un Hogar 1000 con IP fija y años de antigüedad. Valor alto y riesgo alto: llamada temprana y acuerdo de pago antes de suspender; por ejemplo, una empresa con varias sedes que se atrasa. Valor bajo y riesgo bajo: la política base automática, la de Marcos. Valor bajo y riesgo alto: avisos más tempranos, suspensión más pronta y revisión de fraude; por ejemplo, una cuenta nueva que no pagó su primera factura.">
+  <defs>
+    <marker id="b103-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  
+  <line x1="110" y1="470" x2="880" y2="470" class="ln" style="stroke-width:2" marker-end="url(#b103-m)"/>
+  <line x1="110" y1="470" x2="110" y2="20" class="ln" style="stroke-width:2" marker-end="url(#b103-m)"/>
+  <text x="495" y="500" text-anchor="middle" class="t t-b">Riesgo de no pago →</text>
+  <text x="300" y="490" text-anchor="middle" class="t t-s t-m">bajo</text><text x="690" y="490" text-anchor="middle" class="t t-s t-m">alto</text>
+  <text x="40" y="245" text-anchor="middle" class="t t-b" transform="rotate(-90 40 245)">Valor del cliente →</text>
+  <text x="90" y="130" text-anchor="end" class="t t-s t-m">alto</text><text x="90" y="350" text-anchor="end" class="t t-s t-m">bajo</text>
+
+  
+  <rect x="120" y="30" width="370" height="210" rx="10" class="d-casa"/>
+  <text x="140" y="58" class="t t-b">Cuidar</text>
+  <text x="140" y="84" class="t">• recordatorio amable</text>
+  <text x="140" y="106" class="t">• sin suspensión temprana</text>
+  <text x="140" y="128" class="t">• llamada personal si se atrasa</text>
+  <text x="140" y="180" class="t t-s t-m">Ej.: «Hogar 1000» con IP fija</text>
+  <text x="140" y="198" class="t t-s t-m">y años sin atrasos que se olvidó</text>
+
+  <rect x="500" y="30" width="370" height="210" rx="10" class="c-fis"/>
+  <text x="520" y="58" class="t t-b">Negociar temprano</text>
+  <text x="520" y="84" class="t">• llamada antes de vencer</text>
+  <text x="520" y="106" class="t">• acuerdo de pago en cuotas</text>
+  <text x="520" y="128" class="t">• suspender solo si se rompe</text>
+  <text x="520" y="180" class="t t-s t-m">Ej.: una empresa con varias sedes</text>
+  <text x="520" y="198" class="t t-s t-m">que se atrasa dos meses seguidos</text>
+
+  <rect x="120" y="250" width="370" height="210" rx="10" class="caja"/>
+  <text x="140" y="278" class="t t-b">Automatizar</text>
+  <text x="140" y="304" class="t">• la política base: avisos −3, +1, +7</text>
+  <text x="140" y="326" class="t">• suspensión parcial el día +15</text>
+  <text x="140" y="348" class="t">• todo por canales digitales</text>
+  <text x="140" y="400" class="t t-s t-m">Ej.: Marcos, «Hogar 500»,</text>
+  <text x="140" y="418" class="t t-s t-m">que paga cuando se acuerda</text>
+
+  <rect x="500" y="250" width="370" height="210" rx="10" class="d-sis"/>
+  <text x="520" y="278" class="t t-b">Actuar pronto</text>
+  <text x="520" y="304" class="t">• avisos desde antes de vencer</text>
+  <text x="520" y="326" class="t">• suspensión más temprana</text>
+  <text x="520" y="348" class="t">• revisión de posible fraude</text>
+  <text x="520" y="400" class="t t-s t-m">Ej.: una cuenta nueva que no pagó</text>
+  <text x="520" y="418" class="t t-s t-m">ni su primera factura</text>
+</svg></div><figcaption><b>Cuatro segmentos, cuatro tratos.</b> Una matriz con el riesgo de no pago en el eje horizontal y el valor del cliente en el vertical. Arriba a la izquierda, valor alto y riesgo bajo: recordatorio amable, sin suspensión temprana y llamada personal si se atrasa. Arriba a la derecha, valor alto y riesgo alto: llamada temprana y acuerdo de pago antes de suspender. Abajo a la izquierda, valor bajo y riesgo bajo: la política base automática, la de Marcos. Abajo a la derecha, valor bajo y riesgo alto: avisos más tempranos, suspensión más pronta y revisión de fraude. En cada cuadrante, un ejemplo de quién cae ahí.</figcaption></figure><div class="prose"><p>Una buena estrategia se prueba antes de aplicarla a todos. Los equipos de cobranza usan la técnica de <b>campeón y retador</b> (<i>champion/challenger</i>): la estrategia vigente, el campeón, se aplica a la mayoría de las cuentas, y una variante, el retador, a una muestra elegida al azar, por ejemplo el 10 %. Si después de unos meses el retador recupera más, con menos llamadas y menos bajas, se convierte en el nuevo campeón. Es la misma idea de un experimento con grupo de control, aplicada a cobrar.</p></div></section>
+<section><h2>Avisos antes de suspender: SMS, WhatsApp, correo y notificación en la app</h2><div class="prose"><p>El aviso más barato es el que llega antes del vencimiento. El de Fibra Ejemplo sale tres días antes: «Tu factura de US$45,00 vence el 16. Págala en un toque: [enlace]». Para el que tiene débito automático, el mismo aviso dice «el 16 se debitará de tu tarjeta terminada en 4417», y eso le da tiempo de cambiar una tarjeta vencida antes del rechazo.</p><p>Cada canal tiene su papel:</p><ul><li><b>SMS</b>. Llega a cualquier celular, aun sin datos. Es corto y caro por mensaje, y los enlaces despiertan desconfianza por las estafas. Un detalle técnico que cuesta dinero: un SMS normal admite 160 caracteres con el alfabeto básico de la telefonía móvil, el <b>GSM-7</b>; si el texto lleva un carácter que ese alfabeto no tiene, el mensaje entero pasa a otra codificación, <b>UCS-2</b>, que admite solo 70 caracteres por mensaje, y el aviso se parte en dos o tres, que se cobran por separado.</li><li><b>WhatsApp</b>. Se lee mucho más y permite pagar desde la conversación. Las empresas lo usan a través de la <b>API de WhatsApp Business</b>, y los mensajes que inicia la empresa deben usar <b>plantillas</b> (<i>message templates</i>) aprobadas antes por Meta, con categorías como «utilidad» para avisos de cuenta. Además, requiere el consentimiento del cliente, que el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) debe tener registrado (capítulo 3).</li><li><b>Llamada</b>. La más cara. Cada madrugada el BSS arma la lista de la campaña de llamadas preventivas y se la pasa a <b>Contacto Uno</b>, el centro de contacto tercerizado, donde un agente o un mensaje de voz automático llaman antes de la suspensión. El cliente puede pagar en la misma llamada.</li><li><b>Correo</b>. Puede llevar la factura completa y el detalle, pero se pierde entre promociones.</li><li><b>Notificación en la app</b>. Lleva directo al botón de pago, pero solo llega a quien instaló la app y aceptó las notificaciones.</li><li><b>Aviso en el navegador</b>. Exclusivo de un operador de Internet: el BNG puede mostrar una página de aviso una vez y después dejar navegar. Cómo lo hace está en el curso <a href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">BNG</a>.</li></ul><p>Para el BSS, cada aviso es una tarea que el motor de cobranza le encarga a un servicio de mensajería. TM Forum tiene una API para eso, la <b>TMF681</b> (<i>Communication</i>, comunicaciones), que manda un mensaje a un cliente por un canal. Dos reglas técnicas evitan los peores errores:</p><ul><li><b>Cancelar al pagar.</b> El aviso del día +7 se programa el día +1, pero antes de salir el sistema vuelve a mirar la cuenta. Si el pago llegó en el medio, el aviso no sale. Un «tu factura sigue impaga» a quien pagó ayer genera una llamada y mucha desconfianza.</li><li><b>Horarios y frecuencia.</b> Nada de mensajes de madrugada, ni tres por día. Muchas leyes de protección al consumidor fijan horarios y frecuencias máximas para la cobranza; esas reglas deben estar escritas en el motor, no en la memoria de alguien.</li></ul><p>Un buen aviso dice <b>cuánto</b>, <b>hasta cuándo</b> y <b>cómo pagar en un toque</b>, sale de un remitente que el cliente reconoce y nunca pide claves ni datos de la tarjeta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Cuánto cuesta un acento en un SMS</h3></div><p>Vas a usar una calculadora pública de segmentos de SMS, gratuita y sin registro: <a href="https://twiliodeved.github.io/message-segment-calculator/" target="_blank" rel="noopener">Message Segment Calculator</a>, publicada por Twilio, un proveedor de mensajería.</p><ol class="steps"><li><span>Escribe este aviso: <code>Fibra Ejemplo: tu factura de US$45,00 vencio el 16. Paga aqui para evitar la suspension: ejemplo.com/pagar</code>. Mira la codificación (<i>Encoding</i>) y la cantidad de segmentos.</span></li><li><span>Ahora escríbelo con los acentos correctos: <code>venció</code>, <code>aquí</code>, <code>suspensión</code>. Mira otra vez.</span></li><li><span>Prueba con la ñ (<code>año</code>) y con la é (<code>café</code>), que sí están en el alfabeto básico, y compara con la á o la ó.</span></li><li><span>Acorta el texto con acentos hasta que vuelva a caber en un solo segmento.</span></li></ol><p><b>Qué observar:</b> sin acentos, el aviso usa GSM-7 y cabe en un segmento de 160 caracteres. Con una sola ó, pasa a UCS-2 y se parte en dos segmentos de hasta 67 caracteres cada uno (los 70 de un mensaje suelto se reducen cuando hay que unir varios), y se cobran los dos. Multiplicado por miles de avisos al mes, un acento cuesta dinero. La decisión no es solo técnica: un aviso sin acentos ahorra, pero puede parecer descuidado o una estafa. Por eso las plantillas de aviso se diseñan y se prueban, no se escriben al pasar.</p></div></section>
+<section><h2>Suspender: el BSS decide, la red ejecuta</h2><div class="prose"><p>El día +15, si Marcos no pagó, el motor de cobranza decide suspenderlo. «Decide» es la palabra exacta: la suspensión es una decisión del negocio que toma el BSS, y la red solo la ejecuta. El BSS no sabe nada del BNG ni de RADIUS; sabe que la cuenta <code>CF-48037</code> cumple las condiciones para suspender, y manda una orden.</p><p>Antes de mandarla, el motor revisa una lista de controles. Cada uno existe porque alguna vez faltó:</p><ol class="steps"><li><span><b>¿Terminó la conciliación del día?</b> Si el archivo de los agentes todavía no se procesó, el pago de Marcos puede estar en camino (capítulo 9). El lote de suspensiones corre después de conciliar, nunca antes. En el curso Automatizar el BNG, un lote de cobranza corta por error a Raquel Montes (casa 143) a las 8:02 de un lunes: había pagado a las 7:40.</span></li><li><span><b>¿Hay un reclamo abierto por ese monto?</b> Muchas reglas impiden suspender por una deuda que el cliente está disputando.</span></li><li><span><b>¿Hay una promesa de pago vigente?</b> Si Marcos prometió pagar el viernes, no se lo suspende el jueves.</span></li><li><span><b>¿La deuda supera el mínimo?</b> Suspender por US$0,40 de diferencia de redondeo genera una llamada que cuesta más que la deuda.</span></li><li><span><b>¿Es un día y una hora permitidos?</b> Algunos países prohíben suspender en fines de semana, feriados o vísperas, para que el cliente tenga dónde pagar.</span></li><li><span><b>¿Es un servicio protegido?</b> Una línea con acceso a emergencias, un cliente de salud, un organismo público: casos con reglas propias.</span></li></ol><p>Si todo da «sí», el BSS genera una <b>orden de suspensión</b> (<i>suspension order</i>) y se la manda al OSS. Ahí la recibe el <b>servicio de órdenes</b>, el único sistema de Fibra Ejemplo que manda cambios a las sesiones: pone la cuenta con el perfil de suspensión en el <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, servicio de autenticación remota de usuarios), el servidor que autoriza cada sesión, y le manda al BNG un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización), un mensaje del protocolo RADIUS que cambia la sesión abierta sin cortarla. El RADIUS no decide nada: guarda el perfil que le indican. Desde ese momento, Marcos navega a 1 Mbps y cualquier página lo lleva al <b>portal cautivo</b> (<i>captive portal</i>), la página que solo deja pagar. Su ONT sigue encendida y el operador la sigue viendo. Cómo funciona esto por dentro, y por qué conviene mucho más que cortar la fibra, está en el capítulo 44 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/44-corte-y-reconexion.html" target="_blank" rel="noopener">«Corte y reconexión»</a>, y en el capítulo <a href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">«Cambiar en caliente»</a> del curso BNG. El proceso técnico de la orden es del curso <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS</a>.</p><p>Lo que sí es del BSS es cerrar el círculo: la suspensión no está hecha cuando sale la orden, sino cuando el OSS confirma que la red la aplicó. Una orden que el BNG rechazó y nadie miró es un cliente que «está suspendido» en el sistema y sigue navegando a 500 Mbps sin pagar.</p><p>Si Marcos no hubiera pagado, el día +60 el motor habría dado el paso siguiente: el <b>corte total</b> (<i>full disconnection</i>), sin portal ni navegación, y el inicio de la baja del servicio, con el pedido de devolución de la ONT, que está en <b>comodato</b> (<i>loan for use</i>, préstamo de uso): si no la devuelve, se le cobran US$60.</p></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 1000 600" style="min-width:780px" role="img" aria-label="Flujo de la suspensión de Marcos. Participantes: motor de cobranza, mensajería, servicio de órdenes del OSS, BNG-NORTE-1 y la casa 37. Uno: el 31 de marzo a las 8:00, después de la conciliación, el motor revisa la cuenta CF-48037: 15 días de mora por 45 dólares, sin reclamo, sin promesa, deuda mayor que el mínimo, día hábil. Dos: manda la orden de suspensión al OSS. Tres: el servicio de órdenes manda el CoA con el perfil de suspensión al BNG. Cuatro: el BNG contesta ACK. Cinco: el servicio de órdenes confirma al BSS la orden cumplida. Seis: la mensajería avisa a Marcos por SMS. Siete: cuando Marcos abre una página, el BNG lo lleva al portal de pago.">
+  <defs>
+    <marker id="b104-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker>
+    <marker id="b104-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-oper)"/></marker>
+    <marker id="b104-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="20" y="14" width="160" height="52" rx="10" class="d-sis"/><text x="100" y="37" class="t-b">Motor de cobranza</text><text x="100" y="55" class="t-s">BSS</text>
+    <rect x="215" y="14" width="140" height="52" rx="10" class="d-sis"/><text x="285" y="37" class="t-b">Mensajería</text><text x="285" y="55" class="t-s">SMS y WhatsApp</text>
+    <rect x="375" y="14" width="160" height="52" rx="10" class="d-oper"/><text x="455" y="37" class="t-b">Servicio de órdenes</text><text x="455" y="55" class="t-s">OSS · curso OSS</text>
+    <rect x="555" y="14" width="150" height="52" rx="10" class="d-oper"/><text x="630" y="37" class="t-b">BNG-NORTE-1</text><text x="630" y="55" class="t-s">curso BNG</text>
+    <rect x="740" y="14" width="120" height="52" rx="10" class="d-casa"/><text x="800" y="37" class="t-b">Casa 37</text><text x="800" y="55" class="t-s">Marcos</text>
+  </g>
+  <g class="vida"><line x1="100" y1="66" x2="100" y2="560"/><line x1="285" y1="66" x2="285" y2="560"/><line x1="455" y1="66" x2="455" y2="560"/><line x1="630" y1="66" x2="630" y2="560"/><line x1="800" y1="66" x2="800" y2="560"/></g>
+
+  
+  <rect x="20" y="84" width="250" height="150" rx="8" class="d-sis"/>
+  <text x="32" y="104" class="t t-s t-b">① 31 mar 8:00 · CF-48037</text>
+  <g class="t t-s">
+    <text x="32" y="126">✓ conciliación del día terminada</text>
+    <text x="32" y="144">✓ 15 días de mora (US$45,00)</text>
+    <text x="32" y="162">✓ sin reclamo abierto</text>
+    <text x="32" y="180">✓ sin promesa vigente</text>
+    <text x="32" y="198">✓ deuda mayor que el mínimo</text>
+    <text x="32" y="216">✓ día hábil, servicio no protegido</text>
+  </g>
+
+  
+  <path d="M100 262 H451" class="ln" style="stroke:var(--d-sis);stroke-width:2.2" marker-end="url(#b104-s)"/>
+  <text x="112" y="254" class="t t-s">② orden de suspensión</text>
+  
+  <path d="M455 300 H626" class="ln" style="stroke:var(--d-oper);stroke-width:2.2" marker-end="url(#b104-o)"/>
+  <text x="465" y="292" class="t t-s">③ CoA · perfil SUSPENDIDO</text>
+  <path d="M630 330 H459" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b104-o)"/>
+  <text x="470" y="324" class="t t-s">④ ACK</text>
+  <path d="M630 352 H796" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b104-o)"/>
+  <text x="640" y="346" class="t t-s">1 Mbps y portal</text>
+  
+  <path d="M455 384 H104" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b104-o)"/>
+  <text x="112" y="376" class="t t-s">⑤ orden cumplida (confirmada por la red)</text>
+  
+  <path d="M100 420 H281" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b104-s)"/>
+  <path d="M285 440 H796" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#b104-s)"/>
+  <text x="296" y="432" class="t t-s">⑥ SMS: «tu servicio quedó limitado; paga aquí»</text>
+  
+  <path d="M800 490 H634" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#b104-c)"/>
+  <text x="646" y="482" class="t t-s">⑦ abre una página</text>
+  <path d="M630 520 H796" class="ln" style="stroke:var(--d-oper);stroke-width:2" marker-end="url(#b104-o)"/>
+  <text x="646" y="540" class="t t-s">portal: deuda y botón de pago</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M900 84 V236" class="ln" style="stroke:var(--d-sis);stroke-width:3"/><text x="910" y="150" class="k-sis">DECIDIR</text><text x="910" y="166" class="t-m">el BSS</text>
+    <path d="M900 250 V396" class="ln" style="stroke:var(--d-oper);stroke-width:3"/><text x="910" y="316" class="k-oper">EJECUTAR</text><text x="910" y="332" class="t-m">OSS y red</text>
+    <path d="M900 410 V548" class="ln" style="stroke:var(--d-casa);stroke-width:3"/><text x="910" y="470" class="k-casa">AVISAR</text><text x="910" y="486" class="t-m">y cobrar</text>
+  </g>
+  <text x="480" y="588" text-anchor="middle" class="t t-s t-m">La ONT nunca se apaga: el operador sigue viendo el equipo y la reconexión, cuando Marcos paga, dura segundos.</text>
+</svg></div><figcaption><b>La suspensión de Marcos, del BSS a la red.</b> Cinco participantes: el motor de cobranza, la mensajería, el servicio de órdenes del OSS, el BNG y la casa 37; el tiempo corre hacia abajo. ① El 31 de marzo a las 8:00, después de la conciliación, el motor revisa la cuenta <code>CF-48037</code>: 15 días de mora por US$45,00, sin reclamo, sin promesa, deuda mayor que el mínimo y día hábil. ② Manda la orden de suspensión al OSS. ③ El servicio de órdenes manda el CoA con el perfil de suspensión al BNG y ④ el BNG contesta ACK (<i>acknowledgement</i>, acuse de recibo). ⑤ El servicio de órdenes confirma la orden cumplida al BSS. ⑥ La mensajería le avisa a Marcos por SMS que su servicio quedó limitado y cómo pagar. ⑦ Cuando Marcos abre una página, el BNG lo lleva al portal de pago. A la derecha, las fases: decidir (BSS), ejecutar (OSS y red) y avisar.</figcaption></figure><div class="prose"><p>Diseña tu propia política y mira qué pasa con la recuperación, las llamadas y las bajas.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diseña la cobranza</h3></div><p class="hint">Elige cuántos días esperar antes de suspender, qué avisos mandar, cómo suspender y si se trata distinto a cada segmento. Mira cuánto se recupera en 30 días, cuántas llamadas recibe atención por cada 100 suspensiones, cuántos suspendidos se dan de baja y cuánto cuestan los avisos. Empieza con la política base de Fibra Ejemplo y cambia una cosa por vez.</p><style>
+[id="10-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-1"] svg .b10a-eje{stroke:var(--line);stroke-width:1}
+[id="10-lab-1"] svg .b10a-tx{fill:var(--muted);font-size:12px}
+[id="10-lab-1"] svg .b10a-cur{fill:none;stroke:var(--accent);stroke-width:3}
+[id="10-lab-1"] svg .b10a-base{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5}
+[id="10-lab-1"] svg .b10a-susp{stroke:var(--warm);stroke-width:2;stroke-dasharray:4 4}
+[id="10-lab-1"] svg .b10a-suspt{fill:var(--warm);font-size:12px;font-weight:600}
+[id="10-lab-1"] svg .b10a-av{fill:var(--d-sis)}
+[id="10-lab-1"] .b10a-ind{display:grid;gap:8px}
+[id="10-lab-1"] .b10a-fila{display:grid;grid-template-columns:minmax(0,190px) 1fr auto;gap:8px;align-items:center;font:500 .86rem var(--f-display)}
+[id="10-lab-1"] .b10a-bar{height:14px;border-radius:7px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="10-lab-1"] .b10a-bar i{display:block;height:100%;transition:width .3s}
+[id="10-lab-1"] .b10a-fila b{font-family:var(--f-mono);white-space:nowrap}
+@media (max-width:520px){[id="10-lab-1"] .b10a-fila{grid-template-columns:1fr auto}[id="10-lab-1"] .b10a-bar{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion: reduce){[id="10-lab-1"] .b10a-bar i{transition:none}}
+</style>
+<div class="btns" role="group" aria-label="Avisos que se mandan">
+  <button type="button" id="b10a-a0" aria-pressed="true">Aviso −3</button>
+  <button type="button" id="b10a-a1" aria-pressed="true">SMS +1</button>
+  <button type="button" id="b10a-a2" aria-pressed="true">WhatsApp +7</button>
+  <button type="button" id="b10a-a3" aria-pressed="false">Llamada de Contacto Uno +10</button>
+  <button type="button" id="b10a-seg" aria-pressed="false">Tratar distinto por riesgo</button>
+</div>
+<div class="opciones">
+  <label>Cómo suspender
+    <select id="b10a-forma">
+      <option value="portal" selected>1 Mbps y portal cautivo</option>
+      <option value="vel">Solo bajar la velocidad</option>
+      <option value="corte">Corte total en la fibra</option>
+      <option value="nada">No suspender</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Día de la suspensión <output id="b10a-dv">+15</output><input type="range" id="b10a-d" min="3" max="45" step="1" value="15" aria-label="Días desde el vencimiento hasta la suspensión"></label>
+</div>
+<div class="btns"><button type="button" id="b10a-base">Volver a la política base de Fibra Ejemplo</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b10a-svg" viewBox="0 0 620 250" role="img" aria-label="Curva del porcentaje de facturas pagadas según los días desde el vencimiento, con la política elegida y la política base"></svg></div>
+<div class="b10a-ind" id="b10a-ind"></div>
+<div class="readout texto" id="b10a-out" aria-live="polite"></div>
+<p class="hint">Modelo didáctico con 1.000 facturas que, tres días antes de vencer, todavía no se pagaron. Muestra tendencias, no datos de un operador real.</p></div></section>
+<section><h2>Promesas y acuerdos de pago</h2><div class="prose"><p>No todos los que no pagan hoy pueden pagar hoy. Supón que el día +15, en lugar de pagar, Marcos entra al portal y aprieta «Pagaré el viernes». Es una <b>promesa de pago</b> (<i>promise to pay</i>): un compromiso con fecha que el BSS registra en la cuenta. A cambio, el sistema puede darle una <b>reconexión de confianza</b> (<i>trust reconnection</i>): le devuelve el servicio por unos días, sin haber pagado todavía.</p><p>Bien diseñada, la promesa es <b>autoservicio</b> (<i>self-service</i>), con reglas simples que el motor aplica solo:</p><ul><li>Una promesa por ciclo, con un plazo máximo corto (por ejemplo, cinco días).</li><li>Solo para cuentas sin promesas incumplidas recientes.</li><li>El motor vigila la fecha: si el pago llega, cierra la promesa como cumplida; si no, vuelve a suspender automáticamente y no ofrece otra promesa por un tiempo.</li></ul><p>Mal diseñada, la promesa se vuelve un hábito: el cliente aprende que siempre puede patear la deuda unos días más. Por eso el indicador clave es el <b>porcentaje de promesas cumplidas</b> (<i>promise kept rate</i>), por segmento.</p><p>El <b>acuerdo de pago</b> (<i>payment arrangement</i> o <i>installment plan</i>) es la versión grande: una deuda de varios meses se divide en cuotas, que se suman a las facturas siguientes. Lo negocia una persona de cobranza o un canal digital con reglas, y para el BSS es un objeto propio con su calendario: cada cuota tiene su vencimiento, y si se incumple una, el acuerdo se cae y la deuda vuelve completa a la escalera de cobranza. Mientras el acuerdo está vigente, el motor no suspende por esa deuda.</p></div><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 440" style="min-width:740px" role="img" aria-label="La promesa de pago, estado por estado. Una cuenta suspendida pasa a promesa vigente cuando el cliente promete pagar, y recibe una reconexión de confianza. Si el pago llega antes de la fecha, la promesa se cumple y la cuenta queda al día. Si la fecha pasa sin pago, la promesa se incumple, la cuenta vuelve automáticamente a suspendida y queda marcada: no puede prometer de nuevo durante 90 días. Quién mueve cada flecha: el cliente, el motor de cobranza o el reloj.">
+  <defs>
+    <marker id="b105-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-casa)"/></marker>
+    <marker id="b105-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="b105-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="30" y="150" width="190" height="90" rx="14" class="d-sis"/><text x="125" y="186" class="t-b">Suspendida</text><text x="125" y="208" class="t-s">1 Mbps y portal</text>
+    <rect x="360" y="150" width="200" height="90" rx="14" class="c-fis"/><text x="460" y="180" class="t-b">Promesa vigente</text><text x="460" y="202" class="t-s">reconexión de confianza</text><text x="460" y="220" class="t-s">hasta 5 días</text>
+    <rect x="700" y="60" width="190" height="90" rx="14" class="d-casa"/><text x="795" y="98" class="t-b">Al día</text><text x="795" y="120" class="t-s">promesa cumplida</text>
+    <rect x="700" y="250" width="190" height="90" rx="14" class="caja" style="stroke:var(--warm);stroke-width:2"/><text x="795" y="282" class="t-b">Promesa incumplida</text><text x="795" y="304" class="t-s">sin nueva promesa</text><text x="795" y="322" class="t-s">durante 90 días</text>
+  </g>
+  <path d="M220 195 H354" class="ln" style="stroke:var(--d-casa);stroke-width:2.4" marker-end="url(#b105-c)"/>
+  <text x="287" y="186" text-anchor="middle" class="t t-s t-b">«pagaré el viernes»</text>
+  <text x="287" y="216" text-anchor="middle" class="t t-s t-m">el cliente, en el portal</text>
+
+  <path d="M560 175 C620 150 640 110 694 105" class="ln" style="stroke:var(--good);stroke-width:2.4" marker-end="url(#b105-g)"/>
+  <text x="600" y="110" text-anchor="middle" class="t t-s t-b">paga a tiempo</text>
+  <text x="600" y="126" text-anchor="middle" class="t t-s t-m">el motor cierra</text>
+
+  <path d="M560 215 C620 240 640 285 694 292" class="ln s-warm" style="stroke-width:2.4" marker-end="url(#b105-w)"/>
+  <text x="600" y="278" text-anchor="middle" class="t t-s t-b k-warm">pasa la fecha</text>
+  <text x="600" y="294" text-anchor="middle" class="t t-s t-m">el reloj</text>
+
+  <path d="M795 340 V390 H125 V246" class="ln s-warm" style="stroke-width:2.4" marker-end="url(#b105-w)"/>
+  <text x="460" y="382" text-anchor="middle" class="t t-s t-b k-warm">vuelve a suspender solo, sin llamada ni trámite</text>
+  <text x="460" y="414" text-anchor="middle" class="t t-s t-m">el motor de cobranza</text>
+  <text x="30" y="40" class="t t-xs t-b t-m">ESTADOS DE UNA CUENTA EN MORA CON PROMESA DE PAGO</text>
+  <text x="30" y="60" class="t t-s t-m">Turquesa: lo hace el cliente. Verde: el pago. Naranja: lo que pasa si no cumple.</text>
+</svg></div><figcaption><b>La promesa de pago, estado por estado.</b> Una cuenta suspendida (a la izquierda) pasa a «promesa vigente» cuando el cliente promete pagar, y recibe una reconexión de confianza. Desde ahí hay dos salidas. Si el pago llega antes de la fecha, la promesa se cumple y la cuenta vuelve a «al día». Si la fecha pasa sin pago, la promesa se incumple, la cuenta vuelve a «suspendida» de manera automática y queda marcada: no puede prometer de nuevo durante 90 días. Abajo, quién mueve cada flecha: el cliente, el motor de cobranza o el reloj.</figcaption></figure></section>
+<section><h2>Castigo de cartera y agencias externas</h2><div class="prose"><p>Cuando la deuda envejece sin respuesta, la cobranza cambia de herramientas. En Fibra Ejemplo, después del corte total del día +60 viene la <b>baja del servicio</b> (<i>service termination</i>): se cierra el contrato, el OSS libera el puerto (curso OSS) y se pide la devolución de la ONT. La deuda, en cambio, sigue viva, y con ella se puede hacer tres cosas:</p><ul><li><b>Gestionarla por dentro</b>, con llamadas y cartas.</li><li><b>Entregarla a una agencia de cobranza externa</b> (<i>collection agency</i>), que cobra una <b>comisión</b> sobre lo que recupera. Al operador le conviene para la deuda vieja y de montos chicos, que no justifica el tiempo de su propio equipo. El BSS le manda a la agencia un archivo con las cuentas asignadas y recibe de vuelta los pagos y las gestiones; esos pagos siguen el mismo camino de conciliación del capítulo 9.</li><li><b>Venderla</b> a una empresa que compra carteras vencidas por una fracción de su valor. Es menos común en deuda de clientes residenciales y depende mucho de la regulación del país.</li></ul><p>A los 180 días, Fibra Ejemplo hace el <b>castigo de cartera</b> (<i>write-off</i>): reconoce en la contabilidad que esa deuda probablemente no se va a cobrar y la saca de las cuentas por cobrar. Castigar no es perdonar: el cliente sigue debiendo, y si paga años después, el pago entra como un ingreso recuperado. Lo que cambia es la contabilidad. Para que el golpe no llegue de sorpresa, finanzas va apartando cada mes una <b>provisión</b> (<i>allowance for doubtful accounts</i>), una estimación de cuánto de la cartera vencida no se va a cobrar, calculada con las tasas de rodamiento de la primera sección.</p><p>Muchos operadores, además, informan la deuda a una <b>central de riesgo</b> (<i>credit bureau</i>), la empresa que guarda el historial de crédito de las personas, siempre según lo que permita la ley de cada país y con los avisos previos que exija. Esa misma central es la que se consulta al vender (capítulo 3), y así se cierra el círculo: la deuda de hoy es el riesgo de la próxima venta.</p></div></section>
+<section><h2>Los modelos que predicen el no pago: cómo se usan sus resultados</h2><div class="prose"><p>Las reglas por segmento de la segunda sección se pueden afinar con un <b>modelo de riesgo de cobranza</b> (<i>collection score</i> o <i>propensity-to-pay model</i>): un modelo estadístico que, antes de que la factura venza o en los primeros días de mora, estima la probabilidad de que cada cuenta pague sola, pague con ayuda o no pague. Cómo se construye y se valida un modelo así es tema de los cursos de Datos e IA, como <a href="https://aaramirez.github.io/aprendizaje-estadistico/" target="_blank" rel="noopener">Aprendizaje automático</a> y <a href="https://aaramirez.github.io/ciencia-de-datos/" target="_blank" rel="noopener">Ciencia de datos</a>. Aquí importa cómo lo usa el BSS.</p><p>El modelo no decide nada por sí mismo: entrega un número por cuenta, por ejemplo de 0 a 1000, y el motor de cobranza lo usa como un dato más en sus reglas:</p><ul><li><b>Para elegir el trato.</b> Una cuenta con alta probabilidad de pagar sola recibe solo el recordatorio; una con baja probabilidad recibe una llamada antes del vencimiento o una oferta de acuerdo.</li><li><b>Para elegir el orden.</b> El equipo que llama empieza por las cuentas donde una llamada cambia más el resultado, no por las de mayor deuda.</li><li><b>Para elegir el momento.</b> Un cliente que siempre paga el día 14 no necesita el aviso del día −3; uno que se atrasó dos veces, sí.</li></ul><p>Tres cuidados acompañan siempre su uso:</p><ul><li><b>Que se pueda explicar.</b> Si el modelo hace que a un cliente se lo suspenda antes, el operador debe poder decir por qué, con datos que el cliente reconozca.</li><li><b>Que respete los datos personales.</b> Usar solo los datos que el cliente autorizó y que la ley permite; el curso <a href="https://aaramirez.github.io/proteccion-de-datos/" target="_blank" rel="noopener">Protección de datos</a> trata las reglas.</li><li><b>Que se mida contra un grupo de control.</b> La técnica de campeón y retador de la segunda sección: si el modelo no recupera más que las reglas simples, no vale lo que cuesta.</li></ul></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región mandaba los mismos avisos, con el mismo tono, a toda su mora, y llamaba por teléfono a todas las cuentas que llegaban al día +10. El centro de llamadas no daba abasto, y la mitad de las llamadas eran a clientes que habrían pagado solos esa misma semana. Probó un retador en una muestra: separó las cuentas por historial de pago, mandó solo recordatorios con enlace de pago a las de buen historial y concentró las llamadas en las de riesgo alto, antes del vencimiento. Después de tres ciclos, la muestra había recuperado lo mismo con muchas menos llamadas, y los clientes de buen historial reclamaban menos por el tono de los avisos. El retador pasó a ser la política de todos. La lección: cobrar mejor no es cobrar más fuerte, es cobrar con el trato adecuado para cada cliente.</p></div></section>
+<section><h2>Indicadores: morosidad, recuperación, llamadas por corte y bajas después de un corte</h2><div class="prose"><p>La cobranza se mide con pocos números, pero mirados juntos. Los <b>indicadores</b> (<i>KPI</i>, <i>Key Performance Indicators</i>, indicadores clave de desempeño) más usados son:</p><div class="tbl"><table><thead><tr><th>Indicador</th><th>Qué mide</th><th>Qué conviene</th></tr></thead><tbody><tr><td><b>Morosidad</b> (<i>delinquency rate</i>)</td><td>Lo vencido sobre el total de la cartera, por tramo</td><td>Que baje, sobre todo en los tramos largos</td></tr><tr><td><b>Rodamiento</b> (<i>roll rate</i>)</td><td>Qué parte de cada tramo pasa al siguiente en un mes</td><td>Que baje en el primer tramo</td></tr><tr><td><b>Recuperación</b> (<i>recovery</i> o <i>cure rate</i>)</td><td>Qué parte de la mora se paga, y en cuántos días</td><td>Que suba y que sea rápida</td></tr><tr><td><b>Días de cobro</b> (<i>DSO</i>, <i>Days Sales Outstanding</i>)</td><td>Cuántos días tarda en promedio en cobrarse lo facturado</td><td>Que bajen</td></tr><tr><td><b>Llamadas por cada 100 suspensiones</b></td><td>Cuánto trabajo le da cada suspensión a atención</td><td>Que bajen: avisos claros y portal útil</td></tr><tr><td><b>Bajas después de un corte</b> (<i>churn</i>)</td><td>Qué parte de los suspendidos se va del operador</td><td>Que bajen: es el costo oculto de cortar mal</td></tr><tr><td><b>Promesas cumplidas</b></td><td>Qué parte de las promesas de pago se cumple</td><td>Que suba, por segmento</td></tr><tr><td><b>Cortes equivocados</b></td><td>Clientes suspendidos que ya habían pagado</td><td>Cero</td></tr></tbody></table></div><p>Una cuenta simple para los <b>días de cobro</b> es: cuentas por cobrar al cierre del mes, divididas entre lo facturado en el mes, por 30. Con US$4.300.000 facturados y US$4.788.000 por cobrar (la cartera de la primera figura: lo corriente, que todavía no vence, más la mora), el DSO es de unos 33 días: en promedio, Fibra Ejemplo tarda 33 días en convertir una factura en dinero. Como sus facturas vencen a los 15 días de emitidas, todo lo que pase de 15 es efecto de la mora y del tiempo de los canales.</p><p>Los indicadores se contradicen a propósito, y por eso se miran juntos. Si la morosidad baja pero las bajas después del corte suben, se está cobrando a costa de perder clientes. Y si los cortes equivocados no son cero, ningún otro número importa: hay clientes que pagaron y están cortados.</p><p>Mira cómo una política cambia la forma de la cartera.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cartera por antigüedad</h3></div><p class="hint">Mueve el porcentaje de facturas que no se pagan al vencer y cambia la política: avisos, día de la suspensión parcial y día del corte total. Mira cómo se reparte la deuda entre los tramos de 1 a 30, 31 a 60, 61 a 90 y más de 90 días, las tasas de rodamiento entre tramos, la morosidad y cuánto se castiga cada mes.</p><style>
+[id="10-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-2"] svg .b10b-tx{fill:var(--muted);font-size:12px}
+[id="10-lab-2"] svg .b10b-tv{fill:var(--ink);font:600 12px var(--f-mono)}
+[id="10-lab-2"] svg .b10b-tn{fill:var(--ink);font-size:13px;font-weight:600}
+[id="10-lab-2"] svg .b10b-b{fill:var(--d-sis);transition:height .3s,y .3s}
+[id="10-lab-2"] svg .b10b-b.viejo{fill:var(--c-fis)}
+[id="10-lab-2"] svg .b10b-ref{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+[id="10-lab-2"] svg .b10b-rod{fill:var(--warm);font-size:12px;font-weight:700}
+[id="10-lab-2"] svg .b10b-fl{stroke:var(--warm);stroke-width:1.8;fill:none}
+[id="10-lab-2"] svg .b10b-eje{stroke:var(--line);stroke-width:1}
+@media (prefers-reduced-motion: reduce){[id="10-lab-2"] svg .b10b-b{transition:none}}
+</style>
+<div class="ctls">
+  <label class="ctl">Facturas que no se pagan al vencer <output id="b10b-pv">5 %</output><input type="range" id="b10b-p" min="2" max="20" step="1" value="5" aria-label="Porcentaje de lo facturado que no se paga al vencer"></label>
+</div>
+<div class="opciones">
+  <label>Avisos
+    <select id="b10b-av">
+      <option value="0">Ninguno</option>
+      <option value="1">SMS el día +1</option>
+      <option value="2" selected>SMS +1 y WhatsApp +7</option>
+    </select></label>
+  <label>Suspensión parcial
+    <select id="b10b-su">
+      <option value="0">No se suspende</option>
+      <option value="15" selected>Día +15</option>
+      <option value="30">Día +30</option>
+      <option value="45">Día +45</option>
+    </select></label>
+  <label>Corte total
+    <select id="b10b-co">
+      <option value="60" selected>Día +60</option>
+      <option value="90">Día +90</option>
+      <option value="0">Nunca</option>
+    </select></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b10b-svg" viewBox="0 0 620 290" role="img" aria-label="Barras de la deuda vencida por tramo de antigüedad, con las tasas de rodamiento entre tramos; la línea punteada marca la política base de Fibra Ejemplo"></svg></div>
+<div class="readout texto" id="b10b-out" aria-live="polite"></div>
+<p class="hint">Fibra Ejemplo factura unos US$4.300.000 por mes. Tasas de rodamiento de un modelo didáctico; la línea punteada de cada barra es la política base (5 %, SMS y WhatsApp, suspensión +15, corte +60).</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención, la escalera de cobranza explica muchas llamadas: el cliente que dice «me cortaron sin avisar» casi siempre recibió tres avisos por canales que no mira, y saber cuáles fueron y cuándo salieron cambia la conversación. Si trabajas en finanzas, el rodamiento y la provisión te dicen cuánto de lo facturado se va a cobrar de verdad. Si trabajas en mercadeo, cada baja después de un corte es un cliente que costó adquirir. Y si trabajas en sistemas, tu trabajo es que el motor nunca suspenda a quien pagó: conciliar antes de suspender y confirmar cada orden con la red.</p></div><div class="prose"><p>La idea con la que cierra este capítulo es la que guía toda la cobranza: <b>cobrar bien es cobrar temprano y con el canal correcto; cortar es la última herramienta, no la primera.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la tasa de rodamiento y por qué importa más en el primer tramo?</summary><p>Es la parte de la deuda de un tramo que pasa al siguiente en un mes sin pagarse. Importa más en el primer tramo porque la deuda que no rueda ya no envejece, y la deuda vieja casi no se cobra.</p></details><details><summary>Nombra los dos ejes con que se segmenta la mora y un trato para cada combinación extrema.</summary><p>Riesgo de no pago y valor del cliente. Valor alto y riesgo bajo: recordatorio amable y llamada personal, sin suspensión temprana. Valor bajo y riesgo alto: avisos tempranos, suspensión pronta y revisión de fraude.</p></details><details><summary>¿Por qué el aviso del día +7 se revisa justo antes de salir, aunque se haya programado el día +1?</summary><p>Porque el pago puede haber llegado en el medio; avisar «tu factura sigue impaga» a quien ya pagó genera llamadas y desconfianza.</p></details><details><summary>¿Qué controles revisa el motor antes de mandar una suspensión?</summary><p>Que terminó la conciliación del día, que no hay un reclamo abierto ni una promesa vigente, que la deuda supera el mínimo, que es un día y una hora permitidos y que el servicio no está protegido.</p></details><details><summary>¿En qué se diferencia el castigo de cartera de perdonar la deuda?</summary><p>El castigo es contable: la deuda sale de las cuentas por cobrar porque probablemente no se cobrará, pero el cliente sigue debiendo y, si paga, el pago entra como ingreso recuperado.</p></details><details><summary>Con US$4.300.000 facturados en el mes y US$4.788.000 por cobrar al cierre, ¿cuál es el DSO aproximado?</summary><p>4.788.000 ÷ 4.300.000 × 30 ≈ 33 días.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué limita la ley de protección al consumidor de tu país en la cobranza: horarios, frecuencia de mensajes, llamadas a terceros o informes a centrales de riesgo?<small>Pista: busca en el sitio de la autoridad de protección al consumidor o del regulador de telecomunicaciones.</small></li><li>¿Qué es la curva ROC y cómo se usa para comparar dos modelos que predicen el no pago?<small>Pista: busca «curva ROC AUC modelo de riesgo de crédito».</small></li><li>¿Cómo se calcula la provisión para cuentas incobrables con el método de las tasas de rodamiento o con la matriz de pérdidas esperadas?<small>Pista: busca «NIIF 9 pérdidas crediticias esperadas matriz de provisiones».</small></li><li>¿Por qué las plantillas de WhatsApp Business se dividen en categorías como utilidad, autenticación y marketing, y qué cambia en su precio?<small>Pista: busca las guías de plantillas de mensajes de WhatsApp Business.</small></li><li>¿Qué es un experimento A/B y qué tamaño de muestra hace falta para que la diferencia entre el campeón y el retador no sea casualidad?<small>Pista: busca «tamaño de muestra prueba A/B proporciones».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/44-corte-y-reconexion.html" target="_blank" rel="noopener">Corte y reconexión, capítulo 44 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bng/06-cambiar-en-caliente.html" target="_blank" rel="noopener">Cambiar en caliente: el CoA y el portal de pago, del curso BNG <small>curso</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Dunning_(process)" target="_blank" rel="noopener">Dunning (process) (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Write-off" target="_blank" rel="noopener">Write-off (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Days_sales_outstanding" target="_blank" rel="noopener">Days sales outstanding (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/GSM_03.38" target="_blank" rel="noopener">GSM 03.38, el alfabeto de los SMS (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.getElementById('10-lab-1');
+  const q=s=>raiz.querySelector(s);
+  const N=1000;
+  const EF={portal:0.62,vel:0.45,corte:0.52,nada:0};
+  const LL={portal:12,vel:22,corte:55,nada:0};
+  const BJ={portal:4,vel:5,corte:13,nada:0};
+  const NOMF={portal:'1 Mbps y portal cautivo',vel:'bajar la velocidad',corte:'corte total en la fibra',nada:'sin suspensión'};
+  function modelo(p){
+    const pre=p.a0?0.22*N:0, M=N-pre;
+    let C=0.5+(p.a1?0.07:0)+(p.a2?0.08:0)+(p.a3?0.05:0)+(p.seg?0.03:0);
+    const tau=p.a1?7:9;
+    const E=EF[p.forma]+(p.seg&&p.forma!=='nada'?0.05:0);
+    const cure=d=>M*C*(1-Math.exp(-Math.max(d,0)/tau));
+    const S=p.forma==='nada'?999:p.d;
+    const R=M-cure(S);
+    const pag=d=>{
+      if(d<0) return pre*Math.min(1,(d+3)/3);
+      if(d<S) return pre+cure(d);
+      return pre+cure(S)+R*E*(1-Math.exp(-(d-S)/4));
+    };
+    const susp=p.forma==='nada'?0:R;
+    let ll=LL[p.forma]-(p.a1?3:0)-(p.a2?4:0)-(p.seg?3:0)+(S<7?8:0); ll=Math.max(p.forma==='nada'?0:3,ll);
+    let bj=BJ[p.forma]+(S<7?4:0)-(p.seg?1.5:0)-(p.a3?0.5:0); bj=Math.max(0,bj);
+    const r=k=>M-cure(Math.min(k,S));
+    const costo=(p.a0?N*0.005:0)+(p.a1?M*0.03:0)+(p.a2?r(7)*0.02:0)+(p.a3?r(10)*0.8*(p.seg?0.3:1):0);
+    return {pre,M,pag,susp,ll,bj,costo,rec30:pag(30)/N,deuda60:N-pag(60)};
+  }
+  const BASE={a0:true,a1:true,a2:true,a3:false,seg:false,forma:'portal',d:15};
+  function leer(){return {a0:q('#b10a-a0').getAttribute('aria-pressed')==='true',a1:q('#b10a-a1').getAttribute('aria-pressed')==='true',a2:q('#b10a-a2').getAttribute('aria-pressed')==='true',a3:q('#b10a-a3').getAttribute('aria-pressed')==='true',seg:q('#b10a-seg').getAttribute('aria-pressed')==='true',forma:q('#b10a-forma').value,d:+q('#b10a-d').value};}
+  const pc=x=>Math.round(x*100)+' %';
+  function calc(){
+    const p=leer(); q('#b10a-dv').textContent='+'+p.d;
+    q('#b10a-d').disabled=p.forma==='nada';
+    const m=modelo(p), b=modelo(BASE);
+    // curva
+    const X=d=>50+(d+3)/63*550, Y=v=>210-v/N*180;
+    let h='<line x1="50" y1="210" x2="600" y2="210" class="b10a-eje"/><line x1="50" y1="30" x2="50" y2="210" class="b10a-eje"/>';
+    [0,25,50,75,100].forEach(v=>{h+='<line x1="50" y1="'+Y(v*10)+'" x2="600" y2="'+Y(v*10)+'" class="b10a-eje" style="stroke-dasharray:2 4"/><text x="44" y="'+(Y(v*10)+4)+'" text-anchor="end" class="b10a-tx">'+v+' %</text>';});
+    [0,15,30,45,60].forEach(d=>{h+='<text x="'+X(d)+'" y="228" text-anchor="middle" class="b10a-tx">'+(d?'+'+d:'vence')+'</text>';});
+    const path=f=>{let s='';for(let d=-3;d<=60;d+=0.5)s+=(s?'L':'M')+X(d).toFixed(1)+' '+Y(f(d)).toFixed(1);return s;};
+    h+='<path d="'+path(b.pag)+'" class="b10a-base"/>';
+    h+='<path d="'+path(m.pag)+'" class="b10a-cur"/>';
+    if(p.forma!=='nada')h+='<line x1="'+X(p.d)+'" y1="30" x2="'+X(p.d)+'" y2="210" class="b10a-susp"/><text x="'+(X(p.d)+4)+'" y="44" class="b10a-suspt">suspensión</text>';
+    const av=[[p.a0,-3],[p.a1,1],[p.a2,7],[p.a3,10]];
+    av.forEach(a=>{if(a[0])h+='<circle cx="'+X(a[1])+'" cy="210" r="5" class="b10a-av"/>';});
+    h+='<text x="56" y="20" class="b10a-tx">facturas pagadas · línea llena: tu política · punteada: la base · puntos: avisos</text>';
+    q('#b10a-svg').innerHTML=h;
+    // indicadores
+    const fil=[['Recuperado a 30 días',m.rec30,1,pc(m.rec30),'var(--good)'],
+      ['Llamadas por 100 suspensiones',m.ll,60,Math.round(m.ll)+'',m.ll>25?'var(--warm)':'var(--accent)'],
+      ['Bajas después del corte',m.bj/100,0.2,(Math.round(m.bj*10)/10).toLocaleString('es')+' %',m.bj>8?'var(--warm)':'var(--accent)'],
+      ['Costo de los avisos',m.costo,600,'US$'+Math.round(m.costo),'var(--muted)']];
+    q('#b10a-ind').innerHTML=fil.map(f=>'<div class="b10a-fila"><span>'+f[0]+'</span><span class="b10a-bar"><i style="width:'+Math.min(100,f[1]/f[2]*100)+'%;background:'+f[4]+'"></i></span><b>'+f[3]+'</b></div>').join('');
+    const perd=m.susp*m.bj/100, perdB=b.susp*b.bj/100;
+    let msg='';
+    if(p.forma==='nada') msg='Sin suspensión, el cliente que no quiere pagar no tiene ningún incentivo: a los 60 días siguen impagas '+Math.round(m.deuda60)+' de las 1.000 facturas.';
+    else if(p.forma==='corte') msg='El corte en la fibra recupera parecido al portal, pero el cliente no sabe qué pasó: llama para reportar una avería y no tiene cómo pagar desde casa.';
+    else if(p.d<7) msg='Suspender tan pronto agarra a muchos que se habían olvidado: más llamadas y más bajas por enojo.';
+    else if(p.d>30) msg='Esperar tanto deja envejecer la deuda: lo que no se recupera en el primer mes se cobra cada vez peor.';
+    else msg='Con '+NOMF[p.forma]+' el cliente sabe qué pasó y puede pagar desde su casa.';
+    q('#b10a-out').innerHTML='<span class="big">'+pc(m.rec30)+' recuperado a 30 días (base: '+pc(b.rec30)+')</span>'+
+      '<span>Llegan a la suspensión '+Math.round(m.susp)+' de 1.000 cuentas'+(p.a0?'; el aviso del día −3 evitó que '+Math.round(m.pre)+' entraran en mora':'')+'.</span>'+
+      '<span>Clientes que se van después del corte: unos '+Math.round(perd)+' (base: '+Math.round(perdB)+').</span>'+
+      '<span>'+msg+'</span>';
+  }
+  ['#b10a-a0','#b10a-a1','#b10a-a2','#b10a-a3','#b10a-seg'].forEach(s=>q(s).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');calc();}));
+  q('#b10a-forma').addEventListener('change',calc);
+  q('#b10a-d').addEventListener('input',calc);
+  q('#b10a-base').addEventListener('click',()=>{['a0','a1','a2','a3','seg'].forEach(k=>q('#b10a-'+k).setAttribute('aria-pressed',BASE[k]?'true':'false'));q('#b10a-forma').value=BASE.forma;q('#b10a-d').value=BASE.d;calc();});
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.getElementById('10-lab-2');
+  const q=s=>raiz.querySelector(s);
+  const F=4300000;
+  const mil=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const fm=x=>'US$'+mil(x);
+  function modelo(p,av,su,co){
+    let r1=0.68-[0,0.08,0.14][av]-({0:0,15:0.14,30:0.06,45:0})[su];
+    let r2=0.83-({0:0,15:0.05,30:0.10,45:0.15})[su]-({60:0.08,90:0,0:0})[co];
+    let r3=0.87-({60:0.07,90:0.05,0:0})[co];
+    const B1=F*p, B2=B1*r1, B3=B2*r2, ent=B3*r3, B4=ent*(1+0.95+0.95*0.95), cast=ent*Math.pow(0.95,3);
+    const venc=B1+B2+B3+B4, mor=venc/(F+venc);
+    const prov=B1*r1*r2*r3*0.86+B2*r2*r3*0.86+B3*r3*0.86+B4*0.9;
+    return {r:[r1,r2,r3],B:[B1,B2,B3,B4],cast,mor,prov,venc};
+  }
+  function calc(){
+    const p=+q('#b10b-p').value/100, av=+q('#b10b-av').value, su=+q('#b10b-su').value, co=+q('#b10b-co').value;
+    q('#b10b-pv').textContent=Math.round(p*100)+' %';
+    const m=modelo(p,av,su,co), b=modelo(0.05,2,15,60);
+    const MAX=Math.max(900000,...m.B);
+    const H=v=>v/MAX*190, base=240;
+    const NOM=['1 a 30','31 a 60','61 a 90','más de 90'];
+    let h='<line x1="30" y1="'+base+'" x2="600" y2="'+base+'" class="b10b-eje"/>';
+    m.B.forEach((v,i)=>{const x=50+i*145,w=80,hh=H(v);
+      h+='<rect x="'+x+'" y="'+(base-hh)+'" width="'+w+'" height="'+hh+'" rx="3" class="b10b-b'+(i===3?' viejo':'')+'"/>';
+      const hb=H(b.B[i]);h+='<rect x="'+x+'" y="'+(base-hb)+'" width="'+w+'" height="'+hb+'" class="b10b-ref"/>';
+      h+='<text x="'+(x+w/2)+'" y="'+(base-Math.max(hh,hb)-8)+'" text-anchor="middle" class="b10b-tv">'+mil(v/1000)+' mil</text>';
+      h+='<text x="'+(x+w/2)+'" y="'+(base+18)+'" text-anchor="middle" class="b10b-tn">'+NOM[i]+'</text>';
+      if(i<3){const xa=x+w+6,xb=x+145-6;h+='<path d="M'+xa+' '+(base-30)+' Q'+((xa+xb)/2)+' '+(base-60)+' '+xb+' '+(base-30)+'" class="b10b-fl"/><path d="M'+(xb-6)+' '+(base-36)+' L'+xb+' '+(base-30)+' L'+(xb-8)+' '+(base-28)+'" class="b10b-fl"/><text x="'+((xa+xb)/2)+'" y="'+(base-62)+'" text-anchor="middle" class="b10b-rod">'+Math.round(m.r[i]*100)+' %</text>';}
+    });
+    h+='<text x="30" y="276" class="b10b-tx">días de mora · arriba de cada flecha naranja, la tasa de rodamiento al tramo siguiente</text>';
+    q('#b10b-svg').innerHTML=h;
+    const dif=m.cast-b.cast;
+    q('#b10b-out').innerHTML='<span class="big">Morosidad: '+(Math.round(m.mor*1000)/10).toLocaleString('es')+' % de la cartera (base: '+(Math.round(b.mor*1000)/10).toLocaleString('es')+' %)</span>'+
+      '<span>Deuda vencida: '+fm(m.venc)+'. Rodamiento: '+m.r.map(x=>Math.round(x*100)+' %').join(' → ')+'.</span>'+
+      '<span>Se castigan unos '+fm(m.cast)+' por mes, '+fm(m.cast*12)+' por año'+(Math.abs(dif)>1000?' ('+(dif>0?'+':'−')+fm(Math.abs(dif)).replace('US$','US$')+' por mes frente a la base)':'')+'.</span>'+
+      '<span>Provisión estimada (lo que probablemente no se cobrará de la mora actual): '+fm(m.prov)+'.</span>'+
+      '<span>'+(su===0?'Sin suspensión, el primer tramo casi no se cura: la deuda rueda entera hacia los tramos viejos.':av===0?'Sin avisos, más olvidos llegan a la suspensión y el primer tramo rueda más.':co===0?'Sin corte total, quien ya no va a pagar sigue usando el servicio y su deuda sigue creciendo.':'El esfuerzo temprano (avisos y suspensión parcial) es el que más baja el rodamiento.')+'</span>';
+  }
+  q('#b10b-p').addEventListener('input',calc);
+  ['#b10b-av','#b10b-su','#b10b-co'].forEach(s=>q(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

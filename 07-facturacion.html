@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La facturación · BSS: los sistemas del negocio del operador · BSS: los sistemas del negocio del operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="facturacion">
+<header class="topbar"><a class="brand" href="index.html"><b>BSS</b>: los sistemas del negocio</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 13</span><h1>La facturación: ciclos, prorrateos y la factura que se entiende</h1><p class="lede">Cada semana, Fibra Ejemplo emite unas veinticinco mil facturas en una sola noche. Este capítulo abre esa noche: cómo se reparten los clientes en ciclos, por qué se cobra por adelantado o por mes vencido, cómo se calcula un cambio de plan a mitad de mes y por qué una factura se prueba antes de salir.</p></header>
+<section><div class="prose"><p>El 8 de diciembre, a las siete de la mañana, Carmen Díaz recibe un correo de Fibra Ejemplo: «Tu factura FAC-0104821 ya está disponible. Total: US$42,90. Vence el 23 de diciembre». Carmen frunce el ceño. Hace cinco días compró por la web «Hogar 500 + Voz» con la promoción de diciembre, y la página decía bien grande «US$39 los tres primeros meses». ¿De dónde salen los otros US$3,90?</p><p>Esa noche, el sistema de facturación armó su factura y otras veinticinco mil más, las de todo el ciclo del día 8. Si una sola regla estaba mal, el error se repitió miles de veces antes del amanecer. Este capítulo abre esa noche: al final vas a poder explicarle a Carmen cada centavo y vas a entender por qué el ciclo se prueba antes de emitir.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el administrador de un edificio de departamentos que cobra los gastos comunes. No le cobra a los cien departamentos el mismo día: reparte la tarea en cuatro tandas para no pasarse una noche entera haciendo cuentas. A cada departamento le cobra el mes que empieza (la limpieza y el portero ya están contratados), pero el agua caliente la cobra por lo que marcó el medidor el mes que terminó. Si alguien se mudó el día 20, le cobra solo los días que vivió ahí. Y antes de meter las cuentas debajo de cada puerta, revisa a mano unas cuantas, porque sabe que si se equivocó en la fórmula, se equivocó en las cien.</p></div></section>
+<section><h2>Ciclos de facturación y fechas de corte: por qué no todos facturan el mismo día</h2><div class="prose"><p>La <b>facturación</b> (<i>billing</i>) es el sistema que junta todo lo que corresponde cobrarle a una cuenta en un período y lo convierte en una <b>factura</b> (<i>invoice</i> o <i>bill</i>): el documento que dice cuánto se debe, por qué y hasta cuándo se puede pagar. La pieza que la ordena en el tiempo es el <b>ciclo de facturación</b> (<i>billing cycle</i>), el período que cubre cada factura, y su <b>fecha de corte</b> (<i>cut-off date</i>), el día en que el ciclo se cierra y se arma la factura.</p><p>Fibra Ejemplo tiene unos cien mil clientes repartidos en cuatro ciclos, con corte los días <b>1, 8, 15 y 22</b> de cada mes. Cada ciclo tiene unos veinticinco mil clientes, y la factura <b>vence 15 días después del corte</b>. En un mes de 31 días, la del ciclo 1 vence el 16; la del 8, el 23; la del 15, el 30, y la del 22, el 6 del mes siguiente. En los meses más cortos, las dos últimas se corren hasta tres días.</p><p>¿Por qué no facturar a todos el día 1? Por cuatro áreas a la vez:</p><ul><li><b>Sistemas.</b> Cien mil facturas en una noche exigen cuatro veces más capacidad que veinticinco mil.</li><li><b>Atención.</b> Las preguntas sobre la factura llegan en los días que siguen a la emisión; con cuatro ciclos se reparten a lo largo del mes.</li><li><b>Finanzas.</b> El dinero entra en cuatro oleadas, y la caja no pasa tres semanas vacía.</li><li><b>Cobranza.</b> Los avisos, las suspensiones y las reconexiones también se reparten.</li></ul><p>A cada cliente se le asigna un ciclo en el alta. Hay operadores que lo dejan elegir («quiero pagar después de cobrar mi sueldo»); Fibra Ejemplo le asigna <b>el ciclo cuyo corte llega primero después de la activación</b>. El servicio de Carmen se activó el jueves 5 de diciembre a las 11:05, y el corte más próximo era el del día 8: Carmen quedó en el ciclo 8, con vencimiento el día 23. Su vecina Elena Paredes, la primera clienta del barrio, y su vecino Marcos Ibáñez están en el del 1.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:720px" role="img" aria-label="Los cuatro ciclos de facturación de Fibra Ejemplo en un mes de 31 días. El ciclo 1 corta el día 1 y vence el 16; el ciclo 8, el de Carmen, corta el 8 y vence el 23; el ciclo 15 corta el 15 y vence el 30; el ciclo 22 corta el 22 y vence el 6 del mes siguiente. En los meses más cortos, los dos últimos vencimientos se corren hasta tres días. Elena Paredes y Marcos Ibáñez están en el ciclo 1. Cada ciclo tiene unos 25.000 clientes. Abajo, la carga de facturación: cuatro noches de 25.000 facturas en lugar de una de 100.000.">
+  <defs>
+    <marker id="b71-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  
+  <text x="20" y="44" class="t t-xs t-b t-m">DÍA DEL MES</text>
+  <line x1="150" y1="52" x2="720" y2="52" class="ln"/>
+  <g class="ln">
+    <line x1="150" y1="48" x2="150" y2="56"/><line x1="226" y1="48" x2="226" y2="56"/><line x1="321" y1="48" x2="321" y2="56"/><line x1="416" y1="48" x2="416" y2="56"/><line x1="511" y1="48" x2="511" y2="56"/><line x1="606" y1="48" x2="606" y2="56"/><line x1="701" y1="48" x2="701" y2="56"/><line x1="720" y1="48" x2="720" y2="56"/>
+  </g>
+  <g class="t t-s t-m" text-anchor="middle">
+    <text x="150" y="40">1</text><text x="226" y="40">5</text><text x="321" y="40">10</text><text x="416" y="40">15</text><text x="511" y="40">20</text><text x="606" y="40">25</text><text x="701" y="40">30</text>
+  </g>
+  <text x="740" y="44" class="t t-xs t-b t-m">CLIENTES</text>
+
+  
+  <text x="20" y="82" class="t t-b">Ciclo 1</text><text x="20" y="98" class="t t-s t-m">corta 1 · vence 16</text>
+  <line x1="150" y1="85" x2="435" y2="85" class="ln s-tra" style="stroke-width:4"/>
+  <path d="M143 93h14l-7-15z" class="c-red"/><circle cx="435" cy="85" r="7" class="c-apl"/>
+  <text x="740" y="82" class="t t-s">≈ 25.000</text><text x="740" y="98" class="t t-s t-m">Elena y Marcos</text>
+
+  
+  <rect x="8" y="112" width="884" height="46" rx="8" class="d-sis"/>
+  <text x="20" y="132" class="t t-b">Ciclo 8</text><text x="20" y="148" class="t t-s">corta 8 · vence 23</text>
+  <line x1="283" y1="135" x2="568" y2="135" class="ln s-tra" style="stroke-width:4"/>
+  <path d="M276 143h14l-7-15z" class="c-red"/><circle cx="568" cy="135" r="7" class="c-apl"/>
+  <text x="296" y="128" class="t t-s">factura FAC-0104821</text>
+  <text x="740" y="132" class="t t-s">≈ 25.000</text><text x="740" y="148" class="t t-s t-b">Carmen Díaz</text>
+
+  
+  <text x="20" y="182" class="t t-b">Ciclo 15</text><text x="20" y="198" class="t t-s t-m">corta 15 · vence 30</text>
+  <line x1="416" y1="185" x2="701" y2="185" class="ln s-tra" style="stroke-width:4"/>
+  <path d="M409 193h14l-7-15z" class="c-red"/><circle cx="701" cy="185" r="7" class="c-apl"/>
+  <text x="740" y="182" class="t t-s">≈ 25.000</text><text x="740" y="198" class="t t-s t-m">otros clientes</text>
+
+  
+  <text x="20" y="232" class="t t-b">Ciclo 22</text><text x="20" y="248" class="t t-s t-m">corta 22 · vence 6</text>
+  <line x1="549" y1="235" x2="720" y2="235" class="ln s-tra" style="stroke-width:4" marker-end="url(#b71-fl)"/>
+  <line x1="150" y1="235" x2="245" y2="235" class="ln s-tra ln-d" style="stroke-width:4"/>
+  <path d="M542 243h14l-7-15z" class="c-red"/><circle cx="245" cy="235" r="7" class="c-apl"/>
+  <text x="256" y="230" class="t t-s t-m">del mes siguiente</text>
+  <text x="740" y="232" class="t t-s">≈ 25.000</text><text x="740" y="248" class="t t-s t-m">otros clientes</text>
+
+  
+  <path d="M150 284h14l-7-15z" class="c-red"/><text x="172" y="282" class="t t-s">corte: se arma la factura</text>
+  <circle cx="357" cy="277" r="7" class="c-apl"/><text x="372" y="282" class="t t-s">vencimiento: 15 días después</text>
+  <line x1="566" y1="277" x2="600" y2="277" class="ln s-tra" style="stroke-width:4"/><text x="608" y="282" class="t t-s">plazo para pagar</text>
+
+  
+  <text x="20" y="322" class="t t-xs t-b t-m">FACTURAS</text><text x="20" y="338" class="t t-xs t-b t-m">POR NOCHE</text>
+  <line x1="150" y1="410" x2="720" y2="410" class="ln"/>
+  <rect x="144" y="310" width="14" height="100" rx="2" class="caja" style="stroke-dasharray:4 3"/>
+  <rect x="144" y="385" width="14" height="25" rx="2" class="d-sis"/>
+  <rect x="277" y="385" width="14" height="25" rx="2" class="d-sis"/>
+  <rect x="410" y="385" width="14" height="25" rx="2" class="d-sis"/>
+  <rect x="543" y="385" width="14" height="25" rx="2" class="d-sis"/>
+  <text x="168" y="322" class="t t-s t-m">con un solo ciclo: 100.000 facturas en una noche</text>
+  <text x="300" y="380" class="t t-s">con cuatro ciclos: unas 25.000 por noche, una noche por semana</text>
+</svg></div><figcaption><b>Los cuatro ciclos de Fibra Ejemplo en un mes.</b> Una regla con los días del 1 al 31 y, debajo, una fila por ciclo. En cada fila, el triángulo marca el corte (el día en que se arma la factura) y el círculo, el vencimiento quince días después. El ciclo 8, resaltado, es el de Carmen. A la derecha, los clientes de cada ciclo y un vecino de ejemplo; abajo, la carga de trabajo: cuatro noches chicas en lugar de una grande.</figcaption></figure><div class="prose"><p>Una advertencia de vocabulario: «corte» se usa para dos cosas. La <b>fecha de corte</b> es el cierre del ciclo. El <b>corte del servicio</b>, o corte total, es dejar al cliente sin servicio por falta de pago, el último paso de la cobranza, que antes pasa por la suspensión parcial (capítulo 10). En este curso siempre se dice cuál de los dos es.</p></div></section>
+<section><h2>Cobrar por adelantado o por mes vencido</h2><div class="prose"><p>¿La factura del 8 de diciembre cobra el mes que empieza o el que terminó? Depende del cargo.</p><ul><li><b>Por adelantado</b> (<i>in advance</i>): la factura cobra el período que empieza. Es lo normal para los <b>cargos recurrentes</b> (<i>recurring charges</i>), los que se repiten cada mes por el mismo monto, como el plan o la IP fija.</li><li><b>Por mes vencido</b> (<i>in arrears</i>): la factura cobra el período que terminó. Es lo único posible para los <b>cargos por uso</b> (<i>usage charges</i>), como las llamadas, porque nadie sabe cuántos minutos va a hablar el cliente hasta que habla. Los registros llegan de la mediación ya valorados, como mostró el <a href="06-mediacion-y-tarificacion.html">capítulo 6</a>.</li></ul><p>Fibra Ejemplo hace las dos cosas a la vez: <b>los cargos fijos, por adelantado; la voz, por mes vencido</b>. Por eso la factura del 8 de enero de Carmen, la FAC-0204821, cobra el plan del 8 de enero al 7 de febrero y las llamadas a celulares y de larga distancia del 8 de diciembre al 7 de enero. Cada línea de la factura tiene que decir qué período cubre; si no, el cliente cree que le están cobrando dos meses.</p><p>Los <b>cargos únicos</b> (<i>one-time charges</i>), como la instalación o una <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica: el equipo de fibra que queda en la casa) no devuelta, se cobran en la primera factura que sale después del hecho que los origina.</p></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:720px" role="img" aria-label="Línea de tiempo con los cortes del ciclo 8: 8 de diciembre, 8 de enero y 8 de febrero. La factura del 8 de enero cobra dos franjas: los cargos fijos por adelantado, del 8 de enero al 7 de febrero, y las llamadas por mes vencido, del 8 de diciembre al 7 de enero. El resultado, la factura FAC-0204821: plan y voz 52,00, promoción web menos 13,00, 22 minutos a celulares 1,10 y 15 minutos de larga distancia nacional 0,45, con el impuesto incluido en cada precio: total 40,55 dólares, de los que 5,29 son el impuesto de ejemplo.">
+  <defs>
+    <marker id="b72-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <symbol id="b72-fac" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4v15H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/></g></symbol>
+  </defs>
+  <line x1="60" y1="56" x2="700" y2="56" class="ln" marker-end="url(#b72-fl)"/>
+  <g class="ln" style="stroke-width:2"><line x1="120" y1="46" x2="120" y2="66"/><line x1="380" y1="46" x2="380" y2="66"/><line x1="640" y1="46" x2="640" y2="66"/></g>
+  <g class="t t-s t-b" text-anchor="middle"><text x="120" y="36">corte 8 dic</text><text x="380" y="36">corte 8 ene</text><text x="640" y="36">corte 8 feb</text></g>
+
+  <rect x="122" y="84" width="256" height="40" rx="6" class="c-red"/>
+  <text x="250" y="101" text-anchor="middle" class="t t-s t-b k-red">LLAMADAS · por mes vencido</text>
+  <text x="250" y="117" text-anchor="middle" class="t t-s">del 8 dic al 7 ene: ya ocurrieron</text>
+  <rect x="382" y="84" width="256" height="40" rx="6" class="c-apl"/>
+  <text x="510" y="101" text-anchor="middle" class="t t-s t-b k-apl">CARGOS FIJOS · por adelantado</text>
+  <text x="510" y="117" text-anchor="middle" class="t t-s">del 8 ene al 7 feb: todavía no</text>
+
+  <rect x="300" y="200" width="170" height="58" rx="10" class="caja"/>
+  <use href="#b72-fac" x="310" y="212" width="32" height="32" class="ico"/>
+  <text x="350" y="224" class="t t-b">Factura</text><text x="350" y="242" class="t t-s t-m">del 8 de enero</text>
+  <line x1="360" y1="198" x2="262" y2="130" class="ln s-red" style="stroke-width:2" marker-end="url(#b72-fl)"/>
+  <line x1="410" y1="198" x2="500" y2="130" class="ln s-apl" style="stroke-width:2" marker-end="url(#b72-fl)"/>
+  <text x="120" y="176" class="t t-s k-red">mira hacia atrás</text>
+  <text x="452" y="194" class="t t-s k-apl">mira hacia adelante</text>
+
+  <rect x="578" y="140" width="314" height="186" rx="10" class="d-sis"/>
+  <text x="590" y="158" class="t t-s t-b">FAC-0204821 · 8 de enero</text>
+  <g class="t t-s">
+    <text x="590" y="178">Hogar 500 + Voz, 8 ene – 7 feb</text><text x="878" y="178" text-anchor="end" class="t-mono">52,00</text>
+    <text x="590" y="195">Promoción web −25 % (mes 2 de 3)</text><text x="878" y="195" text-anchor="end" class="t-mono">−13,00</text>
+    <text x="590" y="212">22 min a celulares × 0,05</text><text x="878" y="212" text-anchor="end" class="t-mono">1,10</text>
+    <text x="590" y="229">15 min larga distancia × 0,03</text><text x="878" y="229" text-anchor="end" class="t-mono">0,45</text>
+    <line x1="590" y1="237" x2="878" y2="237" class="ln"/>
+  </g>
+  <text x="590" y="260" class="t t-b">Total</text><text x="878" y="260" text-anchor="end" class="t t-b t-mono">US$40,55</text>
+  <text x="590" y="282" class="t t-s t-m">incluye impuesto de ejemplo (15 %)</text><text x="878" y="282" text-anchor="end" class="t t-s t-mono t-m">5,29</text>
+  <text x="590" y="314" class="t t-s t-m">vence el 23 de enero · llamadas del 8 dic al 7 ene</text>
+</svg></div><figcaption><b>Una factura, dos relojes.</b> Arriba, los cortes del ciclo 8. La factura del 8 de enero mira hacia adelante para los cargos fijos (del 8 de enero al 7 de febrero) y hacia atrás para las llamadas (del 8 de diciembre al 7 de enero). A la derecha, el resultado, la factura FAC-0204821: el plan con la promoción (US$39), 22 minutos a celulares (US$1,10) y 15 de larga distancia nacional (US$0,45): US$40,55, con el impuesto de ejemplo incluido (US$5,29).</figcaption></figure><div class="prose"><p>Cobrar por adelantado tiene una consecuencia: cuando algo cambia a mitad del período, parte de lo cobrado no corresponde y hay que ajustarlo. Ese ajuste es el prorrateo.</p></div></section>
+<section><h2>Prorrateo en altas, cambios de plan y bajas</h2><div class="prose"><p>El <b>prorrateo</b> (<i>proration</i>) cobra cada cosa solo por los días que el cliente la tuvo. La cuenta es siempre la misma:</p><blockquote><p>importe = precio mensual × días con el servicio ÷ días del período</p></blockquote><p>Lo que cambia de un operador a otro son tres reglas, que viven en el catálogo (capítulo 4) y no en el código:</p><ul><li><b>¿Días reales o mes comercial?</b> Fibra Ejemplo divide por los días reales del período (28, 29, 30 o 31). Otros dividen siempre por 30, el <b>mes comercial</b> (<i>30-day month</i>): más fácil de explicar, pero en un período de 31 días cobra un día de más.</li><li><b>¿El día del cambio cuenta con el plan viejo o con el nuevo?</b> En Fibra Ejemplo, el día del cambio ya se cobra con el plan nuevo.</li><li><b>¿Se prorratea siempre?</b> Muchos operadores prorratean las subidas en el acto y dejan las bajadas para el ciclo siguiente, para no devolver dinero. El capítulo 43 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/43-cambio-de-plan.html" target="_blank" rel="noopener">Cambio de plan</a>, cuenta esa decisión con una hoja de cálculo para armarlo.</li></ul><h3>El alta: los primeros días de Carmen</h3><p>Carmen se activó el 5 de diciembre y su primer corte fue el 8. Los días 5, 6 y 7 son los últimos del período anterior (del 8 de noviembre al 7 de diciembre, 30 días). La primera factura cobra esos tres días prorrateados y, por adelantado, el mes que empieza:</p><ul><li>«Hogar 500 + Voz», 3 de 30 días: 52 × 3 ÷ 30 = <b>US$5,20</b>.</li><li>«Hogar 500 + Voz» del 8 de diciembre al 7 de enero: <b>US$52,00</b>.</li><li>La promoción web, 25 % de descuento sobre los cargos fijos de las tres primeras facturas: 25 % de 57,20 = <b>−US$14,30</b>.</li><li>La instalación, US$40, y una bonificación de −US$40 por comprar en la web.</li></ul><p>Por eso Carmen ve US$42,90, y no US$39: también le cobran, con descuento, tres días que ya usó (5,20 menos el 25 %: 3,90). Desde enero no habrá días sueltos.</p><h3>El cambio de plan: Elena sube a 500 el día 15</h3><p>Elena, del ciclo 1, tiene «Hogar 200» (<code>PLAN-200</code>, US$30). Su factura del 1 de noviembre ya le cobró por adelantado el período del 1 al 30 de noviembre (30 días). El viernes 15 de noviembre a las 20:30 sube a «Hogar 500» (<code>PLAN-500</code>, US$45): el pedido <code>PC-51455</code> genera la orden <code>OS-80455</code>. En la red, el cambio es un <b>CoA</b> (<i>Change of Authorization</i>, cambio de autorización) que el servicio de órdenes del <b>OSS</b> (<i>Operations Support Systems</i>, los sistemas que operan la red) le manda al <b>BNG</b> (<i>Broadband Network Gateway</i>, puerta de enlace de banda ancha), el equipo que controla la navegación de cada cliente. Esa noche el BNG lo rechazó con un <b>NAK</b> (<i>negative acknowledgement</i>, respuesta negativa) y la orden lo resolvió con un <b>Disconnect</b> (desconexión): la sesión se cerró y volvió en segundos con el plan nuevo, como cuenta el curso <a href="https://aaramirez.github.io/automatizacion-del-bng/07-coa-desde-el-codigo.html" target="_blank" rel="noopener">Automatizar el BNG</a>. Al BSS solo le importa la fecha del cambio.</p><p>Del 15 al 30 de noviembre hay 16 días, contando el del cambio. La factura del 1 de diciembre tiene dos líneas que vienen del cambio y una que es el mes nuevo:</p><div class="tbl"><table><thead><tr><th>Línea</th><th>Cuenta</th><th>Importe</th></tr></thead><tbody><tr><td>Crédito de «Hogar 200», del 15 al 30 de noviembre</td><td>30 × 16 ÷ 30</td><td>−16,00</td></tr><tr><td>Cargo de «Hogar 500», del 15 al 30 de noviembre</td><td>45 × 16 ÷ 30</td><td>24,00</td></tr><tr><td>«Hogar 500», del 1 al 31 de diciembre</td><td>mes completo</td><td>45,00</td></tr><tr><td><b>Total</b> (incluye 6,91 de impuesto)</td><td></td><td><b>53,00</b></td></tr></tbody></table></div><p>Elena esperaba US$45 y le llegan US$53. La diferencia es justa, pero solo se entiende si la factura muestra las dos líneas del ajuste con sus fechas; una sola que diga «ajuste: 8,00» es una llamada segura.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 320" style="min-width:720px" role="img" aria-label="Prorrateo del cambio de plan de Elena. El período del ciclo 1, del 1 al 30 de noviembre, tiene 30 días y la factura del 1 de noviembre ya lo cobró por adelantado con el plan de 200. Del 1 al 14 son días del plan de 200; desde el viernes 15 a las 20:30, cuando entra el cambio, los 16 días restantes son del plan de 500. La factura del 1 de diciembre devuelve 16 días del plan de 200 (menos 16,00), cobra 16 días del plan de 500 (24,00), un ajuste de 8,00, y cobra diciembre completo por adelantado (45,00). Total 53,00 dólares, con 6,91 de impuesto incluido.">
+  <text x="100" y="22" class="t t-b">Período del ciclo 1: 30 días, ya cobrado con Hogar 200</text>
+  <text x="100" y="44" class="t t-s t-m">1 nov</text><text x="720" y="44" text-anchor="end" class="t t-s t-m">30 nov</text>
+  <rect x="100" y="52" width="289" height="34" rx="4" class="caja"/>
+  <text x="244" y="74" text-anchor="middle" class="t t-s t-m">Hogar 200 · 14 días</text>
+  <rect x="389" y="52" width="331" height="34" rx="4" class="c-red"/>
+  <text x="554" y="74" text-anchor="middle" class="t t-s t-b k-red">Hogar 500 · 16 días (15 al 30 nov)</text>
+  <line x1="389" y1="46" x2="389" y2="98" class="ln s-apl" style="stroke-width:2.4"/>
+  <text x="395" y="114" class="t t-s k-apl">viernes 15, 20:30: entra el plan nuevo (OS-80455)</text>
+  <text x="20" y="74" class="t t-xs t-b t-m">LA RED</text>
+
+  <text x="20" y="150" class="t t-xs t-b t-m">LA FACTURA</text>
+  <text x="100" y="150" class="t t-b">Factura del 1 de diciembre</text>
+  <text x="880" y="150" text-anchor="end" class="t t-s t-b t-m">IMPORTE</text>
+
+  <rect x="389" y="162" width="331" height="30" rx="4" class="c-fis"/>
+  <text x="397" y="182" class="t t-s">Crédito de Hogar 200 · 30 × 16 ÷ 30</text>
+  <text x="880" y="182" text-anchor="end" class="t t-mono k-fis">−16,00</text>
+
+  <rect x="389" y="202" width="331" height="30" rx="4" class="c-red"/>
+  <text x="397" y="222" class="t t-s">Cargo de Hogar 500 · 45 × 16 ÷ 30</text>
+  <text x="880" y="222" text-anchor="end" class="t t-mono k-red">+24,00</text>
+
+  <rect x="100" y="242" width="620" height="30" rx="4" class="c-red" style="stroke-dasharray:5 3"/>
+  <text x="112" y="262" class="t t-s">Hogar 500, del 1 al 31 dic · mes completo, por adelantado</text>
+  <text x="880" y="262" text-anchor="end" class="t t-mono k-red">45,00</text>
+
+  <text x="100" y="304" class="t t-s t-m">ajuste del cambio: 8,00 · impuesto incluido: 6,91</text>
+  <line x1="560" y1="284" x2="880" y2="284" class="ln"/>
+  <text x="760" y="304" text-anchor="end" class="t t-s">total</text>
+  <text x="880" y="304" text-anchor="end" class="t t-b t-mono">US$53,00</text>
+</svg></div><figcaption><b>El prorrateo del cambio de plan de Elena.</b> Arriba, noviembre como una barra de 30 días. Del 1 al 14, en gris claro, el plan de 200; desde el 15, el plan de 500, con una marca en el viernes 15 a las 20:30, cuando entró el cambio. Debajo, cómo lo cobra la factura del 1 de diciembre: el crédito de 16 días del plan viejo (−16,00), el cargo de 16 días del plan nuevo (+24,00) y, debajo, diciembre completo por adelantado (45,00). La suma de las tres es el total: 53,00, con el impuesto incluido.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Prorrateo</h3></div><p class="hint">Elena sube de plan el día 15 de su ciclo. Mueve el día del cambio, elige el plan de origen y el de destino, el largo del período, si se divide por los días reales o por un mes comercial de 30 días, y si se cobra por adelantado o por mes vencido. Mira cada línea de su próxima factura, el total con el impuesto desglosado y cuánto cambia frente a no prorratear.</p><style>
+[id="07-lab-1"] .b7a-svg{min-width:460px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="07-lab-1"] .b7a-svg .tx{fill:var(--muted);font-size:12px}
+[id="07-lab-1"] .b7a-svg .tb{fill:var(--ink);font-size:12px;font-weight:700}
+[id="07-lab-1"] .b7a-svg .viejo{fill:var(--grid);stroke:var(--line)}
+[id="07-lab-1"] .b7a-svg .nuevo{fill:var(--accent-soft);stroke:var(--accent)}
+[id="07-lab-1"] .b7a-svg .marca{stroke:var(--warm);stroke-width:2.5}
+[id="07-lab-1"] .b7a-svg .mt{fill:var(--warm);font-size:12px;font-weight:600}
+[id="07-lab-1"] .b7a-tabla{width:100%;border-collapse:collapse;font:500 .86rem var(--f-display);font-variant-numeric:tabular-nums}
+[id="07-lab-1"] .b7a-tabla td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+[id="07-lab-1"] .b7a-tabla td:last-child{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+[id="07-lab-1"] .b7a-tabla .cuenta{display:block;color:var(--muted);font-size:.78rem;font-family:var(--f-mono)}
+[id="07-lab-1"] .b7a-tabla tr.neg td:last-child{color:var(--warm)}
+[id="07-lab-1"] .b7a-tabla tr.tot td{font-weight:700;border-bottom:0}
+[id="07-lab-1"] .b7a-sel{font:500 .9rem var(--f-display);padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+</style>
+<div class="opciones">
+  <label>Plan de origen<select id="b7a-de" class="b7a-sel"><option value="0" selected>Hogar 200 · US$30</option><option value="1">Hogar 500 · US$45</option><option value="2">Hogar 1000 · US$65</option></select></label>
+  <label>Plan de destino<select id="b7a-a" class="b7a-sel"><option value="0">Hogar 200 · US$30</option><option value="1" selected>Hogar 500 · US$45</option><option value="2">Hogar 1000 · US$65</option></select></label>
+  <label>Divide por<select id="b7a-met" class="b7a-sel"><option value="real" selected>los días reales del período</option><option value="com">un mes comercial de 30 días</option></select></label>
+  <label>Los cargos fijos se cobran<select id="b7a-cob" class="b7a-sel"><option value="adel" selected>por adelantado</option><option value="venc">por mes vencido</option></select></label>
+  <label>Si es una bajada de plan<select id="b7a-baj" class="b7a-sel"><option value="acto" selected>se prorratea en el acto</option><option value="sig">espera al ciclo siguiente</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Día del cambio <output id="b7a-dv">15</output><input type="range" id="b7a-d" min="0" max="29" step="1" value="14" aria-label="Día del período en que cambia el plan"></label>
+  <label class="ctl">Días del período <output id="b7a-lv">30</output><input type="range" id="b7a-l" min="28" max="31" step="1" value="30" aria-label="Cantidad de días del período de facturación"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="b7a-svg" class="b7a-svg" viewBox="0 0 640 110" role="img" aria-label="El período del ciclo 1, con los días de cada plan y el día del cambio"></svg></div>
+<div class="tbl"><table class="b7a-tabla" id="b7a-tab" aria-label="Líneas de la próxima factura"></table></div>
+<div class="readout texto" id="b7a-out" aria-live="polite"></div>
+<p class="hint">El ciclo de Elena corta el día 1. El día del cambio ya se cobra con el plan nuevo. Precios de ejemplo con el impuesto de ejemplo del 15 % incluido: la factura lo desglosa como total − total ÷ 1,15.</p></div><div class="prose"><h3>La baja: la última factura</h3><p>Al final del curso Carmen se da de baja, ya en Los Pinos y con la permanencia cumplida. Supón que la baja queda efectiva el día 20 de un período de 30 días que empezó el 8. Su <b>factura final</b> (<i>final bill</i>) devuelve los 18 días pagados que no usará (52 × 18 ÷ 30 = −US$31,20) y cobra la voz pendiente, digamos US$1,00: −US$30,20, un <b>saldo a favor</b> (<i>credit balance</i>) que el operador le devuelve.</p><p>Dos cargos pueden darle vuelta al signo. Si Carmen no devuelve la ONT, que recibió en <b>comodato</b> (<i>loan for use</i>, préstamo de un bien que sigue siendo del operador), se le cobran US$60. Y si se hubiera ido antes de cumplir los 12 meses de <b>permanencia</b> (<i>minimum term</i>), pagaría la parte proporcional de la instalación que le regalaron: US$40 × meses que faltan ÷ 12. En el mes 9, serían US$10. Por eso la primera factura muestra la instalación como cargo y bonificación: el día de la baja, ese valor tiene que estar a la vista.</p></div></section>
+<section><h2>Impuestos y factura electrónica, en términos generales</h2><div class="prose"><p><b>Los impuestos.</b> Los precios de Fibra Ejemplo se anuncian con el impuesto incluido, como exige la ley en muchos países de la región: «Hogar 500 + Voz» cuesta US$52 y eso paga el cliente. En este curso se usa un <b>impuesto de ejemplo del 15 %</b>. La factura igual tiene que <b>desglosarlo</b>, decir cuánto del total es impuesto, y la cuenta va al revés de la que se aprende en la escuela: no se suma el 15 % al precio, se separa del total. El valor sin impuesto es total ÷ 1,15, y el impuesto, total − total ÷ 1,15. En la primera factura de Carmen: 42,90 ÷ 1,15 = 37,30 sin impuesto y 5,60 de impuesto. Sacar el 15 % del total (6,44) es un error clásico: supone que el precio no lo incluía.</p><p>En la vida real puede haber un impuesto al valor agregado, tasas propias de las telecomunicaciones, contribuciones a fondos de servicio universal y tasas municipales, que dependen de la dirección del servicio, del tipo de cliente y del producto, y que cambian por país. Por eso la facturación le pregunta a un <b>motor de impuestos</b> (<i>tax engine</i>), un servicio que conoce las reglas vigentes y devuelve, línea por línea, qué impuestos aplican.</p><p><b>El redondeo.</b> ¿El impuesto se desglosa línea por línea o sobre el total? Los dos caminos pueden diferir en un centavo, y un centavo en veinticinco mil facturas son US$250 por ciclo. La regla se elige una vez y se aplica igual en todas.</p><p><b>La factura electrónica.</b> En muchos países de la región la factura es un archivo estructurado, normalmente <b>XML</b> (<i>Extensible Markup Language</i>, lenguaje de marcado extensible), que el operador firma digitalmente y envía a la autoridad tributaria, directamente o por medio de un proveedor autorizado. La autoridad lo valida (que el emisor exista, que la numeración sea correcta, que los impuestos cuadren) y le asigna un código único. Recién entonces vale como documento fiscal y llega al cliente, con su versión legible en <b>PDF</b> (<i>Portable Document Format</i>, formato de documento portátil). Cada país le pone su nombre: en México es el <b>CFDI</b> (<i>Comprobante Fiscal Digital por Internet</i>), que timbra un proveedor autorizado; en Chile, el <b>DTE</b> (<i>Documento Tributario Electrónico</i>) del Servicio de Impuestos Internos; en Colombia, la factura electrónica de venta con su <b>CUFE</b> (<i>Código Único de Factura Electrónica</i>) ante la DIAN (Dirección de Impuestos y Aduanas Nacionales), su autoridad tributaria.</p><p>Para el ciclo, eso tiene dos consecuencias: la autoridad puede rechazar algunas facturas (una dirección sin código de municipio), que no salen hasta corregirse; y <b>una factura validada ya no se puede editar</b>. Si tiene un error, se emite otro documento que la corrige.</p></div></section>
+<section><h2>Ajustes, notas de crédito y disputas</h2><div class="prose"><p>Hay tres herramientas para corregir, de la más liviana a la más formal.</p><p><b>El ajuste</b> (<i>adjustment</i>) es un cargo o un crédito que se agrega a la cuenta y aparece en la factura siguiente. Sirve para lo que todavía no se facturó o para compensaciones: tres días de servicio caído que el área técnica confirmó con un ticket del <b>NMS</b> (<i>Network Management System</i>, sistema de gestión de la red), un cargo de reconexión que no correspondía, una cortesía que atención ofreció para retener a un cliente. Cada ajuste lleva un motivo de una lista cerrada, quién lo autorizó y un límite por rol; sin esas reglas, se vuelve una de las fugas del capítulo 11.</p><p><b>La nota de crédito</b> (<i>credit note</i>) es el documento fiscal que corrige una factura ya emitida. Hace referencia a la factura original, dice qué parte se anula y por qué, y pasa por la misma validación electrónica que la factura. Si el error fue cobrar de menos, el camino inverso es una <b>nota de débito</b> (<i>debit note</i>). La <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación) de facturas de TM Forum, la asociación de la industria, la <b>TMF678</b> (<i>Customer Bill Management</i>, gestión de facturas del cliente), trata la nota de crédito como una categoría más de factura, junto a la normal, el duplicado y la factura final.</p><p><b>La disputa</b> (<i>dispute</i>) es el reclamo formal del cliente sobre un monto. Lo importante no es solo resolverla, sino lo que pasa mientras tanto: el monto en disputa queda <b>retenido</b> (<i>on hold</i>) y la cobranza no puede suspender al cliente por esa parte. El resto de la factura sigue su curso normal. Si la disputa se resuelve a favor del cliente, sale una nota de crédito; si no, el monto vuelve a estar exigible, con una explicación.</p></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:760px" role="img" aria-label="Flujo de una disputa. El cliente llama porque le cobraron dos veces las mismas llamadas; atención abre una disputa por 1,80 dólares con el motivo uso duplicado; facturación retiene ese monto y avisa a la cobranza, que no lo cuenta para suspender; facturación compara con la mediación y confirma el duplicado; emite una nota de crédito por 1,80 dólares, impuesto incluido, que cita la factura original; la autoridad tributaria la valida con un código único; el cliente recibe la nota de crédito y su saldo nuevo.">
+  <defs>
+    <marker id="b74-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="b74-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <g>
+    <rect x="30" y="14" width="130" height="50" rx="10" class="d-casa"/><text x="95" y="36" text-anchor="middle" class="t t-b">Cliente</text><text x="95" y="54" text-anchor="middle" class="t t-s">ciclo 15</text>
+    <rect x="200" y="14" width="130" height="50" rx="10" class="d-sis"/><text x="265" y="36" text-anchor="middle" class="t t-b">Atención</text><text x="265" y="54" text-anchor="middle" class="t t-s">con el CRM</text>
+    <rect x="385" y="14" width="130" height="50" rx="10" class="d-sis"/><text x="450" y="36" text-anchor="middle" class="t t-b">Facturación</text><text x="450" y="54" text-anchor="middle" class="t t-s">la factura y el saldo</text>
+    <rect x="565" y="14" width="130" height="50" rx="10" class="d-sis"/><text x="630" y="36" text-anchor="middle" class="t t-b">Cobranza</text><text x="630" y="54" text-anchor="middle" class="t t-s">avisos y suspensión</text>
+    <rect x="725" y="14" width="130" height="50" rx="10" class="caja"/><text x="790" y="36" text-anchor="middle" class="t t-b">Autoridad</text><text x="790" y="54" text-anchor="middle" class="t t-s t-m">tributaria</text>
+  </g>
+  <g class="vida"><line x1="95" y1="64" x2="95" y2="470"/><line x1="265" y1="64" x2="265" y2="470"/><line x1="450" y1="64" x2="450" y2="470"/><line x1="630" y1="64" x2="630" y2="470"/><line x1="790" y1="64" x2="790" y2="470"/></g>
+
+  
+  <line x1="95" y1="110" x2="263.1" y2="110" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b74-fl)"/>
+  <text x="102.6" y="102" class="t t-s">① «me cobraron dos veces»</text>
+  <line x1="265" y1="160" x2="448.1" y2="160" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b74-fl)"/>
+  <text x="272.4" y="152" class="t t-s">② abre disputa: US$1,80</text>
+  <text x="272.4" y="176" class="t t-s t-m">motivo: uso duplicado</text>
+
+  
+  <line x1="450" y1="214" x2="628.2" y2="214" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b74-fl)"/>
+  <text x="457.2" y="206" class="t t-s">③ US$1,80 retenido (onHold)</text>
+  <text x="457.2" y="230" class="t t-s t-m">no cuenta para suspender</text>
+
+  
+  <rect x="456" y="252" width="166" height="46" rx="6" class="caja"/>
+  <text x="464.4" y="271" class="t t-s">④ compara con la mediación</text>
+  <text x="464.4" y="288" class="t t-s t-m">duplicado confirmado</text>
+
+  
+  <line x1="450" y1="340" x2="788.2" y2="340" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b74-fr)"/>
+  <text x="457.2" y="332" class="t t-s">⑤ nota de crédito por 1,80 que cita la original</text>
+  <line x1="790" y1="384" x2="451.8" y2="384" class="ln s-red" style="stroke-width:2" marker-end="url(#b74-fr)"/>
+  <text x="782.9" y="376" text-anchor="end" class="t t-s">⑥ validada, con su código único</text>
+  <line x1="450" y1="432" x2="96.9" y2="432" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b74-fl)"/>
+  <text x="442.6" y="424" text-anchor="end" class="t t-s">⑦ nota de crédito y saldo nuevo, en la app y por correo</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M 870 92 v 92" class="ln s-apl" style="stroke-width:3"/><text x="878.2" y="130" class="k-apl">RECLAMO</text><text x="878.2" y="144" class="t-m">minutos</text>
+    <path d="M 870 198 v 38" class="ln s-apl" style="stroke-width:3"/><text x="878.2" y="214" class="k-apl">RETENCIÓN</text><text x="878.2" y="228" class="t-m">en el acto</text>
+    <path d="M 870 250 v 50" class="ln s-tra" style="stroke-width:3"/><text x="878.2" y="270" class="k-tra">REVISIÓN</text><text x="878.2" y="284" class="t-m">1 a 2 días</text>
+    <path d="M 870 320 v 124" class="ln s-red" style="stroke-width:3"/><text x="878.2" y="378" class="k-red">CORRECCIÓN</text><text x="878.2" y="392" class="t-m">horas</text>
+  </g>
+  <text x="450" y="492" text-anchor="middle" class="t t-s t-m">El resto de la factura sigue su curso: el cliente lo paga en su fecha y la cobranza solo ignora el monto en disputa.</text>
+</svg></div><figcaption><b>Una disputa, de la llamada a la nota de crédito.</b> Cinco participantes: el cliente, atención (con el <b>CRM</b>, <i>Customer Relationship Management</i>, el sistema de gestión de clientes), la facturación, la cobranza y la autoridad tributaria; el tiempo corre hacia abajo. En el reclamo (① y ②) el cliente dice que le cobraron dos veces las mismas llamadas y la agente abre una disputa con el monto y el motivo. En la retención (③) la facturación retiene ese monto y la cobranza deja de contarlo. En la revisión (④) se confirma el duplicado con la mediación. En la corrección (⑤ a ⑦) sale una nota de crédito que cita la factura original, la autoridad la valida y el cliente recibe su saldo nuevo. A la derecha, cuánto tarda cada fase.</figcaption></figure><div class="prose"><p>En el ejemplo de la figura, un archivo de la central de voz se cargó dos veces. Si al revisar se descubre que afectó a otros 2.000 clientes, ya no es una disputa: es un incidente, y conviene emitir las notas de crédito a todos antes de que llamen.</p></div></section>
+<section><h2>Correr un ciclo: volúmenes, pruebas y la factura de muestra antes de emitir</h2><div class="prose"><p>Correr un ciclo, lo que en la jerga se llama el <b>bill run</b> (corrida de facturación), es un proceso de una noche con pasos fijos. En Fibra Ejemplo, el ciclo 8 de diciembre se ve así:</p><ol class="steps"><li><span><b>Cierre</b> (00:00 del día 8). Se congela el ciclo: lo que llegue después queda para el ciclo siguiente.</span></li><li><span><b>Espera del uso</b> (hasta las 02:00). Llegan los últimos archivos de la mediación; uno que llega tarde se cobra un mes después.</span></li><li><span><b>Cálculo</b> (02:00 a 04:00). Para cada cuenta, el sistema lee precios del catálogo, productos y dirección del CRM y uso valorado de la tarificación; aplica prorrateos, promociones y ajustes, y pide los impuestos.</span></li><li><span><b>Controles automáticos</b> (04:00). Reglas sobre todo el lote: totales frente al ciclo anterior, facturas en cero o negativas, saltos grandes, promociones vencidas.</span></li><li><span><b>Factura de muestra</b> (04:30 a 06:00). El equipo revisa a mano una factura de cada plan, de cada promoción activa, de cada tipo de cambio del mes y las que los controles marcaron, tal como las verá el cliente.</span></li><li><span><b>Aprobación</b>. Si la muestra está bien, el responsable aprueba; si no, se detiene, se corrige y se recalcula lo afectado.</span></li><li><span><b>Emisión fiscal y envío</b> (06:00 a 07:00). Cada factura se firma, se valida ante la autoridad y se envía por correo o por la app.</span></li><li><span><b>Contabilidad</b>. El total del ciclo pasa a <b>cuentas por cobrar</b> (<i>accounts receivable</i>) en el sistema contable, el <b>ERP</b> (<i>Enterprise Resource Planning</i>, planificación de recursos empresariales), que el curso <a href="https://aaramirez.github.io/sistemas-erp/temario.html" target="_blank" rel="noopener">Sistemas ERP</a> explica a fondo.</span></li></ol></div><figure class="fig fig-flujo" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 590" style="min-width:760px" role="img" aria-label="Flujo de una noche de ciclo de facturación con seis participantes: mediación, catálogo y CRM, facturación, equipo de revisión, autoridad tributaria y ERP. A las 00:00 la facturación congela el ciclo y hasta las 02:00 recibe los últimos registros de uso valorados. De 02:00 a 04:00 pide precios, productos y direcciones y arma unas 25.000 facturas en estado nueva. De 04:00 a 06:00 corre los controles, deja las facturas retenidas y entrega la muestra al equipo de revisión, que aprueba. De 06:00 a 07:00 cada factura firmada pasa por la autoridad tributaria, queda validada y se envía. Al final, el total del ciclo pasa al ERP como cuentas por cobrar.">
+  <defs>
+    <marker id="b75-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="b75-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <g>
+    <rect x="10" y="14" width="120" height="50" rx="10" class="d-sis"/><text x="70" y="36" text-anchor="middle" class="t t-b">Mediación</text><text x="70" y="54" text-anchor="middle" class="t t-s">uso valorado</text>
+    <rect x="145" y="14" width="120" height="50" rx="10" class="d-sis"/><text x="205" y="36" text-anchor="middle" class="t t-b">Catálogo</text><text x="205" y="54" text-anchor="middle" class="t t-s">y CRM</text>
+    <rect x="315" y="14" width="120" height="50" rx="10" class="d-sis" style="stroke-width:2.4"/><text x="375" y="36" text-anchor="middle" class="t t-b">Facturación</text><text x="375" y="54" text-anchor="middle" class="t t-s">el ciclo 8</text>
+    <rect x="480" y="14" width="120" height="50" rx="10" class="caja"/><text x="540" y="36" text-anchor="middle" class="t t-b">Revisión</text><text x="540" y="54" text-anchor="middle" class="t t-s t-m">personas</text>
+    <rect x="630" y="14" width="120" height="50" rx="10" class="caja"/><text x="690" y="36" text-anchor="middle" class="t t-b">Autoridad</text><text x="690" y="54" text-anchor="middle" class="t t-s t-m">tributaria</text>
+    <rect x="755" y="14" width="120" height="50" rx="10" class="caja"/><text x="815" y="36" text-anchor="middle" class="t t-b">ERP</text><text x="815" y="54" text-anchor="middle" class="t t-s t-m">contabilidad</text>
+  </g>
+  <g class="vida"><line x1="70" y1="64" x2="70" y2="560"/><line x1="205" y1="64" x2="205" y2="560"/><line x1="375" y1="64" x2="375" y2="560"/><line x1="540" y1="64" x2="540" y2="560"/><line x1="690" y1="64" x2="690" y2="560"/><line x1="815" y1="64" x2="815" y2="560"/></g>
+
+  
+  <rect x="375.7" y="88" width="160" height="28" rx="6" class="caja"/>
+  <text x="389.7" y="107" class="t t-s">① congela el ciclo (00:00)</text>
+  <line x1="70" y1="150" x2="373.2" y2="150" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b75-fl)"/>
+  <text x="77" y="142" class="t t-s">② últimos registros de uso, hasta las 23:59 del día 7</text>
+
+  
+  <line x1="375" y1="200" x2="206.8" y2="200" class="ln s-apl" style="stroke-width:2" marker-end="url(#b75-fl)"/>
+  <text x="367.6" y="192" text-anchor="end" class="t t-s">③ precios y productos</text>
+  <line x1="205" y1="222" x2="373.2" y2="222" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#b75-fl)"/>
+  <text x="212.4" y="238" class="t t-s t-m">vigentes y direcciones</text>
+  <rect x="375.4" y="252" width="166" height="44" rx="6" class="caja"/>
+  <text x="389.7" y="270" class="t t-s">④ arma ~25.000 facturas</text>
+  <text x="389.7" y="287" class="t t-s t-mono t-m">estado: new</text>
+
+  
+  <line x1="375" y1="330" x2="538.2" y2="330" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b75-fl)"/>
+  <text x="382.3" y="322" class="t t-s">⑤ controles y muestra</text>
+  <text x="382.3" y="346" class="t t-s t-mono t-m">estado: onHold</text>
+  <line x1="540" y1="374" x2="376.8" y2="374" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#b75-fl)"/>
+  <text x="532.7" y="366" text-anchor="end" class="t t-s">⑥ aprobada</text>
+
+  
+  <line x1="375" y1="420" x2="688.2" y2="420" class="ln s-red" style="stroke-width:2.2" marker-end="url(#b75-fr)"/>
+  <text x="382.3" y="412" class="t t-s">⑦ cada factura, firmada (XML)</text>
+  <line x1="690" y1="450" x2="376.8" y2="450" class="ln s-red" style="stroke-width:2" marker-end="url(#b75-fr)"/>
+  <text x="682.9" y="442" text-anchor="end" class="t t-s">⑧ validada, con código único</text>
+  <text x="382.3" y="468" class="t t-s t-mono t-m">validated → sent (correo, app)</text>
+
+  
+  <line x1="375" y1="520" x2="813.3" y2="520" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#b75-fr)"/>
+  <text x="382.3" y="512" class="t t-s">⑨ total del ciclo a cuentas por cobrar</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M 858 84 v 76" class="ln s-apl" style="stroke-width:3"/><text x="865" y="116" class="k-apl">CIERRE</text><text x="865" y="130" class="t-m">00:00 a 02:00</text>
+    <path d="M 858 184 v 116" class="ln s-apl" style="stroke-width:3"/><text x="865" y="238" class="k-apl">CÁLCULO</text><text x="865" y="252" class="t-m">02:00 a 04:00</text>
+    <path d="M 858 314 v 70" class="ln s-tra" style="stroke-width:3"/><text x="865" y="346" class="k-tra">REVISIÓN</text><text x="865" y="360" class="t-m">04:00 a 06:00</text>
+    <path d="M 858 404 v 72" class="ln s-red" style="stroke-width:3"/><text x="865" y="436" class="k-red">EMISIÓN</text><text x="865" y="450" class="t-m">06:00 a 07:00</text>
+    <path d="M 858 500 v 30" class="ln s-tra" style="stroke-width:3"/><text x="865" y="512" class="k-tra">CONTABLE</text><text x="865" y="526" class="t-m">al cerrar</text>
+  </g>
+  <text x="466.7" y="582" text-anchor="middle" class="t t-s t-m">Si la revisión no aprueba, el ciclo se detiene en onHold: se corrige la regla y se recalculan solo las facturas afectadas.</text>
+</svg></div><figcaption><b>Una noche de ciclo, mensaje por mensaje.</b> Seis participantes: la mediación, el catálogo y el CRM, la facturación, el equipo de revisión, la autoridad tributaria y el ERP; el tiempo corre hacia abajo. Las facturas pasan por los estados «nueva» (④), «retenida» mientras se revisa la muestra (⑤ y ⑥), «validada» ante la autoridad (⑦ y ⑧) y «enviada»; al final, el total pasa al ERP (⑨). A la derecha, la hora aproximada de cada fase.</figcaption></figure><div class="prose"><p>Los nombres de los estados no son inventados. La API TMF678 define para cada factura los estados <code>new</code> (nueva), <code>onHold</code> (retenida), <code>validated</code> (validada), <code>sent</code> (enviada), <code>partiallyPaid</code> (pagada en parte) y <code>settled</code> (saldada), y distingue una factura de ciclo (<code>onCycle</code>) de una fuera de ciclo (<code>offCycle</code>), como la factura final de una baja.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee la factura según TM Forum</h3></div><p>Vas a descargar la especificación pública de la API TMF678 desde el repositorio de TM Forum en GitHub y listar los campos de una factura y sus estados. Solo lee un archivo de texto; no se conecta a ningún sistema.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>$u = 'https://raw.githubusercontent.com/tmforum-apis/TMF678_CustomerBill/main/TMF678-CustomerBill-v4.0.0.swagger.json'</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Invoke-RestMethod $u).definitions.CustomerBill.properties.PSObject.Properties.Name</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Invoke-RestMethod $u).definitions.stateValue.enum</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(Invoke-RestMethod $u).definitions.CustomerBill.properties.runType.description</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -s https://raw.githubusercontent.com/tmforum-apis/TMF678_CustomerBill/main/TMF678-CustomerBill-v4.0.0.swagger.json -o tmf678.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf678.json')); print('\n'.join(d['definitions']['CustomerBill']['properties']))"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf678.json')); print(d['definitions']['stateValue']['enum'])"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -c "import json; d=json.load(open('tmf678.json')); print(d['definitions']['CustomerBill']['properties']['runType']['description'])"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la lista de campos, busca los que corresponden a la factura de Carmen: el número (<code>billNo</code>), la fecha (<code>billDate</code>), el período que cubre (<code>billingPeriod</code>), el vencimiento (<code>paymentDueDate</code>), el total con y sin impuestos (<code>taxIncludedAmount</code>, <code>taxExcludedAmount</code>) y lo que falta pagar (<code>remainingAmount</code>).</span></li><li><span>Mira la lista de estados y ordénala como la vive la factura de Carmen, del cálculo al pago.</span></li><li><span>Lee la descripción de <code>runType</code>. Si usaste macOS o Linux, borra <code>tmf678.json</code> al terminar.</span></li></ol><p><b>Qué observar:</b> la factura no guarda las líneas dentro de sí: cada cargo es un <code>AppliedCustomerBillingRate</code> aparte, con su propio <code>periodCoverage</code> (el período que cubre), y así se puede mostrar que el plan va por adelantado y la voz por mes vencido. Hay un estado <code>onHold</code> antes de <code>validated</code>: la API deja lugar para la revisión de la muestra. Y <code>runType</code> separa la factura de ciclo de la que sale por otro motivo, como una baja.</p></div><div class="prose"><h3>Por qué la muestra es obligatoria</h3><p>Un error en una regla se repite en todas las facturas a las que aplica, y corregir después de emitir cuesta mucho más que revisar antes: notas de crédito, llamadas, reenvíos y, si se cobró de menos, decidir si la diferencia se cobra o se pierde.</p><p>Los controles y la muestra se complementan. Un error frecuente aparece en casi cualquier muestra al azar; uno raro (cincuenta facturas de veinticinco mil) casi nunca, y para eso están las reglas sobre todo el lote. Pruébalo con un ciclo lleno de trampas.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Corre el ciclo</h3></div><p class="hint">El ciclo 8 trae errores escondidos. Elige qué controles automáticos corren y de qué tamaño es la muestra que revisa el equipo, y corre el ciclo. Mira qué errores aparecen en la muestra y cuáles se escapan. Después decide si emites o detienes el ciclo, y mira cuántas facturas salieron mal, cuántas llamadas se esperan y cuánto cuesta corregir frente a cuánto cuesta esperar un día.</p><style>
+[id="07-lab-2"] .b7b-ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px}
+[id="07-lab-2"] .b7b-ctl button{text-align:left;font:500 .84rem var(--f-display);padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="07-lab-2"] .b7b-ctl button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+[id="07-lab-2"] .b7b-ctl button::before{content:"☐ ";color:var(--muted)}
+[id="07-lab-2"] .b7b-ctl button[aria-pressed="true"]::before{content:"☑ ";color:var(--accent)}
+[id="07-lab-2"] .b7b-tit{font:700 .8rem var(--f-display);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin:4px 0 0}
+[id="07-lab-2"] .b7b-tabla{width:100%;border-collapse:collapse;font:500 .84rem var(--f-display);font-variant-numeric:tabular-nums}
+[id="07-lab-2"] .b7b-tabla th{text-align:left;font-weight:700;color:var(--muted);padding:5px 6px;border-bottom:1px solid var(--line)}
+[id="07-lab-2"] .b7b-tabla td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+[id="07-lab-2"] .b7b-tabla td.n{text-align:right;font-family:var(--f-mono)}
+[id="07-lab-2"] .b7b-chip{display:inline-block;padding:2px 8px;border-radius:10px;font:600 .76rem var(--f-display);white-space:nowrap}
+[id="07-lab-2"] .b7b-ok{background:var(--good-soft);color:var(--good)}
+[id="07-lab-2"] .b7b-no{background:var(--warm-soft);color:var(--warm)}
+[id="07-lab-2"] .b7b-esc{background:var(--grid);color:var(--muted)}
+[id="07-lab-2"] .b7b-btns button{font:600 .88rem var(--f-display);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="07-lab-2"] .b7b-btns button.b7b-prim{background:var(--accent);border-color:var(--accent);color:var(--card)}
+[id="07-lab-2"] .b7b-btns button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<p class="b7b-tit">Controles automáticos sobre todo el lote</p>
+<div class="b7b-ctl" id="b7b-ctl"></div>
+<div class="ctls" style="margin-top:8px">
+  <label class="ctl">Facturas que revisa el equipo a mano <output id="b7b-nv">20</output><input type="range" id="b7b-n" min="0" max="500" step="10" value="20" aria-label="Tamaño de la muestra revisada a mano"></label>
+</div>
+<div class="btns b7b-btns">
+  <button type="button" id="b7b-run" class="b7b-prim">Correr el ciclo 8</button>
+  <button type="button" id="b7b-emit" disabled>Emitir así</button>
+  <button type="button" id="b7b-stop" disabled>Detener y corregir lo encontrado</button>
+</div>
+<div class="tbl"><table class="b7b-tabla" id="b7b-tab" aria-label="Errores escondidos en el ciclo y si se detectaron"></table></div>
+<div class="readout texto" id="b7b-out" aria-live="polite"></div>
+<p class="hint">Unas 25.000 facturas, con un promedio de US$45 cada una, impuesto incluido. Los errores, sus cantidades y los costos (US$4 por factura corregida, entre nota de crédito y atención) son de ejemplo. La muestra se elige al azar: córrela varias veces.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región subió el precio de uno de sus planes y lo cargó en el catálogo con la fecha de inicio equivocada: un mes antes de lo anunciado. El ciclo corrió de noche sin muestra a mano, porque «era un ciclo normal», y miles de clientes recibieron una factura con el precio nuevo un mes antes de tiempo. El centro de llamadas se llenó en dos horas y el operador tuvo que emitir notas de crédito a todos los afectados. Desde entonces, cualquier ciclo que incluya un cambio de precio o de promoción lleva una muestra obligatoria de cada plan tocado, y el cambio en el catálogo lo revisa una segunda persona antes de su fecha de inicio.</p></div></section>
+<section><h2>Una factura que se entiende: diseño y los reclamos más comunes</h2><div class="prose"><p>Una factura tiene dos lectores: el cliente y la autoridad tributaria. Las que generan menos llamadas ponen al cliente primero:</p><ul><li><b>Arriba, la respuesta</b>: el total, la fecha de vencimiento y cómo pagar en un toque (un código <b>QR</b>, <i>Quick Response</i>, que se lee con la cámara del celular, un enlace a la app o el número de cliente como referencia).</li><li><b>Después, por qué cambió</b>: si el total es distinto al del mes anterior, una frase que lo explique. «Este mes pagas más porque incluye 3 días de diciembre» o «tu promoción terminó el 7 de marzo».</li><li><b>Luego, el detalle</b>: cada línea con su período, agrupada en cargos fijos, uso, cargos únicos, descuentos e impuestos.</li><li><b>Al final, lo fiscal</b>: el código de validación, los datos del emisor y lo que la ley exija.</li></ul></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 540" style="min-width:720px" role="img" aria-label="La primera factura de Carmen, FAC-0104821 del 8 de diciembre, anotada. Arriba, el total de 42,90 dólares y el vencimiento el 23 de diciembre. Las líneas, con el impuesto incluido: Hogar 500 + Voz del 5 al 7 de diciembre, 5,20; Hogar 500 + Voz del 8 de diciembre al 7 de enero, 52,00; promoción web menos 14,30; instalación 40,00 y bonificación menos 40,00; llamadas a fijos locales incluidas, 0,00. Abajo, el desglose: valor sin impuesto 37,30 e impuesto de ejemplo incluido 5,60. A la derecha, tres preguntas frecuentes con la línea que las responde: por qué no 39 dólares, si le cobraron la instalación y hasta cuándo dura la promoción.">
+  <rect x="20" y="14" width="470" height="512" rx="12" class="caja"/>
+  <text x="40" y="42" class="t t-b">FIBRA EJEMPLO · Factura FAC-0104821</text>
+  <text x="40" y="60" class="t t-s t-m">Carmen Díaz · cliente 48214 · cuenta CF-48214 · ciclo 8 · 8 dic</text>
+
+  <rect x="36" y="74" width="438" height="62" rx="8" class="d-sis"/>
+  <text x="50" y="100" class="t t-b">Total a pagar</text><text x="460" y="102" text-anchor="end" class="t t-b t-mono" style="font-size:20px">US$42,90</text>
+  <text x="50" y="124" class="t t-s">Vence el 23 de diciembre · débito automático</text>
+
+  <text x="40" y="162" class="t t-xs t-b t-m">DETALLE · PRECIOS CON IMPUESTO INCLUIDO</text>
+  <g class="t t-s">
+    <text x="40" y="190">Hogar 500 + Voz, 5–7 dic (3 de 30 días)</text><text x="474" y="190" text-anchor="end" class="t-mono">5,20</text>
+    <text x="40" y="218">Hogar 500 + Voz, 8 dic – 7 ene</text><text x="474" y="218" text-anchor="end" class="t-mono">52,00</text>
+    <text x="40" y="246">Promoción web −25 % (mes 1 de 3)</text><text x="474" y="246" text-anchor="end" class="t-mono">−14,30</text>
+    <text x="40" y="280">Instalación</text><text x="474" y="280" text-anchor="end" class="t-mono">40,00</text>
+    <text x="40" y="300">Bonificación de instalación (venta web)</text><text x="474" y="300" text-anchor="end" class="t-mono">−40,00</text>
+    <text x="40" y="334">Llamadas 5–7 dic: fijos locales, incluidas</text><text x="474" y="334" text-anchor="end" class="t-mono">0,00</text>
+  </g>
+  <line x1="40" y1="356" x2="474" y2="356" class="ln"/>
+  <g class="t t-s">
+    <text x="40" y="378">Valor sin impuesto (42,90 ÷ 1,15)</text><text x="474" y="378" text-anchor="end" class="t-mono">37,30</text>
+    <text x="40" y="398">Impuesto de ejemplo incluido (15 %)</text><text x="474" y="398" text-anchor="end" class="t-mono">5,60</text>
+  </g>
+  <text x="40" y="424" class="t t-b">Total</text><text x="474" y="424" text-anchor="end" class="t t-b t-mono">42,90</text>
+  <line x1="40" y1="444" x2="474" y2="444" class="ln ln-d"/>
+  <rect x="40" y="458" width="52" height="52" rx="4" class="caja" style="stroke-dasharray:3 3"/><text x="66" y="489" text-anchor="middle" class="t t-xs t-m">QR</text>
+  <text x="104" y="476" class="t t-s t-m">Código de validación fiscal y datos del emisor</text>
+  <text x="104" y="494" class="t t-s t-m">(lo que pida la ley de cada país)</text>
+
+  
+  <rect x="540" y="150" width="350" height="88" rx="10" class="c-fis"/>
+  <text x="554" y="172" class="t t-b">① «¿Por qué no US$39?»</text>
+  <text x="554" y="192" class="t t-s">Por los 3 días del alta, del 5 al 7 de diciembre:</text>
+  <text x="554" y="208" class="t t-s">US$5,20, que con el descuento son US$3,90.</text>
+  <text x="554" y="224" class="t t-s">El impuesto ya va incluido: 5,60 de los 42,90.</text>
+
+  <rect x="540" y="262" width="350" height="88" rx="10" class="c-fis"/>
+  <text x="554" y="284" class="t t-b">② «¿Me cobraron la instalación?»</text>
+  <text x="554" y="304" class="t t-s">No: el cargo y la bonificación se anulan. Queda a</text>
+  <text x="554" y="320" class="t t-s">la vista porque, si se va antes de 12 meses, paga</text>
+  <text x="554" y="336" class="t t-s">la parte proporcional: US$40 × meses que faltan ÷ 12.</text>
+
+  <rect x="540" y="374" width="350" height="72" rx="10" class="c-fis"/>
+  <text x="554" y="396" class="t t-b">③ «¿Hasta cuándo dura la promoción?»</text>
+  <text x="554" y="416" class="t t-s">Mes 1 de 3. La factura del 8 de marzo ya</text>
+  <text x="554" y="432" class="t t-s">sale a precio normal: US$52 más las llamadas.</text>
+  <circle cx="512" cy="186" r="10" class="c-fis"/><text x="512" y="190" text-anchor="middle" class="t t-s t-b k-fis">1</text>
+  <circle cx="512" cy="394" r="10" class="c-fis"/><text x="512" y="398" text-anchor="middle" class="t t-s t-b k-fis">1</text>
+  <circle cx="512" cy="290" r="10" class="c-fis"/><text x="512" y="294" text-anchor="middle" class="t t-s t-b k-fis">2</text>
+  <circle cx="512" cy="242" r="10" class="c-fis"/><text x="512" y="246" text-anchor="middle" class="t t-s t-b k-fis">3</text>
+</svg></div><figcaption><b>La primera factura de Carmen, anotada.</b> A la izquierda, la factura FAC-0104821 del 8 de diciembre como la ve Carmen en la app: arriba el total (US$42,90) y el vencimiento (23 de diciembre); en el medio, cada línea con su período y el impuesto incluido; abajo, el desglose: el valor sin impuesto (37,30), el impuesto de ejemplo (5,60) y el código fiscal. A la derecha, globos naranjas con las tres preguntas que más genera una primera factura; un círculo con el mismo número marca, junto al detalle, la línea que responde cada una.</figcaption></figure><div class="prose"><p>Los reclamos se repiten en casi todos los operadores, y la factura puede adelantarse a ellos:</p><div class="tbl"><table><thead><tr><th>Reclamo</th><th>De dónde sale</th><th>Qué ayuda</th></tr></thead><tbody><tr><td>«La primera factura es más cara de lo que me dijeron»</td><td>Días prorrateados del alta</td><td>Una línea con fechas y una frase arriba que lo diga</td></tr><tr><td>«Este mes subió sin aviso»</td><td>Terminó la promoción</td><td>Avisar en la factura anterior: «tu promoción termina el 7 de marzo»</td></tr><tr><td>«Me cobraron dos planes»</td><td>Prorrateo de un cambio de plan</td><td>Devolución y cargo en líneas separadas, con fechas</td></tr><tr><td>«No hice esas llamadas»</td><td>Uso real a celulares o, a veces, uso duplicado</td><td>El detalle de llamadas en la app, con fecha, hora y número</td></tr><tr><td>«Pagué y me sigue apareciendo la deuda»</td><td>Un pago que no se aplicó a tiempo</td><td>Mostrar los pagos recibidos; es tema del capítulo 9</td></tr><tr><td>«¿Qué es este impuesto?»</td><td>Impuestos y tasas con nombres técnicos</td><td>Un nombre claro y un enlace que lo explique</td></tr></tbody></table></div></div><div class="ml"><b>En la práctica</b><p>El lunes 9 de diciembre a las 10:15 Carmen llama. La atiende Lucía, agente de la cola de Fibra Ejemplo en Contacto Uno, el centro de contacto tercerizado. Lucía abre la vista 360 del CRM, ve la factura FAC-0104821 con sus líneas y no necesita abrir un reclamo: «Su plan con la promoción cuesta US$39 por mes, más las llamadas, en enero y en febrero. Esta primera factura incluye además los tres días que usó antes de su fecha de corte, del 5 al 7 de diciembre, que con el descuento son US$3,90. El impuesto ya está incluido en los precios: la factura solo muestra cuánto es. La instalación aparece cobrada y bonificada: no la paga». La llamada dura cuatro minutos. Con una frase arriba («incluye 3 días de diciembre»), Carmen no habría llamado. El capítulo 3 muestra la vista 360 y el curso <a href="https://aaramirez.github.io/call-center/" target="_blank" rel="noopener">Cómo funciona un call center</a> cuenta cómo se atiende una llamada así.</p></div><div class="prose"><p>La facturación es la pieza del BSS donde los errores son más caros y visibles, porque llegan al bolsillo del cliente con su nombre impreso. Por eso la idea que guía la noche del ciclo es simple: <b>el ciclo se prueba antes de emitir, porque corregir una factura cuesta mucho más que revisarla</b>.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué Fibra Ejemplo reparte a sus clientes en cuatro ciclos en lugar de facturar a todos el día 1?</summary><p>Para repartir la carga de los sistemas, las llamadas de atención, la entrada de dinero y el trabajo de cobranza a lo largo del mes, en lugar de concentrarlos en una sola fecha.</p></details><details><summary>¿Qué cobra por adelantado y qué por mes vencido la factura del 8 de enero de Carmen?</summary><p>Por adelantado, los cargos fijos (el plan y la línea de voz) del 8 de enero al 7 de febrero; por mes vencido, las llamadas a celulares y de larga distancia del 8 de diciembre al 7 de enero.</p></details><details><summary>Si Elena hubiera subido de «Hogar 200» a «Hogar 500» el 20 de noviembre, ¿cuánto sería el ajuste, si el día del cambio ya cuenta con el plan nuevo?</summary><p>Del 20 al 30 de noviembre hay 11 días. Crédito: 30 × 11 ÷ 30 = −11,00. Cargo: 45 × 11 ÷ 30 = 16,50. Ajuste: 5,50 a cobrar, con el impuesto incluido.</p></details><details><summary>¿Cuánto impuesto incluye la factura FAC-0204821 de US$40,55?</summary><p>40,55 − 40,55 ÷ 1,15 = 40,55 − 35,26 = US$5,29.</p></details><details><summary>¿Por qué no se puede corregir una factura electrónica ya validada, y qué se hace en su lugar?</summary><p>Porque ya es un documento fiscal registrado ante la autoridad. Se emite una nota de crédito (o de débito) que hace referencia a la original y corrige la diferencia.</p></details><details><summary>¿Qué pasa con la cobranza mientras un cliente tiene una disputa abierta?</summary><p>El monto en disputa queda retenido y no cuenta como deuda para suspender; el resto de la factura sigue su curso normal.</p></details><details><summary>¿Por qué una muestra al azar no alcanza para revisar un ciclo?</summary><p>Porque los errores raros, que afectan a pocas facturas, casi nunca aparecen en una muestra chica. Hacen falta además controles automáticos sobre todo el lote: facturas en cero, saltos grandes, promociones vencidas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el redondeo «al par» o redondeo bancario, y en qué se diferencia del redondeo que se aprende en la escuela?<small>Pista: busca «redondeo bancario round half to even».</small></li><li>¿Por qué las autoridades tributarias exigen que las facturas tengan una numeración consecutiva sin saltos?<small>Pista: busca «folio consecutivo factura control tributario».</small></li><li>¿Qué es una firma electrónica con certificado digital y cómo comprueba quien recibe un XML que no fue alterado?<small>Pista: busca «firma XAdES factura electrónica».</small></li><li>¿Qué plazo tiene un cliente de telecomunicaciones en tu país para reclamar una factura, y qué organismo resuelve si el operador no le da la razón?<small>Pista: busca el regulador de telecomunicaciones o la oficina de defensa del consumidor de tu país.</small></li><li>¿Qué es el formato PDF/A y por qué se usa para archivar documentos durante muchos años?<small>Pista: busca «PDF/A ISO 19005».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/34-bss.html" target="_blank" rel="noopener">BSS: del producto a la factura, capítulo 34 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/43-cambio-de-plan.html" target="_blank" rel="noopener">Cambio de plan, capítulo 43 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF678_CustomerBill" target="_blank" rel="noopener">TMF678 Customer Bill Management: especificación pública en GitHub (inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Telecommunications_billing" target="_blank" rel="noopener">Telecommunications billing (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Factura_electr%C3%B3nica" target="_blank" rel="noopener">Factura electrónica (Wikipedia) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const PL=[['Hogar 200',30],['Hogar 500',45],['Hogar 1000',65]];
+  const r2=x=>Math.round(x*100+(x>=0?1e-9:-1e-9))/100;
+  const m=x=>(x<0?'−':'')+Math.abs(x).toFixed(2).replace('.',',');
+  const fecha=(k,L)=>String(1+k);
+  function calc(){
+    const L=+$('#b7a-l').value; const dS=$('#b7a-d'); dS.max=L-1; let k=Math.min(+dS.value,L-1);
+    const de=+$('#b7a-de').value, a=+$('#b7a-a').value, met=$('#b7a-met').value, cob=$('#b7a-cob').value, baj=$('#b7a-baj').value;
+    $('#b7a-lv').textContent=L; $('#b7a-dv').textContent=fecha(k,L);
+    const P0=PL[de][1], P1=PL[a][1], D=met==='real'?L:30, n=L-k;
+    const bajada=P1<P0, espera=bajada&&baj==='sig', igual=P0===P1;
+    const filas=[]; // [texto, cuenta, importe]
+    const dn=fecha(k,L), fin=fecha(L-1,L);
+    if(igual){
+      filas.push([PL[a][0]+', período siguiente completo','mes completo',P1]);
+    } else if(cob==='adel'){
+      if(!espera){
+        filas.push(['Crédito de '+PL[de][0]+', del '+dn+' al '+fin, P0+' × '+n+' ÷ '+D, -r2(P0*n/D)]);
+        filas.push(['Cargo de '+PL[a][0]+', del '+dn+' al '+fin, P1+' × '+n+' ÷ '+D, r2(P1*n/D)]);
+      }
+      filas.push([PL[a][0]+', período siguiente completo','mes completo, por adelantado',P1]);
+    } else {
+      if(espera){ filas.push([PL[de][0]+', período completo','mes completo, por mes vencido',P0]); }
+      else {
+        if(k>0) filas.push([PL[de][0]+', del 1 al '+fecha(k-1,L), P0+' × '+k+' ÷ '+D, r2(P0*k/D)]);
+        filas.push([PL[a][0]+', del '+dn+' al '+fin, P1+' × '+n+' ÷ '+D, r2(P1*n/D)]);
+      }
+    }
+    const tot=r2(filas.reduce((s,f)=>s+f[2],0)), imp=r2(tot-tot/1.15), sub=r2(tot-imp);
+    let h='';
+    filas.forEach(f=>{h+='<tr class="'+(f[2]<0?'neg':'')+'"><td>'+f[0]+'<span class="cuenta">'+f[1]+'</span></td><td>'+m(f[2])+'</td></tr>';});
+    h+='<tr class="tot"><td>Total</td><td>US$'+m(tot)+'</td></tr><tr><td>Valor sin impuesto (total ÷ 1,15)</td><td>'+m(sub)+'</td></tr><tr><td>Impuesto de ejemplo incluido (15 %)</td><td>'+m(imp)+'</td></tr>';
+    $('#b7a-tab').innerHTML=h;
+    // figura
+    const x0=20,W=600,dw=W/L,xc=x0+k*dw;
+    let s='<text x="20" y="16" class="tb">Período del ciclo 1 · '+L+' días</text>';
+    const kk=espera?L:k;
+    if(kk>0)s+='<rect x="'+x0+'" y="28" width="'+(kk*dw)+'" height="34" rx="4" class="viejo"/>';
+    if(kk<L)s+='<rect x="'+(x0+kk*dw)+'" y="28" width="'+((L-kk)*dw)+'" height="34" rx="4" class="nuevo"/>';
+    if(kk>0&&kk*dw>70)s+='<text x="'+(x0+kk*dw/2)+'" y="50" text-anchor="middle" class="tx">'+PL[de][0]+' · '+kk+' d</text>';
+    if(kk<L&&(L-kk)*dw>90)s+='<text x="'+(x0+kk*dw+(L-kk)*dw/2)+'" y="50" text-anchor="middle" class="tb">'+PL[a][0]+' · '+(L-kk)+' d</text>';
+    s+='<line x1="'+xc+'" y1="22" x2="'+xc+'" y2="70" class="marca"/>';
+    const anc=k>L*0.6?'end':'start';
+    s+='<text x="'+(anc==='end'?xc-4:xc+4)+'" y="86" text-anchor="'+anc+'" class="mt">cambio pedido el día '+dn+(espera?' · se aplica en el ciclo siguiente':'')+'</text>';
+    s+='<text x="20" y="104" class="tx">1</text><text x="620" y="104" text-anchor="end" class="tx">'+fin+'</text>';
+    $('#b7a-svg').innerHTML=s;
+    // lectura
+    const esperado=P1, noPror=P1;
+    let t='<span class="big">Próxima factura: US$'+m(tot)+'</span>';
+    if(igual) t+='<span>El plan no cambia: no hay nada que prorratear.</span>';
+    else if(cob==='adel'){
+      if(espera) t+='<span>La bajada espera al ciclo siguiente: no hay devolución y '+PL[de][0]+' sigue hasta el '+fin+'. El cliente ve un solo precio, el nuevo.</span>';
+      else { const aj=r2(r2(P1*n/D)-r2(P0*n/D));
+        t+='<span>Ajuste del cambio: '+(aj>=0?'US$'+m(aj)+' a cobrar':'US$'+m(-aj)+' a favor del cliente')+' (la diferencia de precio por '+n+' de '+D+' días).</span>';
+        t+='<span class="'+(Math.abs(tot-esperado)>0.005?'warn':'ok')+'">El cliente esperaba US$'+m(esperado)+' (el precio del plan nuevo). '+(Math.abs(tot-esperado)>0.005?'Sin la devolución y el cargo en líneas separadas y con fechas, esa diferencia es una llamada.':'')+'</span>';
+        t+='<span>Sin prorrateo, cobrando el plan nuevo recién desde el ciclo siguiente, la factura sería US$'+m(noPror)+': el operador '+(aj>=0?'dejaría de cobrar':'se quedaría con')+' US$'+m(Math.abs(aj))+', impuesto incluido.</span>';}
+    } else {
+      t+='<span>Por mes vencido la factura cobra lo que ya pasó: cada plan por los días que se usó, y ningún período siguiente. No hay devoluciones, pero el operador espera un mes más para cobrar.</span>';
+    }
+    if(met==='com'&&L!==30) t+='<span class="warn">Con mes comercial y un período de '+L+' días, la cuenta usa '+n+' ÷ 30: '+(L>30?'cobra de más el día 31.':'cobra de menos en febrero.')+'</span>';
+    $('#b7a-out').innerHTML=t;
+  }
+  ['#b7a-d','#b7a-l'].forEach(s=>$(s).addEventListener('input',calc));
+  ['#b7a-de','#b7a-a','#b7a-met','#b7a-cob','#b7a-baj'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N=25000;
+  const CTL=[
+    {id:'rep',t:'Llamadas repetidas (mismo número, misma hora)'},
+    {id:'pro',t:'Promociones con fecha de fin vencida'},
+    {id:'imp',t:'Impuesto calculado en cada factura'},
+    {id:'sal',t:'Facturas que suben más de 10 % frente al mes anterior'},
+    {id:'baj',t:'Cuentas dadas de baja que tienen factura'},
+    {id:'cer',t:'Facturas en cero o negativas'}];
+  const ERR=[
+    {t:'Un archivo de llamadas cargado dos veces',c:2000,ctl:'rep',d:1.80,tipo:'mas'},
+    {t:'Promoción de 3 meses que sigue aplicándose en el cuarto',c:1200,ctl:'pro',d:-13,tipo:'menos'},
+    {t:'Dirección sin código de ciudad: el impuesto no se desglosa',c:800,ctl:'imp',d:-5.87,tipo:'fiscal'},
+    {t:'Precio nuevo de Hogar 1000 cargado un mes antes',c:400,ctl:'sal',d:5,tipo:'mas'},
+    {t:'Bajas del mes que igual reciben factura',c:150,ctl:'baj',d:45,tipo:'mas'},
+    {t:'Cuentas sin plan en el sistema: factura en cero',c:60,ctl:'cer',d:-45,tipo:'menos'}];
+  const on={rep:false,pro:false,imp:true,sal:false,baj:false,cer:true};
+  let res=null;
+  const f=x=>{const r=Math.round(x);return (r<0?'−':'')+String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
+  $('#b7b-ctl').innerHTML=CTL.map(c=>'<button type="button" data-c="'+c.id+'" aria-pressed="'+on[c.id]+'">'+c.t+'</button>').join('');
+  $('#b7b-ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);res=null;pintar();});
+  const nS=$('#b7b-n');nS.addEventListener('input',()=>{$('#b7b-nv').textContent=nS.value;res=null;pintar();});
+  function muestra(n){ // cuántas facturas de cada error caen en la muestra
+    const hits=ERR.map(()=>0);
+    for(let i=0;i<n;i++){let r=Math.random()*N,acc=0;for(let j=0;j<ERR.length;j++){acc+=ERR[j].c;if(r<acc){hits[j]++;break;}}}
+    return hits;}
+  function pintar(dec){
+    let h='<tr><th>Error escondido</th><th style="text-align:right">Facturas</th><th>¿Quién lo vio?</th></tr>';
+    ERR.forEach((e,i)=>{
+      let chip='<span class="b7b-chip b7b-esc">sin correr</span>';
+      if(res){const r=res[i];
+        if(r.ctl)chip='<span class="b7b-chip b7b-ok">un control automático</span>';
+        else if(r.mu)chip='<span class="b7b-chip b7b-ok">la muestra ('+r.mu+' de '+nS.value+')</span>';
+        else chip='<span class="b7b-chip b7b-no">nadie: se escapa</span>';}
+      h+='<tr><td>'+e.t+'</td><td class="n">'+f(e.c)+'</td><td>'+chip+'</td></tr>';});
+    $('#b7b-tab').innerHTML=h;
+    $('#b7b-emit').disabled=!res;$('#b7b-stop').disabled=!res;
+    if(!res){$('#b7b-out').innerHTML='<span>Elige los controles y el tamaño de la muestra, y corre el ciclo.</span>';return;}
+    const vistos=res.filter(r=>r.ctl||r.mu).length;
+    if(!dec){
+      $('#b7b-out').innerHTML='<span class="big">Ciclo calculado: '+f(N)+' facturas en estado onHold</span><span>Se encontraron '+vistos+' de 6 tipos de error. Ahora decide: ¿emites o detienes el ciclo?</span>';return;}
+    let salen=0,mas=0,menos=0,fisc=0,llam=0;
+    ERR.forEach((e,i)=>{const visto=res[i].ctl||res[i].mu;const escapa=dec==='emit'||!visto;if(!escapa)return;
+      salen+=e.c; if(e.tipo==='mas'){mas+=e.c*e.d;llam+=e.c*0.4;} else if(e.tipo==='menos'){menos+=-e.c*e.d;} else {fisc+=e.c;}});
+    const costo=(salen-fisc)*4+fisc*1;
+    let t='';
+    if(dec==='stop') t+='<span class="big">Ciclo detenido: se corrigen '+vistos+' tipos de error y las facturas salen un día después</span><span>Las 25.000 facturas vencen un día más tarde: unos US$'+f(N*45)+' entran a la caja un día después. Es el costo de esperar.</span>';
+    else t+='<span class="big">Ciclo emitido tal como estaba</span>';
+    if(!salen) t+='<span class="ok">Ninguna factura con error llegó a los clientes.</span>';
+    else {
+      t+='<span class="warn">'+f(salen)+' facturas con error'+(dec==='stop'?' se escaparon igual':' salieron')+'.</span>';
+      if(mas) t+='<span>Cobros de más: US$'+f(mas)+'. Se esperan unas '+f(llam)+' llamadas y hay que emitir notas de crédito.</span>';
+      if(menos) t+='<span>Cobros de menos: US$'+f(menos)+' que no entran este mes, y quizá nunca, si no se cobran después.</span>';
+      if(fisc) t+='<span>'+f(fisc)+' facturas sin el impuesto desglosado: la autoridad tributaria las rechaza y esos clientes no reciben su factura a tiempo.</span>';
+      t+='<span>Corregir lo que salió cuesta unos US$'+f(costo)+' en notas de crédito, atención y reenvíos, sin contar la confianza del cliente.</span>';}
+    const raro=res.find((r,i)=>!r.ctl&&!r.mu&&ERR[i].c<500);
+    if(raro) t+='<span>Fíjate en los errores de pocas facturas: una muestra al azar casi nunca los encuentra. Para eso están los controles sobre todo el lote.</span>';
+    $('#b7b-out').innerHTML=t;
+  }
+  $('#b7b-run').addEventListener('click',()=>{const hits=muestra(+nS.value);res=ERR.map((e,i)=>({ctl:on[e.ctl],mu:hits[i]}));pintar();});
+  $('#b7b-emit').addEventListener('click',()=>pintar('emit'));
+  $('#b7b-stop').addEventListener('click',()=>pintar('stop'));
+  pintar();
+})();
+</script>
+</body>
+</html>
