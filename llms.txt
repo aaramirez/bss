@@ -1,0 +1,39 @@
+# BSS: los sistemas del negocio del operador
+
+> Cómo un operador de telecomunicaciones convierte una red en un negocio: el CRM, el catálogo de productos, el pedido, la mediación, la facturación, el prepago y el postpago, los pagos, la cobranza y el aseguramiento de ingresos, ordenados con los marcos de TM Forum (eTOM, SID y Open APIs).
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/bss/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/bss/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/bss/temario.md)
+
+## Parte 1 · El mapa del negocio
+
+- [01. Qué es el BSS](https://aaramirez.github.io/bss/01-que-es-el-bss.md)
+- [02. TM Forum](https://aaramirez.github.io/bss/02-tm-forum.md)
+
+## Parte 2 · El cliente, el producto y el pedido
+
+- [03. El CRM](https://aaramirez.github.io/bss/03-crm.md)
+- [04. El catálogo](https://aaramirez.github.io/bss/04-catalogo-de-productos.md)
+- [05. El pedido](https://aaramirez.github.io/bss/05-el-pedido.md)
+
+## Parte 3 · Del uso a la factura
+
+- [06. Mediación y tarificación](https://aaramirez.github.io/bss/06-mediacion-y-tarificacion.md)
+- [07. La facturación](https://aaramirez.github.io/bss/07-facturacion.md)
+- [08. Prepago y postpago](https://aaramirez.github.io/bss/08-prepago-y-postpago.md)
+
+## Parte 4 · El dinero que entra y el que se escapa
+
+- [09. Pagos y conciliación](https://aaramirez.github.io/bss/09-pagos-y-conciliacion.md)
+- [10. Cobranza](https://aaramirez.github.io/bss/10-cobranza.md)
+- [11. Aseguramiento de ingresos](https://aaramirez.github.io/bss/11-aseguramiento-de-ingresos.md)
+
+## Parte 5 · Arquitectura y cambio
+
+- [12. Arquitectura](https://aaramirez.github.io/bss/12-arquitectura-del-bss.md)
+- [13. Migrar el BSS](https://aaramirez.github.io/bss/13-migrar-el-bss.md)
